@@ -1,5 +1,13 @@
 [
   {
+    "id": "major-2026-11-29-1339-c58a9e",
+    "date": "2026-11-29T13:39:41+08:00",
+    "type": "BUILD",
+    "content": "SolHub：编辑部新增收录 12 个设计资源与灵感站——涵盖 3D 图标、背景纹理、渐变素材、组件与模板库（Godly、Grainient、Shipframe、Devault Design 等）",
+    "content_en": "SolHub: the Editorial section now features 12 curated design resource and inspiration sites, covering 3D icons, backgrounds, gradients, components and template libraries.",
+    "published": true
+  },
+  {
     "id": "major-2026-11-28-1338-fbc997",
     "date": "2026-11-28T13:38:14+08:00",
     "type": "BUILD",
