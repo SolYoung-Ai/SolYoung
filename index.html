@@ -1332,7 +1332,7 @@ body{background:#fff}
 .wxq-panel p{margin:10px 0 0;font-size:12px;color:var(--ink-soft);letter-spacing:.02em}
 
 @media(max-width:1040px){
-  .page{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:26px}
+  .page{grid-template-columns:minmax(0,366px) minmax(0,1fr);gap:22px}
   #splash .badge-card{width:min(100%,188px)}
   #splash.splash{height:clamp(380px,42vh,408px)}
 }
@@ -1345,6 +1345,21 @@ body{background:#fff}
 @media(max-width:620px){
   .pgrid{grid-template-columns:1fr}
   .ghbox img{min-width:460px}
+}
+/* ===== 双栏各自滚动（2026-12-01 v4）：左栏固定，右栏独立上下滚动 ===== */
+@media(min-width:901px){
+  html,body{height:100vh;overflow:hidden}
+  html.splashing,html.splashing body{overflow:hidden;height:100vh}
+  body{overscroll-behavior:none}
+  .page{height:100vh;padding-bottom:0;align-items:stretch;overflow:hidden}
+  .left{position:relative;top:auto;height:100%;overflow-y:auto;overflow-x:hidden;
+    padding-bottom:28px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#E2DBD4 transparent}
+  .right{height:100%;overflow-y:auto;overflow-x:hidden;
+    padding-bottom:56px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#E2DBD4 transparent}
+  .left::-webkit-scrollbar,.right::-webkit-scrollbar{width:8px}
+  .left::-webkit-scrollbar-track,.right::-webkit-scrollbar-track{background:transparent}
+  .left::-webkit-scrollbar-thumb,.right::-webkit-scrollbar-thumb{background:#E2DBD4;border-radius:8px}
+  .left::-webkit-scrollbar-thumb:hover,.right::-webkit-scrollbar-thumb:hover{background:#CFC5BC}
 }
 /* 旧长页残留与开屏专属件：首页已不需要 */
 .nav,.mobile-menu,.progress,.grain,.xbar,.backtop,.cursel,.hprev,
