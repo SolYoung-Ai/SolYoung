@@ -1,5 +1,42 @@
 [
   {
+    "id": "major-2026-11-30-1752-a1",
+    "date": "2026-11-30T17:52:18+08:00",
+    "type": "BUILD",
+    "content": "LifeQuest：全新产品上线——个人生活操作系统 lifex.ink 正式可访问。邮箱注册登录、沉浸式问答引导（六维计分+分支追问）、任务看板与成就墙、经验等级、技能树、目标计划看板、数据洞察看板与 AI GUIDE 向导、攻略与存档时间线一站式就绪。",
+    "content_en": "LifeQuest: brand-new product launch — the personal life operating system is live at lifex.ink. Email sign-up, immersive onboarding quiz, quests & achievements board, XP levels, skill tree, goal planning dashboard, insights & AI guide, plus guides and archive timeline — all in one place.",
+    "published": true
+  },
+  {
+    "id": "major-2026-11-30-1752-b2",
+    "date": "2026-11-30T17:52:18+08:00",
+    "type": "BUILD",
+    "content": "LunaSol：产品大幅收敛，聚焦 Luna AI 对话——包装工作台、积分支付与相关模块整体下线，Luna 升级为豆包式全屏对话工作台，界面更专注；登录迁移到 Supabase Auth，邮箱+密码真实可用，CloudBase 依赖彻底移除。",
+    "content_en": "LunaSol: major product convergence — the packaging workspace, credits and payment modules are retired, and Luna is upgraded to a full-screen conversational workspace; login migrated to Supabase Auth with real email + password support, CloudBase fully removed.",
+    "published": true
+  },
+  {
+    "id": "major-2026-11-30-1752-c3",
+    "date": "2026-11-30T17:52:18+08:00",
+    "type": "BUILD",
+    "content": "LifeQuest：全局像素游戏风重设计——黑白橙复古配色，界面更有游戏感；同时修复引导流程进度条未满的显示问题，注册页支持重发确认邮件、认证错误提示全部中文化。",
+    "published": true
+  },
+  {
+    "id": "major-2026-11-30-1752-d4",
+    "date": "2026-11-30T17:52:18+08:00",
+    "type": "BUILD",
+    "content": "SolHub：编辑部收录 34 个常用在线工具与素材站——转格式、压缩、取色、字体等高频小工具一站直达。",
+    "published": true
+  },
+  {
+    "id": "major-2026-11-30-1752-e5",
+    "date": "2026-11-30T17:52:18+08:00",
+    "type": "BUILD",
+    "content": "SolHub：修复已删除产品仍残留在产品页的问题——构建期改为以云端目录为唯一真源，LunaSol 已同步下架，产品列表与实际状态保持一致。",
+    "published": true
+  },
+  {
     "id": "major-2026-11-29-1339-c58a9e",
     "date": "2026-11-29T13:39:41+08:00",
     "type": "BUILD",
