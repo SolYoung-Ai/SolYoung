@@ -1217,46 +1217,76 @@ html[data-theme="light"]{background-color:#FFFFFF;background-image:none !importa
 
 
 /* ===================================================================
-   个人主页两栏布局（2026-12-01）
-   左：工牌（原开屏，物理不动）+ 简介 + 社交
+   个人主页（2026-12-01 v2）
+   左：工牌（缩小，占上半部）+ 名字 + 介绍 + 社交
    右：项目 + GitHub 贡献
    =================================================================== */
 html.splashing,html.splashing body{overflow:auto;height:auto}
 body{background:#fff}
-.page{max-width:1140px;margin:0 auto;
-  padding:clamp(22px,3.2vw,44px) clamp(20px,4vw,36px) 72px;
-  display:grid;grid-template-columns:minmax(0,368px) minmax(0,1fr);
-  gap:clamp(32px,4.6vw,64px);align-items:start}
-.left{position:sticky;top:clamp(20px,3vw,40px);min-width:0}
+.page{max-width:1560px;margin:0 auto;
+  padding:clamp(16px,2vw,32px) clamp(14px,2vw,28px) 64px;
+  display:grid;grid-template-columns:minmax(0,338px) minmax(0,1fr);
+  gap:clamp(24px,3vw,52px);align-items:start}
+.left{position:sticky;top:clamp(16px,2.2vw,30px);min-width:0}
 
-/* 工牌容器：原来是 fixed 全屏遮罩，现在只是左栏里的一块画布 */
+/* 工牌画布：原来固定全屏，现在只占左栏上半部分 */
 #splash.splash{position:relative!important;inset:auto!important;
-  width:100%;height:clamp(492px,56vh,560px);
+  width:100%;height:clamp(398px,44vh,424px);
   display:block!important;background:transparent!important;
   overflow:visible!important;z-index:1;opacity:1!important;filter:none!important;
   transform:none!important;visibility:visible!important;transition:none}
-#splash .badge-card{width:min(100%,286px)}
+#splash .badge-card{width:min(100%,204px)}
+/* 卡片缩小后内部排版同步收一档：否则 PLAYER ID 换行、ONLINE 被挤出卡外 */
+#splash .badge-card{padding:7px;border-radius:14px}
+#splash .badge-card::after{inset:2px;border-radius:12px}
+#splash .badge-head{height:23px;margin:-1px 0 6px}
+#splash .badge-slot{width:42px;height:6px}
+#splash .badge-hole{width:6px;height:6px;margin-top:-3px}
+#splash .badge-hole.l{left:14px}#splash .badge-hole.r{right:14px}
+#splash .badge-clip{top:-34px;width:17px;height:52.3px}
+#splash .badge-insert{padding:11px 11px 12px;border-radius:8px}
+#splash .badge-id{font-size:6.5px;letter-spacing:.12em;gap:6px;margin-bottom:11px}
+#splash .badge-id b{padding-left:8px;letter-spacing:.1em}
+#splash .badge-id b::before{width:3px;height:3px}
+#splash .badge-tagline{display:none}
+#splash .badge-foot{margin-top:11px;gap:6px}
+#splash .badge-name{font-size:22px}
+#splash .badge-status{font-size:6.5px;letter-spacing:.1em;gap:5px;padding-bottom:2px}
+#splash .badge-status i{width:4px;height:4px;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 15%,transparent)}
+#splash .badge-photo::after{inset:-8px}
 
-/* 大字：从 splash 底部挪到简介上方，尺寸收到标题级 */
-.intro{margin-top:clamp(10px,2vw,22px)}
+.intro{margin-top:clamp(4px,1vw,12px)}
 .intro .sp-name{position:static!important;left:auto!important;bottom:auto!important;
-  display:flex!important;transform:none!important;margin:0 0 16px;
-  font-size:clamp(36px,3.6vw,46px);line-height:1;letter-spacing:-.035em}
-.intro .lead{font-size:16px;font-weight:600;line-height:1.5;color:var(--ink);margin:0 0 12px}
-.intro .desc{font-size:13.5px;line-height:1.9;color:var(--ink-soft);margin:0 0 20px;max-width:36em}
-.soc{display:flex;flex-wrap:wrap;gap:8px}
-.soc a{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 13px;
-  border:1px solid var(--line);border-radius:999px;background:#fff;
-  font-family:var(--font-display);font-size:12px;letter-spacing:.02em;
-  color:var(--ink);text-decoration:none;white-space:nowrap;
-  transition:border-color .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
-.soc a em{font-style:normal;color:var(--ink-faint);font-size:11px;transition:color .3s var(--ease)}
-.soc a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
-.soc a:hover em{color:var(--accent)}
+  display:flex!important;transform:none!important;margin:0 0 14px;
+  font-size:clamp(28px,2.7vw,36px);line-height:1;letter-spacing:-.035em}
+.intro .lead{font-size:15px;font-weight:650;line-height:1.55;color:var(--ink);margin:0 0 10px}
+.intro .desc{font-size:13px;line-height:1.95;color:var(--ink-soft);margin:0 0 14px}
 
-/* 右栏 */
+/* 三个账号：@ 蓝色可点 */
+.hits{list-style:none;margin:0 0 15px;padding:0;display:grid;gap:8px;
+  font-size:12.6px;line-height:1.7;color:var(--ink-soft)}
+.hits li{display:block}
+.hits .ico{display:inline-block;width:1.15em;text-align:left;margin-right:2px}
+.hits a{color:#2F6BFF;font-weight:600;text-decoration:none;
+  border-bottom:1px solid rgba(47,107,255,.26);padding-bottom:.5px;
+  transition:color .25s var(--ease),border-color .25s var(--ease)}
+.hits a:hover{color:#1B4FD6;border-bottom-color:#1B4FD6}
+.hits span.t{color:var(--ink-soft)}
+
+/* 社交按钮 */
+.soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.soc a{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;
+  border:1px solid #ECE6E0;border-radius:999px;background:#fff;
+  font-family:var(--font-display);font-size:12.5px;font-weight:500;letter-spacing:.01em;
+  color:var(--ink);text-decoration:none;white-space:nowrap;
+  transition:border-color .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease),color .28s var(--ease)}
+.soc a svg{display:block;width:15px;height:15px;flex:none}
+.soc a:hover{border-color:#D9D0C7;transform:translateY(-1.5px);
+  box-shadow:0 8px 18px -12px rgba(20,15,5,.55)}
+
+/* 右栏：纵向弹性排布，GitHub 块贴到与左栏底部齐平的位置 */
 .right{min-width:0}
-.blk + .blk{margin-top:clamp(28px,3.4vw,40px)}
+.blk + .blk{margin-top:clamp(26px,3vw,38px)}
 .blk-head{display:flex;align-items:baseline;gap:10px;
   padding-bottom:11px;border-bottom:1px solid var(--line)}
 .blk-head h2{font-family:var(--font-display);font-size:12px;font-weight:600;
@@ -1266,30 +1296,50 @@ body{background:#fff}
   letter-spacing:.04em;color:var(--ink-soft);text-decoration:none;transition:color .3s var(--ease)}
 .blk-head .cnt-link:hover{color:var(--accent)}
 
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .pcard{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;
-  gap:10px;padding:15px 16px 14px;border:1px solid var(--line);border-radius:18px;background:#fff;
+  gap:11px;padding:16px 17px 15px;border:1px solid var(--line);border-radius:18px;background:#fff;
   text-decoration:none;color:inherit;overflow:hidden;
   transition:border-color .35s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease)}
 .pcard:hover{border-color:color-mix(in srgb,var(--accent) 42%,var(--line));
   transform:translateY(-2px);box-shadow:0 12px 30px -18px rgba(20,15,5,.3)}
-.pico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
-  font-family:var(--font-display);font-size:12px;font-weight:700;color:#fff;
-  background:var(--pc,#E87028);grid-row:1}
+/* 真 logo 图标：白底细边框小方块，各站标志统一尺寸 */
+.pico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;grid-row:1;
+  border:1px solid #EFE9E3;background:#fff;overflow:hidden;padding:4px;
+  box-shadow:0 1px 2px rgba(20,15,5,.04)}
+.pico img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;
+  object-fit:contain;filter:none}
+.pico.wide img{width:100%;height:auto}
 .pname{font-family:var(--font-display);font-size:14px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
 .parr{font-size:12px;color:var(--ink-faint);transition:color .3s,transform .3s var(--ease)}
 .pcard:hover .parr{color:var(--accent);transform:translate(1px,-1px)}
 .pdesc{grid-column:1/-1;margin:2px 0 0;font-size:12px;line-height:1.7;color:var(--ink-soft)}
 
-.ghbox{margin-top:14px;padding:16px 14px;border:1px solid var(--line);border-radius:18px;background:#fff;
+.ghbox{margin-top:16px;padding:16px 14px;border:1px solid var(--line);border-radius:18px;background:#fff;
   overflow-x:auto;-webkit-overflow-scrolling:touch}
 .ghbox img{display:block;width:100%;min-width:520px;height:auto}
 
+/* 微信二维码弹层 */
+.wxq{position:fixed;inset:0;z-index:90;display:grid;place-items:center;
+  background:rgba(18,14,10,.42);backdrop-filter:blur(6px);opacity:0;pointer-events:none;
+  transition:opacity .28s var(--ease)}
+.wxq.on{opacity:1;pointer-events:auto}
+.wxq-panel{background:#fff;border-radius:22px;padding:14px;text-align:center;
+  box-shadow:0 30px 80px -30px rgba(20,15,5,.5);transform:translateY(8px) scale(.97);transition:transform .32s var(--ease)}
+.wxq.on .wxq-panel{transform:none}
+.wxq-panel img{display:block;width:min(62vw,224px);height:auto;border-radius:12px}
+.wxq-panel p{margin:10px 0 0;font-size:12px;color:var(--ink-soft);letter-spacing:.02em}
+
+@media(max-width:1040px){
+  .page{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:26px}
+  #splash .badge-card{width:min(100%,188px)}
+  #splash.splash{height:clamp(380px,42vh,408px)}
+}
 @media(max-width:900px){
-  .page{grid-template-columns:1fr;gap:30px}
+  .page{grid-template-columns:1fr;gap:26px}
   .left{position:static}
-  #splash.splash{height:clamp(472px,58vh,530px)}
-  #splash .badge-card{width:min(74%,248px)}
+  #splash.splash{height:clamp(360px,46vh,410px)}
+  #splash .badge-card{width:min(70%,204px)}
 }
 @media(max-width:620px){
   .pgrid{grid-template-columns:1fr}
@@ -1555,13 +1605,20 @@ body{background:#fff}
 </div>
     <div class="intro">
       <div class="sp-name" aria-hidden="true"><span class="sp-sol"><span class="sp-ltr">S</span><span class="sp-ltr">o</span><span class="sp-ltr">l</span></span><span class="sp-young"><span class="sp-ltr">Y</span><span class="sp-ltr">o</span><span class="sp-ltr">u</span><span class="sp-ltr">n</span><span class="sp-ltr">g</span></span></div>
-      <p class="lead">把人生，当成一场游戏来经营。</p>
-      <p class="desc">内容创作者，做拍摄也做剪辑。这些年一直在内容、摄影、视频和 AI 之间来回试探——不是想成为某个领域的专家，而是享受「把一件事亲手做成」的过程。这个网站是一个持续更新的个人存档。</p>
+      <p class="desc">我是SolYoung（宋杨），一位自媒体内容创作者，同时也是摄影师和剪辑师。这些年我一直在内容、摄影、视频、AI和各种新的创作方式之间来回试探——不是想成为某个领域的专家，而是享受创造的过程。</p>
+      <ul class="hits">
+        <li><span class="ico">📷</span><a href="https://v.douyin.com/JHN2VxhUJPA/" target="_blank" rel="noopener">@楊十八呀</a><span class="t"> — 摄影与影像，记录镜头里的世界。</span></li>
+        <li><span class="ico">🚀</span><a href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a><span class="t"> — 创业与创造，记录从0到1的过程。</span></li>
+        <li><span class="ico">✳️</span><a href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a><span class="t"> — X上的实时动态、灵感与思考。</span></li>
+      </ul>
+      <p class="lead">把人生，当成一场游戏来经营。持续探索，持续创造。</p>
       <div class="soc">
-          <a href="https://v.douyin.com/JHN2VxhUJPA/" target="_blank" rel="noopener"><span>抖音 · 楊十八呀</span><em>37K</em></a>
-          <a href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener"><span>抖音 · SolYoung</span><em>1.1K</em></a>
-          <a href="https://v.douyin.com/1qeGOojqjSE/" target="_blank" rel="noopener"><span>抖音 · 野心互联</span><em>87K</em></a>
-          <a href="https://github.com/SolYoung-Ai" target="_blank" rel="noopener"><span>GitHub</span><em>SolYoung-Ai</em></a>
+        <a href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B0B0B" d="M16.7 5.9A5.2 5.2 0 0 1 15.3 3h-2.9v12.3a2.5 2.5 0 1 1-1.9-2.4V9.9a5.4 5.4 0 1 0 4.8 5.4V9.9a7.8 7.8 0 0 0 4.4 1.4V8.4a5.1 5.1 0 0 1-3-2.5Z"/></svg><span>抖音</span></a>
+        <a href="https://xhslink.cn/o/3jCpgD8H8EL" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#FF2442"/><text x="12" y="14.6" text-anchor="middle" font-size="6" font-weight="700" letter-spacing="-.4" fill="#fff">小红书</text></svg><span>小红书</span></a>
+        <a href="javascript:void(0)" id="wxBtn2" role="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#07C160"/><path fill="#fff" d="M10.2 5.6c-3.1 0-5.7 2.1-5.7 4.7 0 1.5.8 2.8 2.1 3.7l-.5 1.8 2-1c.5.2 1.1.2 1.7.2h.4a4.4 4.4 0 0 1-.2-1.3c0-2.5 2.5-4.5 5.6-4.5h.5c-.6-2.1-3-3.6-5.9-3.6Zm-2 2.5a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Zm3.9 0a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Zm2.2 3.3c-2.7 0-4.9 1.6-4.9 3.6s2.2 3.6 4.9 3.6c.6 0 1.1-.1 1.6-.2l1.8.9-.5-1.6c1-.7 1.7-1.8 1.7-3 0-1.9-2.2-3.3-4.6-3.3Zm-1.7 2.1a.65.65 0 1 1 0 1.3.65.65 0 0 1 0-1.3Zm3.4 0a.65.65 0 1 1 0 1.3.65.65 0 0 1 0-1.3Z"/></svg><span>微信</span></a>
+        <a href="https://x.com/SolYoungA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#0B0B0B"/><path transform="translate(4.4 4.4) scale(.64)" fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a>
+        <a href="https://www.youtube.com/@SolYoungA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#FF0000"/><path fill="#fff" d="M9.8 7.9 16.4 12l-6.6 4.1z"/></svg><span>YouTube</span></a>
+        <a href="https://github.com/SolYoung-Ai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B0B0B" d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.17 9.05 7.57 10.52.55.1.75-.24.75-.53v-1.86c-3.08.67-3.73-1.48-3.73-1.48-.5-1.29-1.23-1.63-1.23-1.63-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.98-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.5 10.5 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.6 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.6 5.2-5.07 5.47.4.35.76 1.03.76 2.08v3.08c0 .29.2.64.76.53a11.1 11.1 0 0 0 7.56-10.52C23.1 5.33 18.27.5 12 .5Z"/></svg><span>GitHub</span></a>
       </div>
     </div>
   </aside>
@@ -1570,31 +1627,31 @@ body{background:#fff}
       <div class="blk-head"><h2>我的项目</h2><span class="cnt">05</span></div>
       <div class="pgrid">
         <a class="pcard" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">
-          <span class="pico" style="--pc:#E87028">S</span>
+          <span class="pico"><img src="assets/products/solhub.webp" alt="" loading="lazy" width="24" height="24"></span>
           <span class="pname">SolHub</span>
           <span class="parr">↗</span>
           <p class="pdesc">独立产品发现平台与在线工具箱</p>
         </a>
         <a class="pcard" href="https://myos.solyoung.top/" target="_blank" rel="noopener">
-          <span class="pico" style="--pc:#2F6BFF">M</span>
+          <span class="pico wide"><img src="assets/myos-logo.webp" alt="" loading="lazy" width="24" height="24"></span>
           <span class="pname">My.OS</span>
           <span class="parr">↗</span>
           <p class="pdesc">个人创作工作台：记录、思考、创作、发布、归档</p>
         </a>
         <a class="pcard" href="https://verity.solyoung.top/" target="_blank" rel="noopener">
-          <span class="pico" style="--pc:#12B886">V</span>
+          <span class="pico"><img src="assets/products/verity.webp" alt="" loading="lazy" width="24" height="24"></span>
           <span class="pname">Verity</span>
           <span class="parr">↗</span>
           <p class="pdesc">快测 — 想做的东西，先跑一遍</p>
         </a>
         <a class="pcard" href="https://camera.solyoung.top/" target="_blank" rel="noopener">
-          <span class="pico" style="--pc:#8A63FF">C</span>
+          <span class="pico"><img src="assets/products/camsim.webp" alt="" loading="lazy" width="24" height="24"></span>
           <span class="pname">CamSim</span>
           <span class="parr">↗</span>
           <p class="pdesc">摄影参数模拟器：按相机与场景给出可执行方案</p>
         </a>
         <a class="pcard" href="https://luna.solyoung.top/" target="_blank" rel="noopener">
-          <span class="pico" style="--pc:#F5A524">L</span>
+          <span class="pico"><img src="assets/products/lunasol.webp" alt="" loading="lazy" width="24" height="24"></span>
           <span class="pname">LunaSol</span>
           <span class="parr">↗</span>
           <p class="pdesc">更轻的 AI 工作台，用你自己的模型 Key 直接对话</p>
@@ -2549,23 +2606,24 @@ body{background:#fff}
   }
 
   var G=2400;       // 重力 px/s²
-  var AIR=0.82;     // 空气阻尼 1/s
-  var SWC=1.7;      // 摆角阻尼 1/s
-  var IDLE=62;      // 无交互时的微风
-  var HOVER=70;     // 指针悬停时朝指针方向的推力（很轻，只是让它对指针有点反应）
-  var HOVF=215;     // 悬停微风的推力幅值 px/s²（这才是"缓缓晃动"的主力气流）
+  var AIR=1.15;     // 空气阻尼 1/s（调大＝松手后更快停住）
+  var SWC=2.15;     // 摆角阻尼 1/s
+  var IDLE=40;      // 无交互时的微风（收小，静止时更稳）
+  var HOVER=40;     // 指针悬停时朝指针方向的推力
+  var HOVF=130;     // 悬停微风的推力幅值 px/s²
   var HOVW=1.05;    // 悬停微风的角频率 rad/s，≈6s 一个来回，慢到像呼吸
-  var HOVT=0.030;   // 悬停时卡片顺着气流多歪一点（弧度），比挂点慢半拍
-  var RMAX=1.5;     // 绳长最多拉伸到 1.5 倍
+  var HOVT=0.022;   // 悬停时卡片顺着气流多歪一点（弧度）
+  var RMAX=1.6;     // 绳长最多拉伸（留足余量，正常手势不撞上限）
   var REEL=3.6;     // 松手后绳长回收速率 1/s
   var BOUNCE=0.14;  // 绳子绷紧瞬间的速度反弹
-  var FOLLOW=30;    // 拖拽跟随刚度 1/s
-  var VMAX=2200;    // 速度上限
-  var LAG=0.62;     // 拖拽时力矩造成的最大倾角（弧度 / 满力臂）
-  var RAMP=56;      // 拖出多少像素才到满倾角
+  var FOLLOW=26;    // 拖拽跟随刚度 1/s
+  var VMAX=1500;    // 速度上限
+  var LAG=0.30;     // 拖拽时力矩造成的最大倾角（弧度 / 满力臂）
+  var RAMP=92;      // 拖出多少像素才到满倾角（更钝，小幅拖不动角度）
 
+  var DRAG_G=0.50;  // 拖拽位移增益：手走 1px，挂点走 0.62px（幅度更收）
   var W=0,H=0,ANCH=120,RISE=200,HANG=-50,D=0,OX=0,OY=0;
-  var R0=1,APEX_Y=0,HOME_X=0,L0=1,AX0=0,AX1=0,w0sq=1,halfDiag=1,tiltMax=0.46,VL=0,VR=0,VY=0;
+  var R0=1,APEX_Y=0,HOME_X=0,L0=1,AX0=0,AX1=0,w0sq=1,halfDiag=1,tiltMax=0.34,VL=0,VR=0,VY=0;
   var px=0,py=0,vx=0,vy=0,th=0,om=0,stretch=1,wind=0;
   var ry=0,ryv=0,rx=0,rxv=0;   // 绕竖直轴 / 水平轴的 3D 翻转角与角速度（弧度）
   var hoverE=0,hvPh=0;   // hoverE：悬停强度 0~1（缓入缓出）；hvPh：悬停微风相位
@@ -2622,6 +2680,8 @@ body{background:#fff}
     HOME_X=cx;
     // 卡片静态位置：略低于画面中心，让巨型姓名在底部与之交叠
     var homeTop=Math.max(78, Math.round(vh*(vw<600?0.52:0.48)-H/2));
+    var maxTop=vh-H-40;                       // 卡片底边留 40px，别压到下面的介绍
+    if(homeTop>maxTop) homeTop=Math.max(34,maxTop);
     // 挂点在视口上边界之外：锚点太高，两条绳在画面里会几乎并成一条，看不出 V
     RISE=Math.max(112, Math.round(homeTop*0.42));
     ANCH=Math.max(74, Math.min(152, Math.round(W*0.36), Math.round(vw*0.2)));
@@ -2650,7 +2710,7 @@ body{background:#fff}
     // 倾角上限：转起来以后卡片的横向外框不能比屏幕宽太多，否则边角会被裁掉
     // （手机 390 宽、卡片 300 宽，转 26° 外框就有 445，必然出屏）。
     // 允许每边出屏 6px，剩下的靠收角度保证。
-    tiltMax=0.46;
+    tiltMax=0.34;
     var maxHx=(wvw+12)/2;
     if(halfDiag>maxHx){
       var t0=Math.atan2(H/2,W/2)-Math.acos(maxHx/halfDiag);
@@ -2725,8 +2785,8 @@ body{background:#fff}
       // 摆角变化时补偿抓点偏移，被捏住的那一点始终待在手底下（按下时补偿为 0，不跳）
       var ux=Math.sin(th), uy=Math.cos(th), rx=uy, ry=-ux;
       var gxw=grabX*rx+grabY*ux, gyw=grabX*ry+grabY*uy;
-      var tx=dragPX+(pointerX-dragSX)+(gxw-grabOX);
-      var ty=dragPY+(pointerY-dragSY)+(gyw-grabOY);
+      var tx=dragPX+(pointerX-dragSX)*DRAG_G+(gxw-grabOX);
+      var ty=dragPY+(pointerY-dragSY)*DRAG_G+(gyw-grabOY);
       // 指数跟随而不是硬贴指针：硬贴等于每帧把速度归零，看起来就是"抖"
       var k=1-Math.exp(-FOLLOW*h);
       px+=(tx-px)*k;
@@ -2778,10 +2838,10 @@ body{background:#fff}
         thT=-tq*LAG*wt*rm;
       }
       // 再加一项"跟不上手"的后仰：拖得越快，牌子越往后甩
-      thT-=vx*0.00012;
+      thT-=vx*0.00007;
       if(thT>tiltMax) thT=tiltMax; else if(thT<-tiltMax) thT=-tiltMax;
       // 手停住时弹簧放软，牌子顺着力矩慢慢回正；手快速拖动时放硬，四角转向才跟得上
-      var ra=34+300*pSpdN, rd=2*Math.sqrt(ra);
+      var ra=44+240*pSpdN, rd=2*Math.sqrt(ra);
       om+=(ra*(thT-th)-rd*om)*h;
       th+=om*h;
       return;
@@ -3607,6 +3667,22 @@ body{background:#fff}
     if(active) window.requestAnimationFrame(tick);
   }
   window.requestAnimationFrame(tick);
+})();
+</script>
+<div class="wxq" id="wxq" aria-hidden="true">
+  <div class="wxq-panel" role="dialog" aria-modal="true" aria-label="微信二维码">
+    <img src="assets/wechat-qr.webp" alt="SolYoung 微信二维码" width="224" height="224">
+  </div>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('wxq'); if(!box) return;
+  var btn=document.getElementById('wxBtn2');
+  function close(){ box.classList.remove('on'); box.setAttribute('aria-hidden','true'); }
+  function open(){ box.classList.add('on'); box.setAttribute('aria-hidden','false'); }
+  if(btn) btn.addEventListener('click',function(e){ e.preventDefault(); open(); });
+  box.addEventListener('click',function(e){ if(e.target===box||e.target.closest('.wxq-panel')===null) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
 })();
 </script>
 </body>
