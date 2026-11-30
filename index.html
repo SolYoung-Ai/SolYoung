@@ -1223,10 +1223,10 @@ html[data-theme="light"]{background-color:#FFFFFF;background-image:none !importa
    =================================================================== */
 html.splashing,html.splashing body{overflow:auto;height:auto}
 body{background:#fff}
-.page{max-width:1560px;margin:0 auto;
-  padding:clamp(16px,2vw,32px) clamp(14px,2vw,28px) 64px;
-  display:grid;grid-template-columns:minmax(0,338px) minmax(0,1fr);
-  gap:clamp(24px,3vw,52px);align-items:start}
+.page{max-width:1280px;margin:0 auto;
+  padding:clamp(22px,2.6vw,44px) clamp(22px,3.2vw,46px) 64px;
+  display:grid;grid-template-columns:minmax(0,318px) minmax(0,1fr);
+  gap:clamp(26px,3.4vw,50px);align-items:start}
 .left{position:sticky;top:clamp(16px,2.2vw,30px);min-width:0}
 
 /* 工牌画布：原来固定全屏，现在只占左栏上半部分 */
@@ -1258,35 +1258,36 @@ body{background:#fff}
 .intro{margin-top:clamp(4px,1vw,12px)}
 .intro .sp-name{position:static!important;left:auto!important;bottom:auto!important;
   display:flex!important;transform:none!important;margin:0 0 14px;
-  font-size:clamp(28px,2.7vw,36px);line-height:1;letter-spacing:-.035em}
+  font-size:clamp(25px,2.3vw,31px);line-height:1;letter-spacing:-.035em}
 .intro .lead{font-size:15px;font-weight:650;line-height:1.55;color:var(--ink);margin:0 0 10px}
-.intro .desc{font-size:13px;line-height:1.95;color:var(--ink-soft);margin:0 0 14px}
+.intro .desc{font-size:12.8px;line-height:1.85;color:var(--ink-soft);margin:0 0 14px}
 
 /* 三个账号：@ 蓝色可点 */
-.hits{list-style:none;margin:0 0 15px;padding:0;display:grid;gap:8px;
-  font-size:12.6px;line-height:1.7;color:var(--ink-soft)}
+.hits{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px;
+  font-size:12.4px;line-height:1.72;color:var(--ink-soft)}
 .hits li{display:block}
 .hits .ico{display:inline-block;width:1.15em;text-align:left;margin-right:2px}
-.hits a{color:#2F6BFF;font-weight:600;text-decoration:none;
-  border-bottom:1px solid rgba(47,107,255,.26);padding-bottom:.5px;
-  transition:color .25s var(--ease),border-color .25s var(--ease)}
-.hits a:hover{color:#1B4FD6;border-bottom-color:#1B4FD6}
+.hits a{color:var(--ink);font-weight:600;text-decoration:underline;
+  text-decoration-thickness:1px;text-underline-offset:3px;
+  text-decoration-color:rgba(27,27,25,.34);
+  transition:text-decoration-color .25s var(--ease)}
+.hits a:hover{text-decoration-color:var(--accent)}
 .hits span.t{color:var(--ink-soft)}
 
 /* 社交按钮 */
-.soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
-.soc a{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;
+.soc{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.soc a{display:inline-flex;align-items:center;gap:6px;height:33px;padding:0 11px;
   border:1px solid #ECE6E0;border-radius:999px;background:#fff;
-  font-family:var(--font-display);font-size:12.5px;font-weight:500;letter-spacing:.01em;
+  font-family:var(--font-display);font-size:12px;font-weight:500;letter-spacing:.01em;
   color:var(--ink);text-decoration:none;white-space:nowrap;
   transition:border-color .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease),color .28s var(--ease)}
-.soc a svg{display:block;width:15px;height:15px;flex:none}
+.soc a svg{display:block;width:14px;height:14px;flex:none}
 .soc a:hover{border-color:#D9D0C7;transform:translateY(-1.5px);
   box-shadow:0 8px 18px -12px rgba(20,15,5,.55)}
 
 /* 右栏：纵向弹性排布，GitHub 块贴到与左栏底部齐平的位置 */
 .right{min-width:0}
-.blk + .blk{margin-top:clamp(26px,3vw,38px)}
+.blk + .blk{margin-top:clamp(24px,2.6vw,34px)}
 .blk-head{display:flex;align-items:baseline;gap:10px;
   padding-bottom:11px;border-bottom:1px solid var(--line)}
 .blk-head h2{font-family:var(--font-display);font-size:12px;font-weight:600;
@@ -1296,26 +1297,26 @@ body{background:#fff}
   letter-spacing:.04em;color:var(--ink-soft);text-decoration:none;transition:color .3s var(--ease)}
 .blk-head .cnt-link:hover{color:var(--accent)}
 
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .pcard{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;
-  gap:11px;padding:16px 17px 15px;border:1px solid var(--line);border-radius:18px;background:#fff;
+  gap:10px;padding:13px 15px 12px;border:1px solid var(--line);border-radius:16px;background:#fff;
   text-decoration:none;color:inherit;overflow:hidden;
   transition:border-color .35s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease)}
 .pcard:hover{border-color:color-mix(in srgb,var(--accent) 42%,var(--line));
   transform:translateY(-2px);box-shadow:0 12px 30px -18px rgba(20,15,5,.3)}
 /* 真 logo 图标：白底细边框小方块，各站标志统一尺寸 */
-.pico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;grid-row:1;
+.pico{width:29px;height:29px;border-radius:8px;display:grid;place-items:center;grid-row:1;
   border:1px solid #EFE9E3;background:#fff;overflow:hidden;padding:4px;
   box-shadow:0 1px 2px rgba(20,15,5,.04)}
 .pico img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;
   object-fit:contain;filter:none}
 .pico.wide img{width:100%;height:auto}
-.pname{font-family:var(--font-display);font-size:14px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.pname{font-family:var(--font-display);font-size:13.5px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
 .parr{font-size:12px;color:var(--ink-faint);transition:color .3s,transform .3s var(--ease)}
 .pcard:hover .parr{color:var(--accent);transform:translate(1px,-1px)}
-.pdesc{grid-column:1/-1;margin:2px 0 0;font-size:12px;line-height:1.7;color:var(--ink-soft)}
+.pdesc{grid-column:1/-1;margin:2px 0 0;font-size:11.6px;line-height:1.6;color:var(--ink-soft)}
 
-.ghbox{margin-top:16px;padding:16px 14px;border:1px solid var(--line);border-radius:18px;background:#fff;
+.ghbox{margin-top:14px;padding:14px 12px;border:1px solid var(--line);border-radius:16px;background:#fff;
   overflow-x:auto;-webkit-overflow-scrolling:touch}
 .ghbox img{display:block;width:100%;min-width:520px;height:auto}
 
@@ -1607,17 +1608,14 @@ body{background:#fff}
       <div class="sp-name" aria-hidden="true"><span class="sp-sol"><span class="sp-ltr">S</span><span class="sp-ltr">o</span><span class="sp-ltr">l</span></span><span class="sp-young"><span class="sp-ltr">Y</span><span class="sp-ltr">o</span><span class="sp-ltr">u</span><span class="sp-ltr">n</span><span class="sp-ltr">g</span></span></div>
       <p class="desc">我是SolYoung（宋杨），一位自媒体内容创作者，同时也是摄影师和剪辑师。这些年我一直在内容、摄影、视频、AI和各种新的创作方式之间来回试探——不是想成为某个领域的专家，而是享受创造的过程。</p>
       <ul class="hits">
-        <li><span class="ico">📷</span><a href="https://v.douyin.com/JHN2VxhUJPA/" target="_blank" rel="noopener">@楊十八呀</a><span class="t"> — 摄影与影像，记录镜头里的世界。</span></li>
+        <li><span class="ico">📷</span><a href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a><span class="t"> — 摄影与影像，记录镜头里的世界。</span></li>
         <li><span class="ico">🚀</span><a href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a><span class="t"> — 创业与创造，记录从0到1的过程。</span></li>
-        <li><span class="ico">✳️</span><a href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a><span class="t"> — X上的实时动态、灵感与思考。</span></li>
+        <li><span class="ico">👨‍💻</span><a href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a><span class="t"> — 属于每个人的生命成长频道。</span></li>
       </ul>
-      <p class="lead">把人生，当成一场游戏来经营。持续探索，持续创造。</p>
       <div class="soc">
         <a href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B0B0B" d="M16.7 5.9A5.2 5.2 0 0 1 15.3 3h-2.9v12.3a2.5 2.5 0 1 1-1.9-2.4V9.9a5.4 5.4 0 1 0 4.8 5.4V9.9a7.8 7.8 0 0 0 4.4 1.4V8.4a5.1 5.1 0 0 1-3-2.5Z"/></svg><span>抖音</span></a>
-        <a href="https://xhslink.cn/o/3jCpgD8H8EL" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#FF2442"/><text x="12" y="14.6" text-anchor="middle" font-size="6" font-weight="700" letter-spacing="-.4" fill="#fff">小红书</text></svg><span>小红书</span></a>
         <a href="javascript:void(0)" id="wxBtn2" role="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#07C160"/><path fill="#fff" d="M10.2 5.6c-3.1 0-5.7 2.1-5.7 4.7 0 1.5.8 2.8 2.1 3.7l-.5 1.8 2-1c.5.2 1.1.2 1.7.2h.4a4.4 4.4 0 0 1-.2-1.3c0-2.5 2.5-4.5 5.6-4.5h.5c-.6-2.1-3-3.6-5.9-3.6Zm-2 2.5a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Zm3.9 0a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Zm2.2 3.3c-2.7 0-4.9 1.6-4.9 3.6s2.2 3.6 4.9 3.6c.6 0 1.1-.1 1.6-.2l1.8.9-.5-1.6c1-.7 1.7-1.8 1.7-3 0-1.9-2.2-3.3-4.6-3.3Zm-1.7 2.1a.65.65 0 1 1 0 1.3.65.65 0 0 1 0-1.3Zm3.4 0a.65.65 0 1 1 0 1.3.65.65 0 0 1 0-1.3Z"/></svg><span>微信</span></a>
         <a href="https://x.com/SolYoungA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#0B0B0B"/><path transform="translate(4.4 4.4) scale(.64)" fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a>
-        <a href="https://www.youtube.com/@SolYoungA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#FF0000"/><path fill="#fff" d="M9.8 7.9 16.4 12l-6.6 4.1z"/></svg><span>YouTube</span></a>
         <a href="https://github.com/SolYoung-Ai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B0B0B" d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.17 9.05 7.57 10.52.55.1.75-.24.75-.53v-1.86c-3.08.67-3.73-1.48-3.73-1.48-.5-1.29-1.23-1.63-1.23-1.63-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.98-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.5 10.5 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.6 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.6 5.2-5.07 5.47.4.35.76 1.03.76 2.08v3.08c0 .29.2.64.76.53a11.1 11.1 0 0 0 7.56-10.52C23.1 5.33 18.27.5 12 .5Z"/></svg><span>GitHub</span></a>
       </div>
     </div>
