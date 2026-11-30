@@ -882,16 +882,6 @@ html,body{overscroll-behavior-x:none}
         <span class="qn-name" data-i18n="qn-works">项目<span class="qn-en">Projects</span></span>
         <span class="qn-arr">→</span>
       </a>
-      <a class="qn" href="now/">
-        <span class="qn-num">02</span>
-        <span class="qn-name" data-i18n="qn-now">构建<span class="qn-en">Build</span></span>
-        <span class="qn-arr">→</span>
-      </a>
-      <a class="qn" href="blog/">
-        <span class="qn-num">03</span>
-        <span class="qn-name" data-i18n="qn-thoughts">博客<span class="qn-en">Blog</span></span>
-        <span class="qn-arr">→</span>
-      </a>
       <a class="qn" href="about/">
         <span class="qn-num">04</span>
         <span class="qn-name" data-i18n="qn-about">关于我<span class="qn-en">About</span></span>
@@ -946,31 +936,9 @@ html,body{overscroll-behavior-x:none}
   </div>
 </section>
 
-<!-- ===== EXPERIMENTS ===== -->
-<section class="section" id="experiments" style="background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="container">
-    <div class="sec-head rv">
-      <h2 class="display sec-title"><a class="now-title-link" href="now/" aria-label="查看全部构建" data-i18n="sec-now">构建 <span class="serif accent">BUILD</span></a></h2>
-      <span class="sec-num">02</span>
-    </div>
 
-    <div class="now-feed" id="nowFeedHome"></div>
 
-    <a class="now-more rv" href="now/" aria-label="查看全部动态">VIEW ALL BUILD <span class="now-more-arr">→</span></a>
-  </div>
-</section>
 
-<!-- ===== NOTES ===== -->
-<section class="section" id="notes">
-  <div class="container">
-    <div class="sec-head rv">
-      <h2 class="display sec-title"><a class="now-title-link" href="blog/" aria-label="查看全部博客" data-i18n="sec-thoughts">博客 <span class="serif accent">Blog</span></a></h2>
-      <span class="sec-num">04</span>
-    </div>
-    <div class="notes" id="notesList"></div>
-    <a class="now-more rv" href="blog/" aria-label="查看全部博客">VIEW ALL POSTS <span class="now-more-arr">→</span></a>
-  </div>
-</section>
 
 <!-- ===== ABOUT ===== -->
 <section class="section" id="about" style="background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
@@ -1409,13 +1377,7 @@ html,body{overscroll-behavior-x:none}
       nowIO.observe(el);
     });
   }
-  if(nowFeed){
-    fetch('now.json?v='+Date.now(),{cache:'no-store'})
-      .then(function(r){ return r.json(); })
-      .then(function(d){ renderNow(d); })
-      .catch(function(){ nowFeed.innerHTML = '<p class="now-fail">动态需要在线访问加载。</p>'; });
-  window.__renderNow = function(){ if(nowData) renderNow(nowData); };
-  }
+  /* BUILD 已下线 */
 
   // ---- Project Window Modal ----
   (function(){
@@ -1542,12 +1504,7 @@ html,body{overscroll-behavior-x:none}
       notesList.appendChild(el); nIO.observe(el);
     });
   }
-  if(notesList){
-    fetch('thoughts.json?v='+Date.now(),{cache:'no-store'})
-      .then(function(r){ return r.json(); })
-      .then(function(d){ renderNotes(d.filter(function(x){ return x.published; })); })
-      .catch(function(){ notesList.innerHTML = '<p class="muted">文章需要在线访问加载。</p>'; });
-  }
+  /* 博客已下线 */
 })();
 // ---- Card tilt (desktop, pointer, reduced-motion aware) ----
 (function(){
