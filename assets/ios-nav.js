@@ -34,8 +34,6 @@
     /* 「项目」不再直接跳走：先弹 SolHub 介绍，读者自己决定进不进。
        弹窗 DOM / 逻辑在 assets/solhub-modal.js（首页是内联同款）。 */
     { id:'drGoWorks',   modal:'solhub', zh:'项目', en:'Projects', icon:'<rect x="2.6" y="2.6" width="6.2" height="6.2" rx="1.8"/><rect x="11.2" y="2.6" width="6.2" height="6.2" rx="1.8"/><rect x="2.6" y="11.2" width="6.2" height="6.2" rx="1.8"/><rect x="11.2" y="11.2" width="6.2" height="6.2" rx="1.8"/>' },
-    { id:'drGoNow',     href:P+'now/',   zh:'构建',   en:'Build',    icon:'<path d="M11.4 2.6 4.8 11h4.2l-1.4 6.4L15.2 9H11z"/>' },
-    { id:'drGoBlog',    href:P+'blog/',  zh:'博客',   en:'Blog',     icon:'<path d="M4.4 2.8h8.1l3.2 3.2v11.2H4.4z"/><path d="M12.2 2.9v3.4h3.4M7.2 10.4h5.6M7.2 13.6h3.8"/>' },
     { id:'drAbout',     href:'',         zh:'关于我', en:'About',    icon:'<circle cx="10" cy="6.9" r="3.3"/><path d="M3.9 17.1c.6-3.3 3.1-5.3 6.1-5.3s5.5 2 6.1 5.3"/>' },
     { id:'drContact',   href:'',         zh:'联系',   en:'Contact',  icon:'<rect x="2.6" y="4.4" width="14.8" height="11.2" rx="2.6"/><path d="m3.4 6 6.6 4.6L16.6 6"/>' }
   ];

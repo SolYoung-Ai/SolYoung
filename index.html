@@ -1215,6 +1215,90 @@ html[data-theme="light"]{background-color:#FFFFFF;background-image:none !importa
 }
 @media(max-width:560px){#splash .sp-rope{stroke-width:10}}
 
+
+/* ===================================================================
+   个人主页两栏布局（2026-12-01）
+   左：工牌（原开屏，物理不动）+ 简介 + 社交
+   右：项目 + GitHub 贡献
+   =================================================================== */
+html.splashing,html.splashing body{overflow:auto;height:auto}
+body{background:#fff}
+.page{max-width:1140px;margin:0 auto;
+  padding:clamp(22px,3.2vw,44px) clamp(20px,4vw,36px) 72px;
+  display:grid;grid-template-columns:minmax(0,368px) minmax(0,1fr);
+  gap:clamp(32px,4.6vw,64px);align-items:start}
+.left{position:sticky;top:clamp(20px,3vw,40px);min-width:0}
+
+/* 工牌容器：原来是 fixed 全屏遮罩，现在只是左栏里的一块画布 */
+#splash.splash{position:relative!important;inset:auto!important;
+  width:100%;height:clamp(492px,56vh,560px);
+  display:block!important;background:transparent!important;
+  overflow:visible!important;z-index:1;opacity:1!important;filter:none!important;
+  transform:none!important;visibility:visible!important;transition:none}
+#splash .badge-card{width:min(100%,286px)}
+
+/* 大字：从 splash 底部挪到简介上方，尺寸收到标题级 */
+.intro{margin-top:clamp(10px,2vw,22px)}
+.intro .sp-name{position:static!important;left:auto!important;bottom:auto!important;
+  display:flex!important;transform:none!important;margin:0 0 16px;
+  font-size:clamp(36px,3.6vw,46px);line-height:1;letter-spacing:-.035em}
+.intro .lead{font-size:16px;font-weight:600;line-height:1.5;color:var(--ink);margin:0 0 12px}
+.intro .desc{font-size:13.5px;line-height:1.9;color:var(--ink-soft);margin:0 0 20px;max-width:36em}
+.soc{display:flex;flex-wrap:wrap;gap:8px}
+.soc a{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 13px;
+  border:1px solid var(--line);border-radius:999px;background:#fff;
+  font-family:var(--font-display);font-size:12px;letter-spacing:.02em;
+  color:var(--ink);text-decoration:none;white-space:nowrap;
+  transition:border-color .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
+.soc a em{font-style:normal;color:var(--ink-faint);font-size:11px;transition:color .3s var(--ease)}
+.soc a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.soc a:hover em{color:var(--accent)}
+
+/* 右栏 */
+.right{min-width:0}
+.blk + .blk{margin-top:clamp(28px,3.4vw,40px)}
+.blk-head{display:flex;align-items:baseline;gap:10px;
+  padding-bottom:11px;border-bottom:1px solid var(--line)}
+.blk-head h2{font-family:var(--font-display);font-size:12px;font-weight:600;
+  letter-spacing:.16em;color:var(--ink);margin:0}
+.blk-head .cnt{font-family:var(--font-display);font-size:11px;letter-spacing:.1em;color:var(--ink-faint)}
+.blk-head .cnt-link{margin-left:auto;font-family:var(--font-display);font-size:11.5px;
+  letter-spacing:.04em;color:var(--ink-soft);text-decoration:none;transition:color .3s var(--ease)}
+.blk-head .cnt-link:hover{color:var(--accent)}
+
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+.pcard{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;
+  gap:10px;padding:15px 16px 14px;border:1px solid var(--line);border-radius:18px;background:#fff;
+  text-decoration:none;color:inherit;overflow:hidden;
+  transition:border-color .35s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease)}
+.pcard:hover{border-color:color-mix(in srgb,var(--accent) 42%,var(--line));
+  transform:translateY(-2px);box-shadow:0 12px 30px -18px rgba(20,15,5,.3)}
+.pico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+  font-family:var(--font-display);font-size:12px;font-weight:700;color:#fff;
+  background:var(--pc,#E87028);grid-row:1}
+.pname{font-family:var(--font-display);font-size:14px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.parr{font-size:12px;color:var(--ink-faint);transition:color .3s,transform .3s var(--ease)}
+.pcard:hover .parr{color:var(--accent);transform:translate(1px,-1px)}
+.pdesc{grid-column:1/-1;margin:2px 0 0;font-size:12px;line-height:1.7;color:var(--ink-soft)}
+
+.ghbox{margin-top:14px;padding:16px 14px;border:1px solid var(--line);border-radius:18px;background:#fff;
+  overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ghbox img{display:block;width:100%;min-width:520px;height:auto}
+
+@media(max-width:900px){
+  .page{grid-template-columns:1fr;gap:30px}
+  .left{position:static}
+  #splash.splash{height:clamp(472px,58vh,530px)}
+  #splash .badge-card{width:min(74%,248px)}
+}
+@media(max-width:620px){
+  .pgrid{grid-template-columns:1fr}
+  .ghbox img{min-width:460px}
+}
+/* 旧长页残留与开屏专属件：首页已不需要 */
+.nav,.mobile-menu,.progress,.grain,.xbar,.backtop,.cursel,.hprev,
+.dr-scrim,.dr-panel,.ab-scrim,.ab-panel,.ct-scrim,.ct-modal,.sh-scrim,.sh-modal,
+.win-modal,.lb,.qr-overlay,.sp-corner,#wxBtn{display:none!important}
 </style>
 <link rel="preload" as="image" href="assets/avatar.webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/ios.css">
@@ -1362,8 +1446,9 @@ html[data-theme="light"]{background-color:#FFFFFF;background-image:none !importa
 
 <!-- ===== HERO ===== -->
 <!-- ===== 开屏 Splash ===== -->
+<div class="page">
+  <aside class="left">
 <div class="splash" id="splash" role="dialog" aria-label="SolYoung 开屏">
-  <a class="sp-corner sp-tr" id="spEnter" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">进入我的世界<span class="arr">&rarr;</span></a>
 
   <div class="sp-stage">
     <svg class="sp-ropes" id="spRopes" aria-hidden="true" focusable="false">
@@ -1466,9 +1551,63 @@ html[data-theme="light"]{background-color:#FFFFFF;background-image:none !importa
         <span class="badge-edge" aria-hidden="true"></span>
         <span class="badge-rim" aria-hidden="true"></span>
       </div>
-
-    <div class="sp-name" aria-hidden="true"><span class="sp-sol"><span class="sp-ltr">S</span><span class="sp-ltr">o</span><span class="sp-ltr">l</span></span><span class="sp-young"><span class="sp-ltr">Y</span><span class="sp-ltr">o</span><span class="sp-ltr">u</span><span class="sp-ltr">n</span><span class="sp-ltr">g</span></span></div>
   </div>
+</div>
+    <div class="intro">
+      <div class="sp-name" aria-hidden="true"><span class="sp-sol"><span class="sp-ltr">S</span><span class="sp-ltr">o</span><span class="sp-ltr">l</span></span><span class="sp-young"><span class="sp-ltr">Y</span><span class="sp-ltr">o</span><span class="sp-ltr">u</span><span class="sp-ltr">n</span><span class="sp-ltr">g</span></span></div>
+      <p class="lead">把人生，当成一场游戏来经营。</p>
+      <p class="desc">内容创作者，做拍摄也做剪辑。这些年一直在内容、摄影、视频和 AI 之间来回试探——不是想成为某个领域的专家，而是享受「把一件事亲手做成」的过程。这个网站是一个持续更新的个人存档。</p>
+      <div class="soc">
+          <a href="https://v.douyin.com/JHN2VxhUJPA/" target="_blank" rel="noopener"><span>抖音 · 楊十八呀</span><em>37K</em></a>
+          <a href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener"><span>抖音 · SolYoung</span><em>1.1K</em></a>
+          <a href="https://v.douyin.com/1qeGOojqjSE/" target="_blank" rel="noopener"><span>抖音 · 野心互联</span><em>87K</em></a>
+          <a href="https://github.com/SolYoung-Ai" target="_blank" rel="noopener"><span>GitHub</span><em>SolYoung-Ai</em></a>
+      </div>
+    </div>
+  </aside>
+  <main class="right">
+    <section class="blk">
+      <div class="blk-head"><h2>我的项目</h2><span class="cnt">05</span></div>
+      <div class="pgrid">
+        <a class="pcard" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">
+          <span class="pico" style="--pc:#E87028">S</span>
+          <span class="pname">SolHub</span>
+          <span class="parr">↗</span>
+          <p class="pdesc">独立产品发现平台与在线工具箱</p>
+        </a>
+        <a class="pcard" href="https://myos.solyoung.top/" target="_blank" rel="noopener">
+          <span class="pico" style="--pc:#2F6BFF">M</span>
+          <span class="pname">My.OS</span>
+          <span class="parr">↗</span>
+          <p class="pdesc">个人创作工作台：记录、思考、创作、发布、归档</p>
+        </a>
+        <a class="pcard" href="https://verity.solyoung.top/" target="_blank" rel="noopener">
+          <span class="pico" style="--pc:#12B886">V</span>
+          <span class="pname">Verity</span>
+          <span class="parr">↗</span>
+          <p class="pdesc">快测 — 想做的东西，先跑一遍</p>
+        </a>
+        <a class="pcard" href="https://camera.solyoung.top/" target="_blank" rel="noopener">
+          <span class="pico" style="--pc:#8A63FF">C</span>
+          <span class="pname">CamSim</span>
+          <span class="parr">↗</span>
+          <p class="pdesc">摄影参数模拟器：按相机与场景给出可执行方案</p>
+        </a>
+        <a class="pcard" href="https://luna.solyoung.top/" target="_blank" rel="noopener">
+          <span class="pico" style="--pc:#F5A524">L</span>
+          <span class="pname">LunaSol</span>
+          <span class="parr">↗</span>
+          <p class="pdesc">更轻的 AI 工作台，用你自己的模型 Key 直接对话</p>
+        </a>
+      </div>
+    </section>
+    <section class="blk">
+      <div class="blk-head"><h2>GitHub 贡献</h2><a class="cnt-link" href="https://github.com/SolYoung-Ai" target="_blank" rel="noopener">@SolYoung-Ai ↗</a></div>
+      <div class="ghbox">
+        <img src="https://ghchart.rshah.org/E87028/SolYoung-Ai" alt="SolYoung 的 GitHub 贡献图" referrerpolicy="no-referrer">
+      </div>
+    </section>
+  </main>
 </div>
 
 
@@ -1895,13 +2034,7 @@ html[data-theme="light"]{background-color:#FFFFFF;background-image:none !importa
       nowIO.observe(el);
     });
   }
-  if(nowFeed){
-    fetch('now.json?v='+Date.now(),{cache:'no-store'})
-      .then(function(r){ return r.json(); })
-      .then(function(d){ renderNow(d); })
-      .catch(function(){ nowFeed.innerHTML = '<p class="now-fail">动态需要在线访问加载。</p>'; });
-  window.__renderNow = function(){ if(nowData) renderNow(nowData); };
-  }
+  /* BUILD 功能已下线（2026-12-01） */
 
   // ---- Project Window Modal ----
   (function(){
@@ -2027,12 +2160,7 @@ html[data-theme="light"]{background-color:#FFFFFF;background-image:none !importa
       notesList.appendChild(el); nIO.observe(el);
     });
   }
-  if(notesList){
-    fetch('thoughts.json?v='+Date.now(),{cache:'no-store'})
-      .then(function(r){ return r.json(); })
-      .then(function(d){ renderNotes(d.filter(function(x){ return x.published; })); })
-      .catch(function(){ notesList.innerHTML = '<p class="muted">文章需要在线访问加载。</p>'; });
-  }
+  /* 博客功能已下线（2026-12-01） */
 })();
 // ---- Card tilt (desktop, pointer, reduced-motion aware) ----
 (function(){
@@ -2436,7 +2564,7 @@ html[data-theme="light"]{background-color:#FFFFFF;background-image:none !importa
   var LAG=0.62;     // 拖拽时力矩造成的最大倾角（弧度 / 满力臂）
   var RAMP=56;      // 拖出多少像素才到满倾角
 
-  var W=0,H=0,ANCH=120,RISE=200,HANG=-50,D=0;
+  var W=0,H=0,ANCH=120,RISE=200,HANG=-50,D=0,OX=0,OY=0;
   var R0=1,APEX_Y=0,HOME_X=0,L0=1,AX0=0,AX1=0,w0sq=1,halfDiag=1,tiltMax=0.46,VL=0,VR=0,VY=0;
   var px=0,py=0,vx=0,vy=0,th=0,om=0,stretch=1,wind=0;
   var ry=0,ryv=0,rx=0,rxv=0;   // 绕竖直轴 / 水平轴的 3D 翻转角与角速度（弧度）
@@ -2486,7 +2614,10 @@ html[data-theme="light"]{background-color:#FFFFFF;background-image:none !importa
     var keepFall=null;
     if(dropOn&&falling&&!reduce) keepFall={px:px,py:py,vx:vx,vy:vy,th:th,om:om,stretch:stretch};
 
-    var vw=window.innerWidth, vh=window.innerHeight;
+    var cr=splash.getBoundingClientRect();
+    OX=Math.round(cr.left); OY=Math.round(cr.top);
+    var vw=Math.round(cr.width)||window.innerWidth, vh=Math.round(cr.height)||window.innerHeight;
+    var wvw=window.innerWidth;
     var cx=Math.round(vw/2);
     HOME_X=cx;
     // 卡片静态位置：略低于画面中心，让巨型姓名在底部与之交叠
@@ -2520,7 +2651,7 @@ html[data-theme="light"]{background-color:#FFFFFF;background-image:none !importa
     // （手机 390 宽、卡片 300 宽，转 26° 外框就有 445，必然出屏）。
     // 允许每边出屏 6px，剩下的靠收角度保证。
     tiltMax=0.46;
-    var maxHx=(vw+12)/2;
+    var maxHx=(wvw+12)/2;
     if(halfDiag>maxHx){
       var t0=Math.atan2(H/2,W/2)-Math.acos(maxHx/halfDiag);
       if(t0<0.14) t0=0.14;
@@ -2855,7 +2986,7 @@ html[data-theme="light"]{background-color:#FFFFFF;background-image:none !importa
 
     card.addEventListener('pointerenter',function(e){
       hover=true;
-      if(e.clientX!==undefined) pointerX=e.clientX;
+      if(e.clientX!==undefined) pointerX=e.clientX-OX;
     });
     card.addEventListener('pointerleave',function(){ hover=false; hoverOutT=performance.now(); });
 
@@ -2864,15 +2995,15 @@ html[data-theme="light"]{background-color:#FFFFFF;background-image:none !importa
       e.preventDefault();
       dragging=true;
       card.classList.add('is-drag');
-      pointerX=e.clientX; pointerY=e.clientY;
-      dragSX=e.clientX; dragSY=e.clientY;   // 拖拽起点，用来算这一段手势的方向
+      pointerX=e.clientX-OX; pointerY=e.clientY-OY;
+      dragSX=e.clientX-OX; dragSY=e.clientY-OY;   // 拖拽起点，用来算这一段手势的方向
       // 相对拖拽的基准：挂点原地不动，接住残留速度，指针速度从 0 起算
       dragPX=px; dragPY=py;
       catchVX=vx; catchVY=vy; catchT=0;
-      pPX=e.clientX; pPY=e.clientY; pSpd=0; pSpdN=0;
+      pPX=e.clientX-OX; pPY=e.clientY-OY; pSpd=0; pSpdN=0;
       // 记下抓在卡片的哪个局部位置（相对挂点，沿卡片横轴 / 纵轴）
       var ux=Math.sin(th), uy=Math.cos(th), rx=uy, ry=-ux;
-      var dx=e.clientX-px, dy=e.clientY-py;
+      var dx=(e.clientX-OX)-px, dy=(e.clientY-OY)-py;
       grabX=dx*rx+dy*ry;
       grabY=dx*ux+dy*uy;
       // 钳到卡片外扩 22px 的范围。纵轴要以重心 D 为中心，否则下半张卡片
@@ -2892,7 +3023,7 @@ html[data-theme="light"]{background-color:#FFFFFF;background-image:none !importa
     // window 级监听与 capture 无关，drop 掉 capture 也照样跟手。
     window.addEventListener('pointermove',function(e){
       if(!dragging) return;
-      pointerX=e.clientX; pointerY=e.clientY;
+      pointerX=e.clientX-OX; pointerY=e.clientY-OY;
     },{passive:true});
     function endDrag(){
       if(!dragging) return;
@@ -3384,9 +3515,10 @@ html[data-theme="light"]{background-color:#FFFFFF;background-image:none !importa
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var G=3200, REST=0.26, VSTOP=280, H=window.innerHeight||800;
-  var W=window.innerWidth||1280;
-  var EXP=Math.max(9,Math.min(36,W*0.028));   /* 下坠时横向展开幅度：随视口缩放，小屏才不会被甩出画面 */
-  var DD=W<620?0.13:0.07;                     /* 小屏靠时间错峰，避免相邻字母叠成一团 */
+  /* 名字现在住在左栏，宽度基准取它自己的容器，不再用视口宽（否则字母会被甩到右栏去） */
+  var W=(name.parentElement&&name.parentElement.offsetWidth)||window.innerWidth||1280;
+  var EXP=Math.max(6,Math.min(15,W*0.030));   /* 下坠时横向展开幅度 */
+  var DD=W<440?0.11:0.075;                    /* 窄栏靠时间错峰，避免相邻字母叠成一团 */
   var SNAP0=0.20, SNAP1=0.38;                 /* 磁吸归位时长区间：位移越大给的时间略多，小位移干脆利落 */
   var items=ltrs.map(function(el,i){
     el.classList.add('is-falling');
