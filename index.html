@@ -1721,7 +1721,7 @@ html[data-lang="en"] .soc a{padding:0 7px;gap:5px;font-size:11px}
       </div>
     </section>
     <section class="blk">
-      <div class="blk-head"><h2 data-i18n="blk-gh">GitHub 贡献</h2><a class="cnt-link" href="https://github.com/SolYoung-Ai" target="_blank" rel="noopener">@SolYoung-Ai ↗</a></div>
+      <div class="blk-head"><h2 data-i18n="blk-gh">GitHub</h2><a class="cnt-link" href="https://github.com/SolYoung-Ai" target="_blank" rel="noopener">@SolYoung-Ai ↗</a></div>
       <div class="ghbox">
         <img src="https://ghchart.rshah.org/E87028/SolYoung-Ai" alt="SolYoung 的 GitHub 贡献图" referrerpolicy="no-referrer">
       </div>
@@ -1947,7 +1947,7 @@ html[data-lang="en"] .soc a{padding:0 7px;gap:5px;font-size:11px}
     'soc-xhs': {zh:'小红书', en:'RED'},
     'soc-wechat': {zh:'微信', en:'WeChat'},
     'blk-projects': {zh:'我的项目', en:'Projects'},
-    'blk-gh': {zh:'GitHub 贡献', en:'GitHub Activity'},
+    'blk-gh': {zh:'GitHub', en:'GitHub'},
     'pdesc-solhub': {zh:'独立产品发现平台与在线工具箱', en:'A discovery platform for indie products, plus everyday web tools'},
     'pdesc-myos': {zh:'个人创作工作台：记录、思考、创作、发布、归档', en:'A personal workspace: capture, think, create, publish, archive'},
     'pdesc-verity': {zh:'性格测试聚合站：MBTI、大五人格、九型、DISC 一站式测完', en:'Personality test hub: MBTI, Big Five, Enneagram and DISC in one place'},
@@ -3675,12 +3675,39 @@ html[data-lang="en"] .soc a{padding:0 7px;gap:5px;font-size:11px}
   var EXP=Math.max(6,Math.min(15,W*0.030));   /* 下坠时横向展开幅度 */
   var DD=W<440?0.11:0.075;                    /* 窄栏靠时间错峰，避免相邻字母叠成一团 */
   var SNAP0=0.20, SNAP1=0.38;                 /* 磁吸归位时长区间：位移越大给的时间略多，小位移干脆利落 */
+
+  /* 左栏是独立滚动容器，overflow 会把跑出去的字直接裁掉（原先按视口高度起跳，
+     名字离容器顶只有四百来像素，字母一出发就在容器外，只剩漏进来的一角）。
+     这里量出裁剪盒的上沿与左右边界，让整段下坠都发生在可见区域内。 */
+  var PADX=14, MAXUP=H*0.58, clipBox=null;
+  if(window.matchMedia('(min-width:901px)').matches){
+    var anc=name.parentElement;
+    while(anc&&anc!==document.body){
+      var acs=window.getComputedStyle(anc);
+      if(acs.overflowY!=='visible'||acs.overflowX!=='visible'){clipBox=anc.getBoundingClientRect();break;}
+      anc=anc.parentElement;
+    }
+    if(clipBox){
+      var nb=name.getBoundingClientRect();
+      MAXUP=Math.max(56,nb.top-clipBox.top-8);   /* 最多只能往上跑这么高，再高就出框了 */
+    }
+  }
+
   var items=ltrs.map(function(el,i){
     el.classList.add('is-falling');
-    return {el:el,
-      y:-(H*0.58+i*36+Math.random()*70),
+    /* 每个字母的横向余量各算各的：S 靠左、g 靠右，可用区间并不一样 */
+    var xmin=-9999, xmax=9999;
+    if(clipBox){
+      var r=el.getBoundingClientRect();
+      xmin=(clipBox.left+PADX)-r.left;
+      xmax=(clipBox.right-PADX)-r.right;
+      if(xmax<xmin){ xmin=xmax=(xmin+xmax)/2; }
+    }
+    return {el:el,xmin:xmin,xmax:xmax,
+      /* 起点压着裁剪线内侧：再高一点点，第一帧就会有半个字被切 */
+      y:-(MAXUP-Math.random()*6),
       vy:Math.random()*140,
-      x:(i-3.5)*EXP+(Math.random()*2-1)*12,
+      x:Math.max(xmin,Math.min(xmax,(i-3.5)*EXP+(Math.random()*2-1)*12)),
       vx:(Math.random()*2-1)*16,
       th:(Math.random()<0.5?-1:1)*(0.10+Math.random()*0.14),thv:0,
       om:(Math.random()<0.5?-1:1)*(0.5+Math.random()*0.65),
@@ -3720,6 +3747,9 @@ html[data-lang="en"] .soc a{padding:0 7px;gap:5px;font-size:11px}
 
       if(!it.settled){
         it.vy+=G*dt; it.y+=it.vy*dt; it.x+=it.vx*dt; it.th+=it.om*dt;
+        /* 横移一旦贴到容器左右边界就刹住并轻微回弹，别让字被切掉轮廓 */
+        if(it.x<it.xmin){it.x=it.xmin;it.vx=Math.abs(it.vx)*0.6;}
+        else if(it.x>it.xmax){it.x=it.xmax;it.vx=-Math.abs(it.vx)*0.6;}
         /* 自转随下落衰减并封顶在 ±29°：避免落地时出现 40°+ 的大角度，
            那样回正时像"甩"而不是"吸" */
         it.om*=1-1.2*dt;
