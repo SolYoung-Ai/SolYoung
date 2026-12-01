@@ -874,7 +874,7 @@ html.splashing,html.splashing body{overflow:hidden;height:100%}
 }
 
 /* 绳索层：与视口同一坐标系（无 viewBox，1 用户单位 = 1px），端点由物理引擎逐帧写入 */
-.sp-ropes{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2;
+.sp-ropes{position:absolute;inset:0;bottom:auto;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 64px);
   mask-image:linear-gradient(to bottom,transparent 0,#000 64px)}
 .sp-rope-shadow{fill:none;stroke:rgba(34,26,14,.13);stroke-width:13;stroke-linecap:round;stroke-linejoin:round;
@@ -1114,7 +1114,7 @@ html.splashing,html.splashing body{overflow:hidden;height:100%}
 }
 
 /* 绳索层：与视口同一坐标系（无 viewBox，1 用户单位 = 1px），端点由物理引擎逐帧写入 */
-.sp-ropes{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2;
+.sp-ropes{position:absolute;inset:0;bottom:auto;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 64px);
   mask-image:linear-gradient(to bottom,transparent 0,#000 64px)}
 .sp-rope-shadow{fill:none;stroke:rgba(34,26,14,.13);stroke-width:13;stroke-linecap:round;stroke-linejoin:round;
@@ -2672,6 +2672,9 @@ html[data-lang="en"] .soc a{padding:0 7px;gap:5px;font-size:11px}
 (function(){
   var splash=document.getElementById('splash');
   if(!splash) return;
+  /* 左栏是真正会裁切工牌的那条线（overflow 容器）。工牌可以活动的范围就是它，
+     不是画布里那个 372×390 的小舞台 —— 按画布夹会凭空造出一道看不见的墙。 */
+  var leftCol=splash.closest('.left')||null;
   var html=document.documentElement;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   html.classList.add('splashing');
@@ -2777,11 +2780,34 @@ html[data-lang="en"] .soc a{padding:0 7px;gap:5px;font-size:11px}
     card.style.transformOrigin='50% '+r1(HANG)+'px';
     D=H/2-HANG;                       // 扣环 → 卡片几何中心
 
-    APEX_Y=-RISE;                     // 虚拟吊点（两条绳的收束点）高度
-    px=cx; py=homeTop+HANG;           // 挂点静止位置
+    APEX_Y=-RISE;                     // 虚拟吊点（两条绳的收束点）高度    px=cx; py=homeTop+HANG;           // 挂点静止位置
     R0=Math.max(80, py-APEX_Y);       // 摆臂长 = 吊点到扣子的距离
     AX0=cx-ANCH; AX1=cx+ANCH;
     L0=Math.sqrt(ANCH*ANCH+R0*R0);    // 单根绳的自然长度（画绳子用）
+
+    // 绳长上限跟着「可活动区」走：刚好够到左栏四角。写死 1.6 的话，
+    // 离栏边还差一大截绳子就绷住了 —— 那就是拖拽时那道空气墙。
+    (function(){
+      var host=leftCol||splash;
+      var sr=splash.getBoundingClientRect(), hr=host.getBoundingClientRect();
+      var bl=hr.left-sr.left, bt=hr.top-sr.top;
+      var bw=host.clientWidth||hr.width, bh=host.clientHeight||hr.height;
+      var pts=[[bl,bt],[bl+bw,bt],[bl,bt+bh],[bl+bw,bt+bh]], far=0;
+      for(var i=0;i<4;i++){
+        var ex=pts[i][0]-HOME_X, ey=pts[i][1]-APEX_Y;
+        var ed=Math.sqrt(ex*ex+ey*ey);
+        if(ed>far) far=ed;
+      }
+      RMAX=Math.max(1.6, far/R0*1.02);
+    })();
+
+    // 绳索层的画布也要盖到左栏底：工牌能被拖到舞台下方，绳子得跟着画下去，
+    // 否则会被 mask 的边界切断。高度取左栏可视高（正好等于栏高），不会多撑出空白滚动。
+    if(ropesSvg && leftCol){
+      var rh=leftCol.clientHeight||Math.round(window.innerHeight)||800;
+      ropesSvg.style.height=Math.max(rh, splash.clientHeight)+'px';
+    }
+
     // 开屏的吊点在视口上方（看不见），真正常驻画面里的是绳子穿过视口上沿(y=0)的那一点。
     // 直接把这个点当锚点：x 由静止时的走向求交得到 → 常数，摆动时顶端一动不动。
     var kv=1-RISE/R0;
@@ -2854,17 +2880,28 @@ html[data-lang="en"] .soc a{padding:0 7px;gap:5px;font-size:11px}
   // 贴着墙拖时「拖出去→夹回来」每帧互相追，卡片会左右抖 ±50px（实测过）。
   // 框的依据写「画布」不是 window：画布只是左栏里 372×~390 的舞台，按视口算会滑到栏外被裁。
   // M 留 26：卡片还有 perspective + rotateX/Y，3D 投影比 2D 框宽十几像素，不留够就仍会露头。
-  var CLAMP_M=14;
+  // 可活动区 = 左栏可视区（真正会把工牌裁掉的那条线）。画布只是舞台，
+  // 按画布夹等于在 372×390 里画个看不见的框，拖到一半就撞墙。
+  // M 留 8：卡片还有 perspective + rotateX/Y，3D 投影比 2D 框宽一点点，贴边时别露头。
+  var CLAMP_M=8;
+  function clampBox(){
+    var sr=splash.getBoundingClientRect();
+    var host=leftCol||splash;
+    var hr=host.getBoundingClientRect();
+    return {l:hr.left-sr.left, t:hr.top-sr.top,
+      w:host.clientWidth||hr.width, h:host.clientHeight||hr.height,
+      cx:(hr.left-sr.left)+(host.clientWidth||hr.width)/2,
+      cy:(hr.top-sr.top)+(host.clientHeight||hr.height)/2};
+  }
   function clampCard(){
     var c=Math.cos(th), s=Math.sin(th);
     var hx=(W/2)*Math.abs(c)+(H/2)*Math.abs(s);
     var hy=(W/2)*Math.abs(s)+(H/2)*Math.abs(c);
     var ccx=px+D*s, ccy=py+D*c;
-    var cr=splash.getBoundingClientRect();
-    var vw=Math.round(cr.width)||window.innerWidth, vh=Math.round(cr.height)||window.innerHeight, m=CLAMP_M;
+    var b=clampBox(), m=CLAMP_M;
     var nx=ccx, ny=ccy;
-    if(hx*2>vw-m*2) nx=vw/2; else nx=Math.max(hx+m,Math.min(vw-hx-m,nx));
-    if(hy*2>vh-m*2) ny=vh/2; else ny=Math.max(hy+m,Math.min(vh-hy-m,ny));
+    if(hx*2>b.w-m*2) nx=b.cx; else nx=Math.max(b.l+hx+m,Math.min(b.l+b.w-hx-m,nx));
+    if(hy*2>b.h-m*2) ny=b.cy; else ny=Math.max(b.t+hy+m,Math.min(b.t+b.h-hy-m,ny));
     if(nx!==ccx||ny!==ccy){ px+=nx-ccx; py+=ny-ccy; }
   }
 
