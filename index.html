@@ -1361,6 +1361,18 @@ body{background:#fff}
   .left::-webkit-scrollbar-thumb,.right::-webkit-scrollbar-thumb{background:#E2DBD4;border-radius:8px}
   .left::-webkit-scrollbar-thumb:hover,.right::-webkit-scrollbar-thumb:hover{background:#CFC5BC}
 }
+/* ===== 工牌去边界（2026-12-01 v5）：卡套与纸卡都不再画底/边/投影，只留照片、文字和挂绳 ===== */
+.badge-card{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.badge-card::after{display:none!important}
+.badge-card:hover{box-shadow:none!important}
+:root[data-theme="dark"] .badge-card,
+:root[data-theme="dark"] .badge-card:hover{box-shadow:none!important}
+.badge-insert{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+/* 卡套上的挂绳槽与冲孔：没有卡套就没有这些痕迹。
+   注意 .badge-slot 不能 display:none —— placeClip() 要靠它量出挂扣落点，改成 visibility:hidden 保留几何 */
+.badge-head{height:0!important;margin:0!important}
+.badge-slot{visibility:hidden!important}
+.badge-hole{display:none!important}
 /* 旧长页残留与开屏专属件：首页已不需要 */
 .nav,.mobile-menu,.progress,.grain,.xbar,.backtop,.cursel,.hprev,
 .dr-scrim,.dr-panel,.ab-scrim,.ab-panel,.ct-scrim,.ct-modal,.sh-scrim,.sh-modal,
