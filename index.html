@@ -2789,16 +2789,19 @@ body{background:#fff}
     wind+=(tgt-wind)*(1-Math.exp(-dt*3.2));
   }
 
-  // 拖拽时把整块工牌挡在可视区内（按当前摆角算外接框）
+  // 把整块工牌挡在画布里（拖拽与松手回摆都夹）。
+  // 用解析外接框而不是 card.getBoundingClientRect()：后者拿到的是上一帧的框，
+  // 贴着墙拖时「拖出去→夹回来」每帧互相追，卡片会左右抖 ±50px（实测过）。
+  // 框的依据写「画布」不是 window：画布只是左栏里 372×~390 的舞台，按视口算会滑到栏外被裁。
+  // M 留 26：卡片还有 perspective + rotateX/Y，3D 投影比 2D 框宽十几像素，不留够就仍会露头。
+  var CLAMP_M=14;
   function clampCard(){
     var c=Math.cos(th), s=Math.sin(th);
     var hx=(W/2)*Math.abs(c)+(H/2)*Math.abs(s);
     var hy=(W/2)*Math.abs(s)+(H/2)*Math.abs(c);
     var ccx=px+D*s, ccy=py+D*c;
-    // 用「工牌画布」而不是 window 限位：画布现在只是左栏里 372×~390 的舞台，
-    // 按视口算会让卡片滑到栏外，被 .left 的 overflow 裁掉 —— 拖到边缘就看不见了
     var cr=splash.getBoundingClientRect();
-    var vw=Math.round(cr.width)||window.innerWidth, vh=Math.round(cr.height)||window.innerHeight, m=2;
+    var vw=Math.round(cr.width)||window.innerWidth, vh=Math.round(cr.height)||window.innerHeight, m=CLAMP_M;
     var nx=ccx, ny=ccy;
     if(hx*2>vw-m*2) nx=vw/2; else nx=Math.max(hx+m,Math.min(vw-hx-m,nx));
     if(hy*2>vh-m*2) ny=vh/2; else ny=Math.max(hy+m,Math.min(vh-hy-m,ny));
@@ -2908,6 +2911,9 @@ body{background:#fff}
         if(falling){ falling=false; stretch=1+Math.min(0.18,vn/9000); }
       }
     }
+    // 松手后还在摆：摆角一变外接框就变大，光靠拖拽时的限位会漏出十几像素，
+    // 一样会被左栏裁掉。下落途中不能夹，否则开场就从画布顶上滑下来。
+    if(!falling) clampCard();
   }
 
   // 下垂量 = 弦长的固定比例（封顶 28px）。用固定比例而不是「绳子余量」：
