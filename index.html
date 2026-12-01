@@ -2795,10 +2795,13 @@ body{background:#fff}
     var hx=(W/2)*Math.abs(c)+(H/2)*Math.abs(s);
     var hy=(W/2)*Math.abs(s)+(H/2)*Math.abs(c);
     var ccx=px+D*s, ccy=py+D*c;
-    var vw=window.innerWidth, vh=window.innerHeight, m=10;
+    // 用「工牌画布」而不是 window 限位：画布现在只是左栏里 372×~390 的舞台，
+    // 按视口算会让卡片滑到栏外，被 .left 的 overflow 裁掉 —— 拖到边缘就看不见了
+    var cr=splash.getBoundingClientRect();
+    var vw=Math.round(cr.width)||window.innerWidth, vh=Math.round(cr.height)||window.innerHeight, m=2;
     var nx=ccx, ny=ccy;
     if(hx*2>vw-m*2) nx=vw/2; else nx=Math.max(hx+m,Math.min(vw-hx-m,nx));
-    if(hy*2>vh-104-m) ny=vh/2; else ny=Math.max(hy+104,Math.min(vh-hy-m,ny));
+    if(hy*2>vh-m*2) ny=vh/2; else ny=Math.max(hy+m,Math.min(vh-hy-m,ny));
     if(nx!==ccx||ny!==ccy){ px+=nx-ccx; py+=ny-ccy; }
   }
 
