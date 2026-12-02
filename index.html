@@ -1391,13 +1391,17 @@ html[data-lang="en"] .soc a{padding:0 7px;gap:5px;font-size:11px}
   .left::-webkit-scrollbar-thumb,.right::-webkit-scrollbar-thumb{background:#E2DBD4;border-radius:8px}
   .left::-webkit-scrollbar-thumb:hover,.right::-webkit-scrollbar-thumb:hover{background:#CFC5BC}
 }
-/* ===== 工牌去边界（2026-12-01 v5）：卡套与纸卡都不再画底/边/投影，只留照片、文字和挂绳 ===== */
+/* ===== 工牌去卡套、留纸卡（2026-12-02）：照片与文字连成一张实心白卡 ===== */
 .badge-card{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
 .badge-card::after{display:none!important}
 .badge-card:hover{box-shadow:none!important}
 :root[data-theme="dark"] .badge-card,
 :root[data-theme="dark"] .badge-card:hover{box-shadow:none!important}
-.badge-insert{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+/* 页面是纯白底，白卡必须靠投影立起来，否则完全看不见边界 */
+.badge-insert{background:var(--paper)!important;border:1px solid var(--paper-line)!important;
+  border-radius:14px!important;
+  box-shadow:0 1px 1px rgba(20,15,5,.04),0 10px 26px -18px rgba(20,15,5,.26),0 28px 62px -42px rgba(20,15,5,.26)!important}
+:root[data-theme="dark"] .badge-insert{box-shadow:0 1px 1px rgba(0,0,0,.4),0 12px 30px -18px rgba(0,0,0,.6)!important}
 /* 卡套上的挂绳槽与冲孔：没有卡套就没有这些痕迹。
    注意 .badge-slot 不能 display:none —— placeClip() 要靠它量出挂扣落点，改成 visibility:hidden 保留几何 */
 .badge-head{height:0!important;margin:0!important}
