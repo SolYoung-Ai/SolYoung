@@ -1397,11 +1397,22 @@ html[data-lang="en"] .soc a{padding:0 7px;gap:5px;font-size:11px}
 .badge-card:hover{box-shadow:none!important}
 :root[data-theme="dark"] .badge-card,
 :root[data-theme="dark"] .badge-card:hover{box-shadow:none!important}
-/* 页面是纯白底，白卡必须靠投影立起来，否则完全看不见边界 */
+/* 页面是纯白底，白卡必须靠投影立起来，否则完全看不见边界。
+   2026-12-02 加深一档：接触阴影 + 近/中/远四层叠出厚度，另加一道顶部内高光当受光面 */
 .badge-insert{background:var(--paper)!important;border:1px solid var(--paper-line)!important;
   border-radius:14px!important;
-  box-shadow:0 1px 1px rgba(20,15,5,.04),0 10px 26px -18px rgba(20,15,5,.26),0 28px 62px -42px rgba(20,15,5,.26)!important}
-:root[data-theme="dark"] .badge-insert{box-shadow:0 1px 1px rgba(0,0,0,.4),0 12px 30px -18px rgba(0,0,0,.6)!important}
+  box-shadow:
+    0 3px 6px rgba(20,15,5,.14),
+    0 9px 18px -7px rgba(20,15,5,.26),
+    0 22px 42px -18px rgba(20,15,5,.42),
+    0 48px 88px -46px rgba(20,15,5,.44),
+    inset 0 1px 0 rgba(255,255,255,.85)!important}
+:root[data-theme="dark"] .badge-insert{
+  box-shadow:
+    0 2px 4px rgba(0,0,0,.55),
+    0 7px 16px -6px rgba(0,0,0,.55),
+    0 20px 46px -20px rgba(0,0,0,.72),
+    inset 0 1px 0 rgba(255,255,255,.06)!important}
 /* 卡套上的挂绳槽与冲孔：没有卡套就没有这些痕迹。
    注意 .badge-slot 不能 display:none —— placeClip() 要靠它量出挂扣落点，改成 visibility:hidden 保留几何 */
 .badge-head{height:0!important;margin:0!important}
