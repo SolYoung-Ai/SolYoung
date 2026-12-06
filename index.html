@@ -1403,28 +1403,60 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
 /* 深色下的 GitHub 贡献图是白底位图，反相 + 转回色相，让它融进深色卡片 */
 :root[data-theme="dark"] .ghbox img{filter:invert(1) hue-rotate(180deg) saturate(1.15);opacity:.94}
 
-/* ---------- 响应式：窄屏工牌居中，名字与身份沉到首屏底部 ---------- */
+/* ---------- 响应式：窄屏沿用桌面同构布局，只把尺寸收小 ----------
+   首屏仍是「左名字 · 中工牌 · 右身份」三栏（工牌收窄、两侧文字跟着收小）；
+   介绍与项目在 620px 以上仍是左右双栏；620px 以下介绍在上、项目在下，
+   项目窗口回到桌面那套「叠成一摞」的排法（触屏没有 hover，最前面那扇的说明常显）。 */
 @media(max-width:900px){
-  .hero{height:100vh;height:100svh;min-height:560px;
-    display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
-    gap:12px;padding:0 20px clamp(26px,6vh,56px)}
-  .hero-mid{display:none}
-  .hero-left,.hero-right{width:100%;text-align:center}
-  .hero-left .sp-name{justify-content:center;font-size:clamp(32px,9vw,44px)}
-  .hero-role{font-size:15px;line-height:1.9}
-  /* 项目堆叠在窄屏改成竖排，全部可见（触屏没有 hover） */
-  .work{grid-template-columns:minmax(0,1fr);gap:clamp(32px,6vh,56px)}
-  .stack{padding-top:0}
-  .wcard,.wcard:first-child{position:static;margin-top:0;transform:none}
-  .wcard + .wcard{margin-top:14px}
-  .stack:hover .wcard:not(:hover){opacity:1}
-  /* 窄屏说明常显：.wshot 取消固定比例与裁切，让说明文字排在截图下方而不是被裁掉 */
-  .wshot{aspect-ratio:auto;overflow:visible}
-  .wshot img{height:auto;aspect-ratio:16/10}
-  .wdesc{position:static;opacity:1;transform:none;padding:10px 12px 12px;
-    background:none;color:var(--ink-soft)}
+  /* 工牌宽度：390 屏约 152px（两侧刚好放得下名字），到 900 屏封顶 300px；
+     内部尺寸全部按 392px 原档等比缩放（--u = 原档的 1/392），任何宽度下卡面比例都不变 */
+  .hero{--bw:min(31vw + 16px,300px,34vh);
+    height:100vh;height:100svh;min-height:520px;
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--bw)) minmax(0,1fr);
+    align-items:center;gap:clamp(12px,2.6vw,24px);
+    padding:0 clamp(14px,4vw,28px)}
+  .hero-mid{display:block}
+  .hero-left{text-align:right}
+  .hero-right{text-align:left}
+  .hero-left .sp-name{justify-content:flex-end;font-size:clamp(19px,5.2vw,30px)}
+  .hero-left .sp-name .sp-sol,.hero-left .sp-name .sp-young{flex:none}
+  .hero-role{font-size:clamp(10px,2.6vw,13.5px);line-height:1.75}
+  /* 窄栏里分隔点收紧一点，让身份文字尽量排成三行 */
+  .hero-role>span:not(:last-child)::after,
+  .hero-role.is-split>span:not(:last-child)>.rl:last-child::after{margin:0 .3em}
+
+  #splash{--u:calc(var(--bw)/392)}
+  #splash .badge-card{width:var(--bw);
+    padding:calc(8*var(--u))!important;border-radius:calc(10*var(--u))!important}
+  #splash .badge-card::after{inset:calc(1*var(--u))!important;border-radius:calc(9*var(--u))!important}
+  #splash .badge-head{height:calc(30*var(--u));margin:calc(-2*var(--u)) 0 calc(8*var(--u))}
+  #splash .badge-slot{width:calc(58*var(--u));height:calc(7*var(--u));border-radius:calc(4*var(--u))}
+  #splash .badge-hole{width:calc(8*var(--u));height:calc(8*var(--u));margin-top:calc(-4*var(--u))}
+  #splash .badge-hole.l{left:calc(22*var(--u))}#splash .badge-hole.r{right:calc(22*var(--u))}
+  #splash .badge-clip{top:calc(-51*var(--u));width:calc(25*var(--u));height:calc(76.9*var(--u))}
+  #splash .badge-insert{padding:calc(18*var(--u)) calc(18*var(--u)) calc(20*var(--u));
+    border-radius:calc(9*var(--u))}
+  #splash .badge-photo img{border-radius:calc(10*var(--u))}
+  #splash .badge-photo::after{inset:calc(-12*var(--u));border-radius:calc(16*var(--u))}
+  #splash .badge-foot{margin-top:calc(17*var(--u));gap:calc(12*var(--u))}
+  #splash .badge-name{font-size:calc(33*var(--u))}
+  #splash .badge-status{font-size:calc(8*var(--u));gap:calc(6*var(--u));padding-bottom:calc(3*var(--u))}
+  #splash .badge-status i{width:calc(5*var(--u));height:calc(5*var(--u));
+    box-shadow:0 0 0 calc(3*var(--u)) color-mix(in srgb,var(--accent) 15%,transparent)}
+  /* 绳子粗细同样跟着缩 */
+  #splash .sp-rope{stroke-width:calc(17*var(--u))}
+  #splash .sp-rope-hi{stroke-width:calc(2*var(--u))}
+  #splash .sp-rope-shadow{stroke-width:calc(16*var(--u))}
+  #splash .sp-rope-lo{stroke-width:calc(2*var(--u))}
+  #splash .sp-rope-core{stroke-width:calc(3.4*var(--u))}
+
+  .work{gap:clamp(20px,4vw,40px)}
 }
 @media(max-width:620px){
+  .work{grid-template-columns:minmax(0,1fr);gap:clamp(30px,5vh,46px)}
+  .work-right .stack{margin-top:0}
+  .stack{--step:46px}
+  .wcard:first-child .wdesc{opacity:1;transform:none}
   .ghbox img{min-width:460px}
 }
 /* ===== 工牌质感重做（2026-12-06）：恢复真 PVC 卡套 + 硬卡纸，角收紧 ===== */
