@@ -1391,33 +1391,73 @@ html[data-lang="en"] .soc a{padding:0 7px;gap:5px;font-size:11px}
   .left::-webkit-scrollbar-thumb,.right::-webkit-scrollbar-thumb{background:#E2DBD4;border-radius:8px}
   .left::-webkit-scrollbar-thumb:hover,.right::-webkit-scrollbar-thumb:hover{background:#CFC5BC}
 }
-/* ===== 工牌去卡套、留纸卡（2026-12-02）：照片与文字连成一张实心白卡 ===== */
-.badge-card{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
-.badge-card::after{display:none!important}
-.badge-card:hover{box-shadow:none!important}
-:root[data-theme="dark"] .badge-card,
-:root[data-theme="dark"] .badge-card:hover{box-shadow:none!important}
-/* 页面是纯白底，白卡必须靠投影立起来，否则完全看不见边界。
-   2026-12-02 加深一档：接触阴影 + 近/中/远四层叠出厚度，另加一道顶部内高光当受光面 */
-.badge-insert{background:var(--paper)!important;border:1px solid var(--paper-line)!important;
-  border-radius:14px!important;
+/* ===== 工牌质感重做（2026-12-06）：恢复真 PVC 卡套 + 硬卡纸，角收紧 ===== */
+/* 卡套：半透明硬塑料。上沿受光、下沿背光，外圈一道暗边把实物从白底上「切」出来；
+   圆角从 14px 收到 10px —— 之前那档太圆，看起来像 UI 卡片，不像一张真工牌 */
+.badge-card{
+  padding:8px!important;
+  background:linear-gradient(158deg,rgba(255,255,255,.90) 0%,rgba(238,241,245,.66) 36%,rgba(226,231,237,.62) 100%)!important;
+  border:1px solid rgba(20,15,5,.12)!important;
+  border-radius:10px!important;
   box-shadow:
-    0 2px 5px rgba(20,15,5,.13),
-    0 8px 17px -8px rgba(20,15,5,.23),
-    0 20px 40px -20px rgba(20,15,5,.33),
-    0 44px 84px -50px rgba(20,15,5,.34),
-    inset 0 1px 0 rgba(255,255,255,.85)!important}
+    0 1px 1px rgba(20,15,5,.07),
+    0 10px 20px -12px rgba(20,15,5,.30),
+    0 26px 52px -28px rgba(20,15,5,.34),
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -1px 0 rgba(20,15,5,.06)!important;
+  transition:box-shadow .5s var(--ease)}
+.badge-card:hover{box-shadow:
+    0 1px 1px rgba(20,15,5,.08),
+    0 12px 24px -12px rgba(20,15,5,.34),
+    0 30px 60px -28px rgba(20,15,5,.38),
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -1px 0 rgba(20,15,5,.06)!important}
+/* 塑料厚度：内沿再压一道亮边，和外圈暗边一起读出「两层」 */
+.badge-card::after{content:""!important;display:block!important;position:absolute;inset:1px!important;
+  border-radius:9px!important;border:1px solid rgba(255,255,255,.78)!important;pointer-events:none}
+/* 斜向一道弱反光：卡套是光面塑料，整张卡（连照片）都罩在它下面 */
+.badge-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;
+  background:linear-gradient(116deg,rgba(255,255,255,0) 0 36%,rgba(255,255,255,.34) 46%,rgba(255,255,255,0) 57%)}
+:root[data-theme="dark"] .badge-card{
+  background:linear-gradient(158deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.055) 40%,rgba(255,255,255,.03) 100%)!important;
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:
+    0 1px 1px rgba(0,0,0,.40),
+    0 10px 20px -12px rgba(0,0,0,.60),
+    0 26px 52px -28px rgba(0,0,0,.60),
+    inset 0 1px 0 rgba(255,255,255,.09),
+    inset 0 -1px 0 rgba(0,0,0,.30)!important}
+:root[data-theme="dark"] .badge-card:hover{box-shadow:
+    0 1px 1px rgba(0,0,0,.45),
+    0 12px 24px -12px rgba(0,0,0,.66),
+    0 30px 60px -28px rgba(0,0,0,.66),
+    inset 0 1px 0 rgba(255,255,255,.09),
+    inset 0 -1px 0 rgba(0,0,0,.30)!important}
+:root[data-theme="dark"] .badge-card::after{border-color:rgba(255,255,255,.10)!important}
+/* 深色底上那道反光会显得刺眼，压到三分之一 */
+:root[data-theme="dark"] .badge-card::before{
+  background:linear-gradient(116deg,rgba(255,255,255,0) 0 36%,rgba(255,255,255,.11) 46%,rgba(255,255,255,0) 57%)}
+/* 插在卡套里的硬卡纸：角更尖（5px），只有贴边的一圈浅阴影 —— 它是被塑料包住的，不该自己再投一层远影 */
+.badge-insert{background:var(--paper)!important;border:1px solid rgba(20,15,5,.10)!important;
+  border-radius:5px!important;padding:12px 12px 13px!important;
+  box-shadow:0 1px 2px rgba(20,15,5,.10),0 3px 7px -4px rgba(20,15,5,.20),
+    inset 0 1px 0 rgba(255,255,255,.9)!important}
 :root[data-theme="dark"] .badge-insert{
-  box-shadow:
-    0 2px 4px rgba(0,0,0,.40),
-    0 7px 16px -8px rgba(0,0,0,.45),
-    0 20px 46px -24px rgba(0,0,0,.60),
-    inset 0 1px 0 rgba(255,255,255,.06)!important}
-/* 卡套上的挂绳槽与冲孔：没有卡套就没有这些痕迹。
-   注意 .badge-slot 不能 display:none —— placeClip() 要靠它量出挂扣落点，改成 visibility:hidden 保留几何 */
-.badge-head{height:0!important;margin:0!important}
-.badge-slot{visibility:hidden!important}
-.badge-hole{display:none!important}
+  box-shadow:0 1px 2px rgba(0,0,0,.36),0 3px 7px -4px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.05)!important}
+/* 卡套顶部：挂绳槽 + 两个冲孔回来了，这才是真工牌最认得出来的痕迹。
+   .badge-slot 的几何不能动 —— placeClip() 要靠它量出挂扣落点 */
+.badge-head{height:22px!important;margin:0 0 6px!important}
+.badge-slot{visibility:visible!important;width:38px!important;height:5px!important;border-radius:3px!important;
+  background:rgba(20,15,5,.20)!important;
+  box-shadow:inset 0 1.5px 2px rgba(20,15,5,.42),inset 0 -.5px 0 rgba(255,255,255,.45),0 1px 0 rgba(255,255,255,.9)!important}
+.badge-hole{display:block!important;width:6px!important;height:6px!important;margin-top:-3px!important;
+  background:rgba(20,15,5,.18)!important;
+  box-shadow:inset 0 1px 1.5px rgba(20,15,5,.40),0 1px 0 rgba(255,255,255,.9)!important}
+.badge-hole.l{left:13px!important}.badge-hole.r{right:13px!important}
+:root[data-theme="dark"] .badge-slot,
+:root[data-theme="dark"] .badge-hole{background:rgba(0,0,0,.36)!important;
+  box-shadow:inset 0 1px 1.5px rgba(0,0,0,.62),0 1px 0 rgba(255,255,255,.07)!important}
 /* 旧长页残留与开屏专属件：首页已不需要 */
 .nav,.mobile-menu,.progress,.grain,.xbar,.backtop,.cursel,.hprev,
 .dr-scrim,.dr-panel,.ab-scrim,.ab-panel,.ct-scrim,.ct-modal,.sh-scrim,.sh-modal,
@@ -1665,7 +1705,6 @@ html[data-lang="en"] .soc a{padding:0 7px;gap:5px;font-size:11px}
           <span class="badge-hole r"></span>
         </div>
         <div class="badge-insert">
-          <div class="badge-id"><span>PLAYER ID</span><b data-i18n="badge-label">玩家档案</b><span class="badge-tagline" data-i18n="badge-tagline">内容创作｜Ai实践｜个人项目</span></div>
           <div class="badge-photo">
             <img src="assets/avatar-card.webp" alt="SolYoung" width="640" height="640" fetchpriority="high" draggable="false">
           </div>
