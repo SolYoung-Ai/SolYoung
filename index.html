@@ -1383,6 +1383,12 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
   overflow-x:auto;-webkit-overflow-scrolling:touch}
 .ghbox img{display:block;width:100%;min-width:560px;height:auto}
 
+/* 页脚邮箱：整页最后一行，居中、弱化，hover 转主色 */
+.foot-mail{margin-top:clamp(56px,8vh,96px);text-align:center}
+.foot-mail a{font-family:var(--font-display);font-size:13px;letter-spacing:.06em;
+  color:var(--ink-soft);text-decoration:none;transition:color .3s var(--ease)}
+.foot-mail a:hover{color:var(--accent)}
+
 /* 微信二维码弹层 */
 .wxq{position:fixed;inset:0;z-index:90;display:grid;place-items:center;
   background:rgba(18,14,10,.42);backdrop-filter:blur(6px);opacity:0;pointer-events:none;
@@ -1816,6 +1822,8 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
         <img src="https://ghchart.rshah.org/E87028/SolYoung-Ai" alt="SolYoung 的 GitHub 贡献图" referrerpolicy="no-referrer">
       </div>
     </section>
+
+    <div class="foot-mail"><a href="mailto:solyoungwork@qq.com">solyoungwork@qq.com</a></div>
 
 
 <button class="backtop" id="backtop" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
