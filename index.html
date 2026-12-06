@@ -1245,50 +1245,46 @@ body{background:var(--h-bg)}
 .tt-lang .lg-div{width:1px;height:9px;background:var(--h-line)}
 .tt-lang .lg.on{opacity:1;color:var(--ink);font-weight:700}
 
-/* ---------- 1) 首屏：左身份 · 中工牌 · 右名字 ---------- */
-.hero{position:relative;max-width:1400px;margin:0 auto;
+/* ---------- 1) 首屏：左名字 · 中工牌 · 右身份 ---------- */
+.hero{position:relative;margin:0 auto;
   height:100vh;height:100svh;min-height:520px;
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px) minmax(0,1fr);
   align-items:center;
-  gap:clamp(18px,3vw,48px);padding:0 clamp(20px,3vw,48px)}
+  gap:clamp(18px,3vw,48px);
+  /* 两侧留白：常规 3vw；屏幕超过 1400px 时把内容夹在中间 1400px 里，工牌舞台仍然铺满整屏 */
+  padding:0 max(clamp(20px,3vw,48px),calc((100% - 1400px)/2 + clamp(20px,3vw,48px)))}
 .hero-side{min-width:0}
+.hero-mid{min-width:0}
 .hero-left{text-align:right}
 .hero-right{text-align:left}
 .hero-role{margin:0;font-family:var(--font-display);font-weight:500;
   font-size:clamp(13px,1.05vw,15.5px);line-height:1.95;color:var(--ink-soft)}
 .hero-role span{white-space:nowrap}
 .hero-role span:not(:last-child)::after{content:"·";margin:0 .42em;color:var(--ink-faint)}
-/* 名字：Sol 黑 + Young 橙，沿用开屏那套逐字母下落动效 */
-.hero-right .sp-name{position:static!important;left:auto!important;bottom:auto!important;
-  transform:none!important;display:flex!important;margin:0;
+/* 名字：Sol 黑 + Young 橙，沿用开屏那套逐字母下落动效；左栏右对齐贴向工牌 */
+.hero-left .sp-name{position:static!important;left:auto!important;bottom:auto!important;
+  transform:none!important;display:flex!important;justify-content:flex-end;margin:0;
   font-size:clamp(30px,3.7vw,56px);line-height:1;letter-spacing:-.035em;font-weight:700}
 
-/* 工牌舞台：占首屏中列，高度＝首屏高，绳子从视口上沿垂下来 */
-#splash.splash{position:relative!important;inset:auto!important;
-  width:100%;height:100%;            /* 撑满首屏行：工牌与左右文字共用同一条中线 */
+/* 工牌舞台：整屏浮层（盖在两侧文字之上）。可活动范围＝整屏，没有空气墙。
+   左右都贴到首屏内边距盒边缘 → 宽度＝布局视口（不含滚动条），
+   物理引擎的 clampBox / RMAX 都以这块浮层为界，所以工牌能拖到屏幕任意角落，
+   而且舞台中线＝中间列中线，工牌静止时和两侧文字严格对齐。 */
+#splash.splash{position:absolute!important;top:0!important;bottom:0!important;
+  left:0!important;right:0!important;width:auto!important;margin:0!important;height:auto!important;
   display:block!important;background:transparent!important;
-  overflow:visible!important;z-index:1;opacity:1!important;filter:none!important;
-  transform:none!important;visibility:visible!important;transition:none}
-#splash .badge-card{width:min(100%,204px)}
-/* 卡片缩小后内部排版同步收一档 */
-#splash .badge-card{padding:7px;border-radius:14px}
-#splash .badge-card::after{inset:2px;border-radius:12px}
-#splash .badge-head{height:23px;margin:-1px 0 6px}
-#splash .badge-slot{width:42px;height:6px}
-#splash .badge-hole{width:6px;height:6px;margin-top:-3px}
-#splash .badge-hole.l{left:14px}#splash .badge-hole.r{right:14px}
-#splash .badge-clip{top:-34px;width:17px;height:52.3px}
-#splash .badge-insert{padding:11px 11px 12px;border-radius:8px}
-#splash .badge-foot{margin-top:11px;gap:6px}
-#splash .badge-name{font-size:22px}
-#splash .badge-status{font-size:6.5px;letter-spacing:.1em;gap:5px;padding-bottom:2px}
-#splash .badge-status i{width:4px;height:4px;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 15%,transparent)}
-#splash .badge-photo::after{inset:-8px}
+  overflow:visible!important;z-index:6;opacity:1!important;filter:none!important;
+  transform:none!important;visibility:visible!important;transition:none;pointer-events:none}
+/* 工牌尺寸回到开屏原档（392px 宽），内部排版同步用回原档尺寸 */
+#splash .badge-card{width:min(84vw,392px,39vh)}
 
-/* ---------- 2) 介绍 ---------- */
-.about{max-width:740px;margin:0 auto;
-  padding:clamp(56px,9vh,104px) clamp(20px,5vw,56px) clamp(36px,6vh,64px)}
-.about .desc{font-size:clamp(15.5px,1.3vw,18px);line-height:2;color:var(--ink-soft);
+/* ---------- 2) 介绍（左）· 项目（右） ---------- */
+.work{max-width:1240px;margin:0 auto;
+  padding:clamp(56px,9vh,104px) clamp(20px,4vw,56px) clamp(40px,6vh,72px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);
+  gap:clamp(28px,5vw,76px);align-items:start}
+.work-left,.work-right{min-width:0}
+.work .desc{font-size:clamp(15.5px,1.3vw,18px);line-height:2;color:var(--ink-soft);
   margin:0 0 clamp(26px,4vh,40px)}
 
 /* 三个账号：@ 蓝色可点 */
@@ -1315,9 +1311,9 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
 .soc a:hover{border-color:var(--h-line-3);transform:translateY(-1.5px);
   box-shadow:0 8px 18px -12px rgba(20,15,5,.55)}
 
-/* ---------- 3) 产品 ---------- */
-.products{max-width:1120px;margin:0 auto;
-  padding:clamp(20px,4vh,40px) clamp(20px,5vw,56px) clamp(72px,12vh,136px)}
+/* ---------- 3) GitHub ---------- */
+.products{max-width:1240px;margin:0 auto;
+  padding:0 clamp(20px,4vw,56px) clamp(72px,12vh,136px)}
 .blk + .blk{margin-top:clamp(30px,3.6vw,46px)}
 .blk-head{display:flex;align-items:baseline;gap:10px;
   padding-bottom:12px;border-bottom:1px solid var(--line)}
@@ -1328,24 +1324,44 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
   letter-spacing:.04em;color:var(--ink-soft);text-decoration:none;transition:color .3s var(--ease)}
 .blk-head .cnt-link:hover{color:var(--accent)}
 
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.pcard{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;
-  gap:11px;padding:16px 18px 15px;border:1px solid var(--line);border-radius:16px;background:var(--h-card);
-  text-decoration:none;color:inherit;overflow:hidden;
-  transition:border-color .35s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease)}
-.pcard:hover{border-color:color-mix(in srgb,var(--accent) 42%,var(--line));
-  transform:translateY(-2px);box-shadow:0 12px 30px -18px rgba(20,15,5,.3)}
-/* 真 logo 图标：白底细边框小方块，各站标志统一尺寸 */
-.pico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;grid-row:1;
-  border:1px solid var(--h-line-2);background:var(--h-card);overflow:hidden;padding:4px;
-  box-shadow:0 1px 2px rgba(20,15,5,.04)}
-.pico img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;
-  object-fit:contain;filter:none}
-.pico.wide img{width:100%;height:auto}
-.pname{font-family:var(--font-display);font-size:15px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
-.parr{font-size:13px;color:var(--ink-faint);transition:color .3s,transform .3s var(--ease)}
-.pcard:hover .parr{color:var(--accent);transform:translate(1px,-1px)}
-.pdesc{grid-column:1/-1;margin:3px 0 0;font-size:12.8px;line-height:1.65;color:var(--ink-soft)}
+/* 项目：真首页截图 + 浏览器窗口边框，叠成一摞；鼠标移上去把那一扇「抽」出来。
+   第一张在正常流里撑开容器高度，其余四张绝对定位往上错位叠放，
+   所以每张露出来的是自己的标题栏，SolHub 那一扇完整可见。 */
+.stack{position:relative;margin-top:18px;--step:54px;padding-top:calc(4*var(--step))}
+.wcard{position:absolute;left:0;right:0;top:calc((4 - var(--i))*var(--step));
+  display:block;border:1px solid var(--line);border-radius:13px;background:var(--h-card);
+  overflow:hidden;text-decoration:none;color:inherit;z-index:calc(10 - var(--i));
+  box-shadow:0 1px 2px rgba(20,15,5,.05),0 18px 36px -24px rgba(20,15,5,.42);
+  transition:transform .55s var(--ease),box-shadow .55s var(--ease),opacity .4s var(--ease),border-color .35s var(--ease)}
+.wcard:first-child{position:relative;top:auto;margin-top:0}
+.wcard:hover,.wcard:focus-visible{transform:translate(-18px,-12px) scale(1.03);z-index:30;
+  border-color:color-mix(in srgb,var(--accent) 45%,var(--line));
+  box-shadow:0 2px 4px rgba(20,15,5,.06),0 34px 64px -30px rgba(20,15,5,.55)}
+.stack:hover .wcard:not(:hover){opacity:.72}
+/* 窗口标题栏：三个圆点 + 项目名 + 地址栏 */
+.wbar{display:flex;align-items:center;gap:9px;height:32px;padding:0 12px;
+  background:var(--bg-soft);border-bottom:1px solid var(--line)}
+.wdots{display:flex;gap:6px;flex:none}
+.wdots i{display:block;width:9px;height:9px;border-radius:50%;background:#D6D4CE}
+.wdots i:nth-child(1){background:#EC6A5E}
+.wdots i:nth-child(2){background:#F4BF4F}
+.wdots i:nth-child(3){background:#61C554}
+.wname{font-family:var(--font-display);font-size:11.5px;font-weight:650;letter-spacing:-.01em;
+  color:var(--ink);white-space:nowrap;flex:none}
+.wurl{flex:1;min-width:0;height:20px;display:flex;align-items:center;padding:0 9px;
+  border:1px solid var(--h-line);border-radius:999px;background:var(--h-card);
+  font-family:var(--font-display);font-size:10.5px;letter-spacing:.02em;color:var(--ink-faint);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wshot{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-soft)}
+.wshot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;
+  transition:transform .9s var(--ease)}
+.wcard:hover .wshot img,.wcard:focus-visible .wshot img{transform:scale(1.04)}
+/* 抽出来时底部浮一行说明 */
+.wdesc{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;
+  background:linear-gradient(to top,rgba(12,10,8,.80),rgba(12,10,8,0));
+  color:#fff;font-size:12.5px;line-height:1.6;opacity:0;transform:translateY(6px);
+  transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.wcard:hover .wdesc,.wcard:focus-visible .wdesc{opacity:1;transform:none}
 
 .ghbox{margin-top:16px;padding:16px 14px;border:1px solid var(--line);border-radius:18px;background:var(--h-card);
   overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -1365,18 +1381,28 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
 /* 深色下的 GitHub 贡献图是白底位图，反相 + 转回色相，让它融进深色卡片 */
 :root[data-theme="dark"] .ghbox img{filter:invert(1) hue-rotate(180deg) saturate(1.15);opacity:.94}
 
-/* ---------- 响应式：窄屏改成「工牌在上，名字与身份在下」 ---------- */
+/* ---------- 响应式：窄屏工牌居中，名字与身份沉到首屏底部 ---------- */
 @media(max-width:900px){
-  .hero{height:auto;min-height:100vh;min-height:100svh;
-    grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:0;padding:0 20px}
-  #splash.splash{order:1;height:min(72vh,540px)}
-  .hero-right{order:2;text-align:center}
-  .hero-left{order:3;text-align:center}
+  .hero{height:100vh;height:100svh;min-height:560px;
+    display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+    gap:12px;padding:0 20px clamp(26px,6vh,56px)}
+  .hero-mid{display:none}
+  .hero-left,.hero-right{width:100%;text-align:center}
+  .hero-left .sp-name{justify-content:center;font-size:clamp(32px,9vw,44px)}
   .hero-role{font-size:15px;line-height:1.9}
-  .hero-right .sp-name{font-size:clamp(32px,9vw,44px)}
+  /* 项目堆叠在窄屏改成竖排，全部可见（触屏没有 hover） */
+  .work{grid-template-columns:minmax(0,1fr);gap:clamp(32px,6vh,56px)}
+  .stack{padding-top:0}
+  .wcard,.wcard:first-child{position:static;margin-top:0;transform:none}
+  .wcard + .wcard{margin-top:14px}
+  .stack:hover .wcard:not(:hover){opacity:1}
+  /* 窄屏说明常显：.wshot 取消固定比例与裁切，让说明文字排在截图下方而不是被裁掉 */
+  .wshot{aspect-ratio:auto;overflow:visible}
+  .wshot img{height:auto;aspect-ratio:16/10}
+  .wdesc{position:static;opacity:1;transform:none;padding:10px 12px 12px;
+    background:none;color:var(--ink-soft)}
 }
 @media(max-width:620px){
-  .pgrid{grid-template-columns:1fr}
   .ghbox img{min-width:460px}
 }
 /* ===== 工牌质感重做（2026-12-06）：恢复真 PVC 卡套 + 硬卡纸，角收紧 ===== */
@@ -1605,11 +1631,17 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
 <!-- ===== 开屏 Splash ===== -->
 <!-- ===== 首屏：左身份 · 中工牌 · 右名字 ===== -->
 <section class="hero" id="hero">
-  <div class="hero-side hero-left">
+    <div class="hero-side hero-left">
+    <div class="sp-name" aria-hidden="true"><span class="sp-sol"><span class="sp-ltr">S</span><span class="sp-ltr">o</span><span class="sp-ltr">l</span></span><span class="sp-young"><span class="sp-ltr">Y</span><span class="sp-ltr">o</span><span class="sp-ltr">u</span><span class="sp-ltr">n</span><span class="sp-ltr">g</span></span></div>
+  </div>
+
+  <div class="hero-mid" aria-hidden="true"></div>
+
+  <div class="hero-side hero-right">
     <p class="hero-role" data-i18n="hero-role"><span>全职摄影师</span><span>编导</span><span>剪辑</span><span>AI 开发者</span><span>独立自媒体</span></p>
   </div>
 
-  <div class="splash" id="splash">
+<div class="splash" id="splash">
   <div class="sp-stage">
     <svg class="sp-ropes" id="spRopes" aria-hidden="true" focusable="false">
       <path class="sp-rope-shadow" id="spShL" d=""/>
@@ -1712,15 +1744,12 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
       </div>
   </div>
   </div>
-
-  <div class="hero-side hero-right">
-      <div class="sp-name" aria-hidden="true"><span class="sp-sol"><span class="sp-ltr">S</span><span class="sp-ltr">o</span><span class="sp-ltr">l</span></span><span class="sp-young"><span class="sp-ltr">Y</span><span class="sp-ltr">o</span><span class="sp-ltr">u</span><span class="sp-ltr">n</span><span class="sp-ltr">g</span></span></div>
-  </div>
 </section>
 
-<!-- ===== 介绍 ===== -->
-<section class="about" id="about">
-      <p class="desc" data-i18n="home-desc">我是SolYoung（宋杨），一位自媒体内容创作者，同时也是摄影师和剪辑师。这些年我一直在内容、摄影、视频、AI和各种新的创作方式之间来回试探——不是想成为某个领域的专家，而是享受创造的过程。</p>
+<!-- ===== 介绍（左）· 项目（右） ===== -->
+<section class="work" id="about">
+  <div class="work-left">
+<p class="desc" data-i18n="home-desc">我是SolYoung（宋杨），一位自媒体内容创作者，同时也是摄影师和剪辑师。这些年我一直在内容、摄影、视频、AI和各种新的创作方式之间来回试探——不是想成为某个领域的专家，而是享受创造的过程。</p>
       <ul class="hits">
         <li><span class="ico">📷</span><a href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a><span class="t" data-i18n="home-hit1"> — 摄影与影像，记录镜头里的世界。</span></li>
         <li><span class="ico">🚀</span><a href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a><span class="t" data-i18n="home-hit2"> — 创业与创造，记录从0到1的过程。</span></li>
@@ -1733,52 +1762,45 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
         <a href="https://x.com/SolYoungA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#0B0B0B"/><path transform="translate(4.4 4.4) scale(.64)" fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a>
         <a href="https://github.com/SolYoung-Ai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B0B0B" d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.17 9.05 7.57 10.52.55.1.75-.24.75-.53v-1.86c-3.08.67-3.73-1.48-3.73-1.48-.5-1.29-1.23-1.63-1.23-1.63-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.98-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.5 10.5 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.6 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.6 5.2-5.07 5.47.4.35.76 1.03.76 2.08v3.08c0 .29.2.64.76.53a11.1 11.1 0 0 0 7.56-10.52C23.1 5.33 18.27.5 12 .5Z"/></svg><span>GitHub</span></a>
       </div>
-</section>
+  </div>
 
-<!-- ===== 产品 ===== -->
-<section class="products" id="products">
+  <div class="work-right">
     <section class="blk">
-      <div class="blk-head"><h2 data-i18n="blk-projects">我的项目</h2></div>
-      <div class="pgrid">
-        <a class="pcard" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">
-          <span class="pico"><img src="assets/products/solhub.webp" alt="" loading="lazy" width="24" height="24"></span>
-          <span class="pname">SolHub</span>
-          <span class="parr">↗</span>
-          <p class="pdesc" data-i18n="pdesc-solhub">独立产品发现平台与在线工具箱</p>
+      <div class="blk-head"><h2 data-i18n="blk-projects">我的项目</h2><span class="cnt">05</span></div>
+      <div class="stack">
+        <a class="wcard" style="--i:0" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">
+          <span class="wbar"><span class="wdots"><i></i><i></i><i></i></span><span class="wname">SolHub</span><span class="wurl">solhub.solyoung.top</span></span>
+          <span class="wshot"><img src="assets/shots/solhub.webp" alt="SolHub 首页" width="1200" height="750"><span class="wdesc" data-i18n="pdesc-solhub">独立产品发现平台与在线工具箱</span></span>
         </a>
-        <a class="pcard" href="https://myos.solyoung.top/" target="_blank" rel="noopener">
-          <span class="pico wide"><img src="assets/myos-logo.webp" alt="" loading="lazy" width="24" height="24"></span>
-          <span class="pname">My.OS</span>
-          <span class="parr">↗</span>
-          <p class="pdesc" data-i18n="pdesc-myos">个人创作工作台：记录、思考、创作、发布、归档</p>
+        <a class="wcard" style="--i:1" href="https://myos.solyoung.top/" target="_blank" rel="noopener">
+          <span class="wbar"><span class="wdots"><i></i><i></i><i></i></span><span class="wname">My.OS</span><span class="wurl">myos.solyoung.top</span></span>
+          <span class="wshot"><img src="assets/shots/myos.webp" alt="My.OS 首页" width="1200" height="750"><span class="wdesc" data-i18n="pdesc-myos">个人创作工作台：记录、思考、创作、发布、归档</span></span>
         </a>
-        <a class="pcard" href="https://verity.solyoung.top/" target="_blank" rel="noopener">
-          <span class="pico"><img src="assets/products/verity.webp" alt="" loading="lazy" width="24" height="24"></span>
-          <span class="pname">Verity</span>
-          <span class="parr">↗</span>
-          <p class="pdesc" data-i18n="pdesc-verity">性格测试聚合站：MBTI、大五人格、九型、DISC 一站式测完</p>
+        <a class="wcard" style="--i:2" href="https://verity.solyoung.top/" target="_blank" rel="noopener">
+          <span class="wbar"><span class="wdots"><i></i><i></i><i></i></span><span class="wname">Verity</span><span class="wurl">verity.solyoung.top</span></span>
+          <span class="wshot"><img src="assets/shots/verity.webp" alt="Verity 首页" width="1200" height="750"><span class="wdesc" data-i18n="pdesc-verity">性格测试聚合站：MBTI、大五人格、九型、DISC 一站式测完</span></span>
         </a>
-        <a class="pcard" href="https://camera.solyoung.top/" target="_blank" rel="noopener">
-          <span class="pico"><img src="assets/products/camsim.webp" alt="" loading="lazy" width="24" height="24"></span>
-          <span class="pname">CamSim</span>
-          <span class="parr">↗</span>
-          <p class="pdesc" data-i18n="pdesc-camsim">摄影参数模拟器：按相机与场景给出可执行方案</p>
+        <a class="wcard" style="--i:3" href="https://camera.solyoung.top/" target="_blank" rel="noopener">
+          <span class="wbar"><span class="wdots"><i></i><i></i><i></i></span><span class="wname">CamSim</span><span class="wurl">camera.solyoung.top</span></span>
+          <span class="wshot"><img src="assets/shots/camsim.webp" alt="CamSim 首页" width="1200" height="750"><span class="wdesc" data-i18n="pdesc-camsim">摄影参数模拟器：按相机与场景给出可执行方案</span></span>
         </a>
-        <a class="pcard" href="https://luna.solyoung.top/" target="_blank" rel="noopener">
-          <span class="pico"><img src="assets/products/lunasol.webp" alt="" loading="lazy" width="24" height="24"></span>
-          <span class="pname">LunaSol</span>
-          <span class="parr">↗</span>
-          <p class="pdesc" data-i18n="pdesc-lunasol">更轻的 AI 工作台，用你自己的模型 Key 直接对话</p>
+        <a class="wcard" style="--i:4" href="https://luna.solyoung.top/" target="_blank" rel="noopener">
+          <span class="wbar"><span class="wdots"><i></i><i></i><i></i></span><span class="wname">LunaSol</span><span class="wurl">luna.solyoung.top</span></span>
+          <span class="wshot"><img src="assets/shots/lunasol.webp" alt="LunaSol 首页" width="1200" height="750"><span class="wdesc" data-i18n="pdesc-lunasol">更轻的 AI 工作台，用你自己的模型 Key 直接对话</span></span>
         </a>
       </div>
     </section>
+  </div>
+</section>
+
+<!-- ===== GitHub ===== -->
+<section class="products" id="products">
     <section class="blk">
       <div class="blk-head"><h2 data-i18n="blk-gh">GitHub</h2><a class="cnt-link" href="https://github.com/SolYoung-Ai" target="_blank" rel="noopener">@SolYoung-Ai ↗</a></div>
       <div class="ghbox">
         <img src="https://ghchart.rshah.org/E87028/SolYoung-Ai" alt="SolYoung 的 GitHub 贡献图" referrerpolicy="no-referrer">
       </div>
     </section>
-</section>
 
 
 <button class="backtop" id="backtop" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
@@ -2765,7 +2787,7 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
   var LAG=0.30;     // 拖拽时力矩造成的最大倾角（弧度 / 满力臂）
   var RAMP=92;      // 拖出多少像素才到满倾角（更钝，小幅拖不动角度）
 
-  var DRAG_G=0.50;  // 拖拽位移增益：手走 1px，挂点走 0.62px（幅度更收）
+  var DRAG_G=1.0;   // 拖拽位移增益：手走 1px 挂点走 1px（全屏拖拽必须跟手，0.5 会被当成空气墙）
   var W=0,H=0,ANCH=120,RISE=200,HANG=-50,D=0,OX=0,OY=0;
   var R0=1,APEX_Y=0,HOME_X=0,L0=1,AX0=0,AX1=0,w0sq=1,halfDiag=1,tiltMax=0.34,VL=0,VR=0,VY=0;
   var px=0,py=0,vx=0,vy=0,th=0,om=0,stretch=1,wind=0;
