@@ -1260,7 +1260,13 @@ body{background:var(--h-bg)}
 .hero-role{margin:0;font-family:var(--font-display);font-weight:500;
   font-size:clamp(13px,1.05vw,15.5px);line-height:1.95;color:var(--ink-soft)}
 .hero-role span{white-space:nowrap}
-.hero-role span:not(:last-child)::after{content:"·";margin:0 .42em;color:var(--ink-faint)}
+/* 分隔点：默认挂在词之间；脚本拆字后改挂到每个词的最后一个字上，跟着那个字一起下落 */
+.hero-role>span:not(:last-child)::after{content:"·";margin:0 .42em;color:var(--ink-faint)}
+.hero-role.is-split>span:not(:last-child)::after{content:none}
+.hero-role.is-split>span:not(:last-child)>.rl:last-child::after{content:"·";margin:0 .42em;color:var(--ink-faint)}
+/* 逐字下落：脚本把每个词拆成 .rl，落地后清掉内联样式 */
+.hero-role .rl{display:inline-block;white-space:pre;transform-origin:50% 100%}
+.hero-role .rl.is-falling{transition:none;will-change:transform}
 /* 名字：Sol 黑 + Young 橙，沿用开屏那套逐字母下落动效；左栏右对齐贴向工牌 */
 .hero-left .sp-name{position:static!important;left:auto!important;bottom:auto!important;
   transform:none!important;display:flex!important;justify-content:flex-end;margin:0;
@@ -1279,11 +1285,18 @@ body{background:var(--h-bg)}
 #splash .badge-card{width:min(84vw,392px,39vh)}
 
 /* ---------- 2) 介绍（左）· 项目（右） ---------- */
+/* 旧版 .work 是卡片组件（边框 + 底色 + 圆角 + hover 上浮），现在这个类名被整屏布局复用了，
+   这里把继承下来的卡片外观整段清掉：不要圆角边框底座，内容直接落在页面底色上。 */
 .work{max-width:1240px;margin:0 auto;
   padding:clamp(56px,9vh,104px) clamp(20px,4vw,56px) clamp(40px,6vh,72px);
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);
-  gap:clamp(28px,5vw,76px);align-items:start}
+  gap:clamp(28px,5vw,76px);align-items:start;
+  border:0;border-radius:0;background:none;overflow:visible;
+  transform:none;box-shadow:none;transition:none}
+.work:hover{border-color:transparent;transform:none;box-shadow:none}
 .work-left,.work-right{min-width:0}
+/* 左侧正文首行有 line-height:2 的上半行留白，右侧窗口整体下移同样高度，两边视觉顶线齐平 */
+.work-right .stack{margin-top:calc(clamp(15.5px,1.3vw,18px)*.42)}
 .work .desc{font-size:clamp(15.5px,1.3vw,18px);line-height:2;color:var(--ink-soft);
   margin:0 0 clamp(26px,4vh,40px)}
 
@@ -1327,7 +1340,7 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
 /* 项目：真首页截图 + 浏览器窗口边框，叠成一摞；鼠标移上去把那一扇「抽」出来。
    第一张在正常流里撑开容器高度，其余四张绝对定位往上错位叠放，
    所以每张露出来的是自己的标题栏，SolHub 那一扇完整可见。 */
-.stack{position:relative;margin-top:18px;--step:54px;padding-top:calc(4*var(--step))}
+.stack{position:relative;margin-top:0;--step:54px;padding-top:calc(4*var(--step))}
 .wcard{position:absolute;left:0;right:0;top:calc((4 - var(--i))*var(--step));
   display:block;border:1px solid var(--line);border-radius:13px;background:var(--h-card);
   overflow:hidden;text-decoration:none;color:inherit;z-index:calc(10 - var(--i));
@@ -1354,8 +1367,11 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wshot{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-soft)}
 .wshot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;
-  transition:transform .9s var(--ease)}
-.wcard:hover .wshot img,.wcard:focus-visible .wshot img{transform:scale(1.04)}
+  /* 鼠标在窗口里移动时，截图跟着反向微移（--px/--py 由脚本按指针位置写入）并轻微放大：
+     内容像浮在窗口后面一层，不再是贴死在框里的一张图。放大留出的余量盖住位移，边缘不会露白。 */
+  transform:translate3d(var(--px,0px),var(--py,0px),0) scale(var(--ps,1));
+  transition:transform .38s var(--ease)}
+.wcard:hover .wshot img,.wcard:focus-visible .wshot img{--ps:1.08}
 /* 抽出来时底部浮一行说明 */
 .wdesc{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;
   background:linear-gradient(to top,rgba(12,10,8,.80),rgba(12,10,8,0));
@@ -1766,7 +1782,6 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
 
   <div class="work-right">
     <section class="blk">
-      <div class="blk-head"><h2 data-i18n="blk-projects">我的项目</h2><span class="cnt">05</span></div>
       <div class="stack">
         <a class="wcard" style="--i:0" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">
           <span class="wbar"><span class="wdots"><i></i><i></i><i></i></span><span class="wname">SolHub</span><span class="wurl">solhub.solyoung.top</span></span>
@@ -3914,6 +3929,124 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
     if(active) window.requestAnimationFrame(tick);
   }
   window.requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* 身份那行字：和名字同一套逐字自由落体 + 落地压扁回弹（rAF 物理积分；结束后清掉内联样式） */
+(function(){
+  var role=document.querySelector('.hero-role');
+  if(!role) return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  /* 把五个词逐字拆开，每个字一个 .rl（分隔点由 CSS 伪元素加在词之间，不受影响） */
+  role.classList.add('is-split');   /* 分隔点改挂到每词最后一个字上，跟着一起下落 */
+  var segs=[].slice.call(role.children), ltrs=[];
+  segs.forEach(function(seg){
+    var t=seg.textContent||'';
+    seg.textContent='';
+    for(var i=0;i<t.length;i++){
+      var s=document.createElement('span');
+      s.className='rl'; s.textContent=t.charAt(i);
+      seg.appendChild(s); ltrs.push(s);
+    }
+  });
+  if(!ltrs.length) return;
+
+  var G=3200, REST=0.26, VSTOP=280;
+  var rr=role.getBoundingClientRect();
+  var MAXUP=Math.max(60,Math.min(260,rr.top-8));   /* 从首屏上沿内侧落下，别飞出画面 */
+  var EXP=3.2, DD=0.045, SNAP0=0.20, SNAP1=0.38;
+  var n=ltrs.length, mid=(n-1)/2;
+
+  var items=ltrs.map(function(el,i){
+    el.classList.add('is-falling');
+    return {el:el,
+      y:-(MAXUP-Math.random()*6), vy:Math.random()*140,
+      x:(i-mid)*EXP+(Math.random()*2-1)*6, vx:(Math.random()*2-1)*12,
+      th:(Math.random()<0.5?-1:1)*(0.10+Math.random()*0.14),
+      om:(Math.random()<0.5?-1:1)*(0.5+Math.random()*0.65),
+      sq:0,sqv:0,bounces:0,delay:i*DD,st:0,x0:0,th0:0,dur:0.3,settled:false,done:false};
+  });
+  function apply(it){
+    it.el.style.transform='translate3d('+it.x.toFixed(2)+'px,'+it.y.toFixed(2)+'px,0) rotate('+(it.th*57.29578).toFixed(2)+'deg) scale('+(1+it.sq*0.45).toFixed(4)+','+(1-it.sq).toFixed(4)+')';
+  }
+  function finish(it){
+    it.done=true;
+    var el=it.el;
+    el.style.transition='none';
+    el.style.transform='';
+    window.requestAnimationFrame(function(){
+      el.style.transition='';
+      el.classList.remove('is-falling');
+    });
+  }
+  items.forEach(apply);   /* 先把每个字推到高空，避免延迟期间停在原位闪一下 */
+
+  var last=0;
+  function tick(now){
+    if(!last) last=now;
+    var dt=Math.min(0.033,(now-last)/1000); last=now;
+    var active=false;
+    for(var i=0;i<items.length;i++){
+      var it=items[i];
+      if(it.done) continue;
+      active=true;
+      if(it.delay>0){ it.delay-=dt; continue; }
+      if(!it.settled){
+        it.vy+=G*dt; it.y+=it.vy*dt; it.x+=it.vx*dt; it.th+=it.om*dt;
+        it.om*=1-1.2*dt;
+        if(it.th>0.50){it.th=0.50;it.om*=0.82;}
+        else if(it.th<-0.50){it.th=-0.50;it.om*=0.82;}
+        if(it.y>=0){
+          it.y=0;
+          var impact=Math.abs(it.vy);
+          it.sq=Math.min(0.28,it.sq+Math.min(0.24,Math.max(0.06,impact/9000))*(0.85+Math.random()*0.3)*0.8);
+          it.sqv=0;
+          if(impact>VSTOP&&it.bounces<3){
+            it.bounces++; it.vy=-impact*REST; it.om*=0.4; it.vx*=0.5;
+          }else{
+            it.settled=true; it.vy=0; it.vx=0; it.om=0;
+            it.x0=it.x; it.th0=it.th; it.st=0;   /* 以落地瞬间的姿态作为吸附起点 */
+            it.dur=Math.min(SNAP1,SNAP0+Math.abs(it.x0)/700);
+          }
+        }
+      }else{
+        /* 磁吸归位：位移与旋转走同一条进度轴，easeOutCubic，进了亚像素就咬死归零 */
+        it.st=Math.min(1,it.st+dt/it.dur);
+        var q=1-it.st, e=1-q*q*q;
+        it.x=it.x0*(1-e); it.th=it.th0*(1-e);
+        if(it.st>=1||e>0.9993){ it.x=0; it.th=0; it.sq=0; finish(it); continue; }
+      }
+      it.sqv+=(-190*it.sq-27*it.sqv)*dt;
+      it.sq+=it.sqv*dt;
+      apply(it);
+    }
+    if(active) window.requestAnimationFrame(tick);
+  }
+  window.requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* 窗口里的截图跟着指针微移：指针在窗口内的相对位置 → --px/--py（反向位移），
+   移出窗口归零。配合 :hover 的 scale(1.08) 留出的余量，边缘不会露白。 */
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.wcard'));
+  if(!cards.length) return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  cards.forEach(function(card){
+    var img=card.querySelector('.wshot img');
+    if(!img) return;
+    card.addEventListener('pointermove',function(e){
+      var r=card.getBoundingClientRect();
+      if(!r.width||!r.height) return;
+      var nx=(e.clientX-r.left)/r.width-0.5, ny=(e.clientY-r.top)/r.height-0.5;
+      img.style.setProperty('--px',(-nx*26).toFixed(1)+'px');
+      img.style.setProperty('--py',(-ny*16).toFixed(1)+'px');
+    });
+    card.addEventListener('pointerleave',function(){
+      img.style.setProperty('--px','0px');
+      img.style.setProperty('--py','0px');
+    });
+  });
 })();
 </script>
 <div class="wxq" id="wxq" aria-hidden="true">

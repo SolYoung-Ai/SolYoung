@@ -544,9 +544,11 @@ body.ab-open{overflow:hidden !important}
 
 /* =============================================================
    卡片：液态玻璃 + 大圆角
+   （.work 已从这组里摘掉：首页把它用作整屏双栏布局容器，不再是卡片，
+     不该再套圆角 + 玻璃底 + 阴影的底座）
    ============================================================= */
 .hp-card,.now-card,.note,.cview-card,.exp-feature,.gh-card,
-.farm-entry,.portrait,.work,.contact-card,.pj-card,.qn{
+.farm-entry,.portrait,.contact-card,.pj-card,.qn{
   border-radius:var(--r-lg) !important;
   border:1px solid transparent !important;
   background:var(--glass) !important;
