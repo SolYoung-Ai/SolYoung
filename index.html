@@ -1217,9 +1217,10 @@ html[data-theme="light"]{background-color:#FFFFFF;background-image:none !importa
 
 
 /* ===================================================================
-   个人主页（2026-12-01 v2）
-   左：工牌（缩小，占上半部）+ 名字 + 介绍 + 社交
-   右：项目 + GitHub 贡献
+   个人主页（2026-12-07 重构）：三屏纵向滚动
+   1) 首屏：左身份 · 中工牌 · 右名字
+   2) 介绍：自述 + 三个账号 + 社交入口
+   3) 产品：项目卡片 + GitHub 贡献
    =================================================================== */
 html.splashing,html.splashing body{overflow:auto;height:auto}
 /* 表面色：亮色保持纯白（用户明确要求），深色跟随主题。
@@ -1228,11 +1229,6 @@ html.splashing,html.splashing body{overflow:auto;height:auto}
 :root[data-theme="dark"]{--h-bg:#121212;--h-card:#1A1A1A;--h-line:rgba(237,237,237,.15);
   --h-line-2:rgba(237,237,237,.11);--h-line-3:rgba(237,237,237,.30)}
 body{background:var(--h-bg)}
-.page{max-width:1400px;margin:0 auto;
-  padding:clamp(22px,2.6vw,44px) clamp(20px,2.8vw,40px) 64px;
-  display:grid;grid-template-columns:minmax(0,372px) minmax(0,1fr);
-  gap:clamp(28px,3.4vw,46px);align-items:start}
-.left{position:sticky;top:clamp(16px,2.2vw,30px);min-width:0}
 
 /* 左上角：中英切换 + 深浅色。固定在视口角上，和内容左边界错开（绳子在中轴，别压上去） */
 .top-tools{position:fixed;z-index:70;display:flex;align-items:center;gap:7px;
@@ -1249,15 +1245,32 @@ body{background:var(--h-bg)}
 .tt-lang .lg-div{width:1px;height:9px;background:var(--h-line)}
 .tt-lang .lg.on{opacity:1;color:var(--ink);font-weight:700}
 
+/* ---------- 1) 首屏：左身份 · 中工牌 · 右名字 ---------- */
+.hero{position:relative;max-width:1400px;margin:0 auto;
+  height:100vh;height:100svh;min-height:520px;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(18px,3vw,48px);padding:0 clamp(20px,3vw,48px)}
+.hero-side{min-width:0}
+.hero-left{text-align:right}
+.hero-right{text-align:left}
+.hero-role{margin:0;font-family:var(--font-display);font-weight:500;
+  font-size:clamp(13px,1.05vw,15.5px);line-height:1.95;color:var(--ink-soft)}
+.hero-role span{white-space:nowrap}
+.hero-role span:not(:last-child)::after{content:"·";margin:0 .42em;color:var(--ink-faint)}
+/* 名字：Sol 黑 + Young 橙，沿用开屏那套逐字母下落动效 */
+.hero-right .sp-name{position:static!important;left:auto!important;bottom:auto!important;
+  transform:none!important;display:flex!important;margin:0;
+  font-size:clamp(30px,3.7vw,56px);line-height:1;letter-spacing:-.035em;font-weight:700}
 
-/* 工牌画布：原来固定全屏，现在只占左栏上半部分 */
+/* 工牌舞台：占首屏中列，高度＝首屏高，绳子从视口上沿垂下来 */
 #splash.splash{position:relative!important;inset:auto!important;
-  width:100%;height:clamp(372px,42vh,394px);
+  width:100%;height:100%;            /* 撑满首屏行：工牌与左右文字共用同一条中线 */
   display:block!important;background:transparent!important;
   overflow:visible!important;z-index:1;opacity:1!important;filter:none!important;
   transform:none!important;visibility:visible!important;transition:none}
 #splash .badge-card{width:min(100%,204px)}
-/* 卡片缩小后内部排版同步收一档：否则 PLAYER ID 换行、ONLINE 被挤出卡外 */
+/* 卡片缩小后内部排版同步收一档 */
 #splash .badge-card{padding:7px;border-radius:14px}
 #splash .badge-card::after{inset:2px;border-radius:12px}
 #splash .badge-head{height:23px;margin:-1px 0 6px}
@@ -1266,26 +1279,21 @@ body{background:var(--h-bg)}
 #splash .badge-hole.l{left:14px}#splash .badge-hole.r{right:14px}
 #splash .badge-clip{top:-34px;width:17px;height:52.3px}
 #splash .badge-insert{padding:11px 11px 12px;border-radius:8px}
-#splash .badge-id{font-size:6.5px;letter-spacing:.12em;gap:6px;margin-bottom:11px}
-#splash .badge-id b{padding-left:8px;letter-spacing:.1em}
-#splash .badge-id b::before{width:3px;height:3px}
-#splash .badge-tagline{display:none}
 #splash .badge-foot{margin-top:11px;gap:6px}
 #splash .badge-name{font-size:22px}
 #splash .badge-status{font-size:6.5px;letter-spacing:.1em;gap:5px;padding-bottom:2px}
 #splash .badge-status i{width:4px;height:4px;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 15%,transparent)}
 #splash .badge-photo::after{inset:-8px}
 
-.intro{margin-top:clamp(4px,1vw,12px)}
-.intro .sp-name{position:static!important;left:auto!important;bottom:auto!important;
-  display:flex!important;transform:none!important;margin:0 0 20px;
-  font-size:clamp(25px,2.3vw,31px);line-height:1;letter-spacing:-.035em}
-.intro .lead{font-size:15px;font-weight:650;line-height:1.55;color:var(--ink);margin:0 0 10px}
-.intro .desc{font-size:12.8px;line-height:1.95;color:var(--ink-soft);margin:0 0 22px}
+/* ---------- 2) 介绍 ---------- */
+.about{max-width:740px;margin:0 auto;
+  padding:clamp(56px,9vh,104px) clamp(20px,5vw,56px) clamp(36px,6vh,64px)}
+.about .desc{font-size:clamp(15.5px,1.3vw,18px);line-height:2;color:var(--ink-soft);
+  margin:0 0 clamp(26px,4vh,40px)}
 
 /* 三个账号：@ 蓝色可点 */
-.hits{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px;
-  font-size:12.4px;line-height:1.8;color:var(--ink-soft)}
+.hits{list-style:none;margin:0 0 clamp(26px,4vh,38px);padding:0;display:grid;gap:12px;
+  font-size:clamp(14px,1.1vw,16px);line-height:1.85;color:var(--ink-soft)}
 .hits li{display:block}
 .hits .ico{display:inline-block;width:1.15em;text-align:left;margin-right:2px}
 .hits a{color:var(--ink);font-weight:600;text-decoration:underline;
@@ -1296,52 +1304,52 @@ body{background:var(--h-bg)}
 .hits span.t{color:var(--ink-soft)}
 
 /* 社交按钮 */
-.soc{display:flex;flex-wrap:wrap;gap:6px;margin-top:0}
-.soc a{display:inline-flex;align-items:center;gap:6px;height:33px;padding:0 9px;
+.soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:0}
+.soc a{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;
   border:1px solid var(--h-line);border-radius:999px;background:var(--h-card);
-  font-family:var(--font-display);font-size:12px;font-weight:500;letter-spacing:.01em;
+  font-family:var(--font-display);font-size:13.5px;font-weight:500;letter-spacing:.01em;
   color:var(--ink);text-decoration:none;white-space:nowrap;
   transition:border-color .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease),color .28s var(--ease)}
-.soc a svg{display:block;width:14px;height:14px;flex:none}
-/* 英文标签更长（Douyin / WeChat），左栏 372 只够一排：英文下把胶囊再收一档 */
-html[data-lang="en"] .soc a{padding:0 7px;gap:5px;font-size:11px}
+.soc a svg{display:block;width:15px;height:15px;flex:none}
+html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
 .soc a:hover{border-color:var(--h-line-3);transform:translateY(-1.5px);
   box-shadow:0 8px 18px -12px rgba(20,15,5,.55)}
 
-/* 右栏：纵向弹性排布，GitHub 块贴到与左栏底部齐平的位置 */
-.right{min-width:0}
-.blk + .blk{margin-top:clamp(24px,2.6vw,34px)}
+/* ---------- 3) 产品 ---------- */
+.products{max-width:1120px;margin:0 auto;
+  padding:clamp(20px,4vh,40px) clamp(20px,5vw,56px) clamp(72px,12vh,136px)}
+.blk + .blk{margin-top:clamp(30px,3.6vw,46px)}
 .blk-head{display:flex;align-items:baseline;gap:10px;
-  padding-bottom:11px;border-bottom:1px solid var(--line)}
-.blk-head h2{font-family:var(--font-display);font-size:12px;font-weight:600;
-  letter-spacing:.16em;color:var(--ink);margin:0}
+  padding-bottom:12px;border-bottom:1px solid var(--line)}
+.blk-head h2{font-family:var(--font-display);font-size:14px;font-weight:600;
+  letter-spacing:.14em;color:var(--ink);margin:0}
 .blk-head .cnt{font-family:var(--font-display);font-size:11px;letter-spacing:.1em;color:var(--ink-faint)}
-.blk-head .cnt-link{margin-left:auto;font-family:var(--font-display);font-size:11.5px;
+.blk-head .cnt-link{margin-left:auto;font-family:var(--font-display);font-size:12.5px;
   letter-spacing:.04em;color:var(--ink-soft);text-decoration:none;transition:color .3s var(--ease)}
 .blk-head .cnt-link:hover{color:var(--accent)}
 
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .pcard{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;
-  gap:10px;padding:13px 15px 12px;border:1px solid var(--line);border-radius:16px;background:var(--h-card);
+  gap:11px;padding:16px 18px 15px;border:1px solid var(--line);border-radius:16px;background:var(--h-card);
   text-decoration:none;color:inherit;overflow:hidden;
   transition:border-color .35s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease)}
 .pcard:hover{border-color:color-mix(in srgb,var(--accent) 42%,var(--line));
   transform:translateY(-2px);box-shadow:0 12px 30px -18px rgba(20,15,5,.3)}
 /* 真 logo 图标：白底细边框小方块，各站标志统一尺寸 */
-.pico{width:29px;height:29px;border-radius:8px;display:grid;place-items:center;grid-row:1;
+.pico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;grid-row:1;
   border:1px solid var(--h-line-2);background:var(--h-card);overflow:hidden;padding:4px;
   box-shadow:0 1px 2px rgba(20,15,5,.04)}
 .pico img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;
   object-fit:contain;filter:none}
 .pico.wide img{width:100%;height:auto}
-.pname{font-family:var(--font-display);font-size:13.5px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
-.parr{font-size:12px;color:var(--ink-faint);transition:color .3s,transform .3s var(--ease)}
+.pname{font-family:var(--font-display);font-size:15px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.parr{font-size:13px;color:var(--ink-faint);transition:color .3s,transform .3s var(--ease)}
 .pcard:hover .parr{color:var(--accent);transform:translate(1px,-1px)}
-.pdesc{grid-column:1/-1;margin:2px 0 0;font-size:11.6px;line-height:1.6;color:var(--ink-soft)}
+.pdesc{grid-column:1/-1;margin:3px 0 0;font-size:12.8px;line-height:1.65;color:var(--ink-soft)}
 
-.ghbox{margin-top:14px;padding:14px 12px;border:1px solid var(--line);border-radius:16px;background:var(--h-card);
+.ghbox{margin-top:16px;padding:16px 14px;border:1px solid var(--line);border-radius:18px;background:var(--h-card);
   overflow-x:auto;-webkit-overflow-scrolling:touch}
-.ghbox img{display:block;width:100%;min-width:520px;height:auto}
+.ghbox img{display:block;width:100%;min-width:560px;height:auto}
 
 /* 微信二维码弹层 */
 .wxq{position:fixed;inset:0;z-index:90;display:grid;place-items:center;
@@ -1356,40 +1364,20 @@ html[data-lang="en"] .soc a{padding:0 7px;gap:5px;font-size:11px}
 
 /* 深色下的 GitHub 贡献图是白底位图，反相 + 转回色相，让它融进深色卡片 */
 :root[data-theme="dark"] .ghbox img{filter:invert(1) hue-rotate(180deg) saturate(1.15);opacity:.94}
-:root[data-theme="dark"] .left::-webkit-scrollbar-thumb,
-:root[data-theme="dark"] .right::-webkit-scrollbar-thumb{background:rgba(237,237,237,.18)}
-:root[data-theme="dark"] .left::-webkit-scrollbar-thumb:hover,
-:root[data-theme="dark"] .right::-webkit-scrollbar-thumb:hover{background:rgba(237,237,237,.30)}
 
-@media(max-width:1040px){
-  .page{grid-template-columns:minmax(0,366px) minmax(0,1fr);gap:22px}
-  #splash .badge-card{width:min(100%,188px)}
-  #splash.splash{height:clamp(352px,40vh,380px)}
-}
+/* ---------- 响应式：窄屏改成「工牌在上，名字与身份在下」 ---------- */
 @media(max-width:900px){
-  .page{grid-template-columns:1fr;gap:26px}
-  .left{position:static}
-  #splash.splash{height:clamp(298px,36vh,344px)}
-  #splash .badge-card{width:min(70%,204px)}
+  .hero{height:auto;min-height:100vh;min-height:100svh;
+    grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:0;padding:0 20px}
+  #splash.splash{order:1;height:min(72vh,540px)}
+  .hero-right{order:2;text-align:center}
+  .hero-left{order:3;text-align:center}
+  .hero-role{font-size:15px;line-height:1.9}
+  .hero-right .sp-name{font-size:clamp(32px,9vw,44px)}
 }
 @media(max-width:620px){
   .pgrid{grid-template-columns:1fr}
   .ghbox img{min-width:460px}
-}
-/* ===== 双栏各自滚动（2026-12-01 v4）：左栏固定，右栏独立上下滚动 ===== */
-@media(min-width:901px){
-  html,body{height:100vh;overflow:hidden}
-  html.splashing,html.splashing body{overflow:hidden;height:100vh}
-  body{overscroll-behavior:none}
-  .page{height:100vh;padding-bottom:0;align-items:stretch;overflow:hidden}
-  .left{position:relative;top:auto;height:100%;overflow-y:auto;overflow-x:hidden;
-    padding-bottom:28px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#E2DBD4 transparent}
-  .right{height:100%;overflow-y:auto;overflow-x:hidden;
-    padding-bottom:56px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#E2DBD4 transparent}
-  .left::-webkit-scrollbar,.right::-webkit-scrollbar{width:8px}
-  .left::-webkit-scrollbar-track,.right::-webkit-scrollbar-track{background:transparent}
-  .left::-webkit-scrollbar-thumb,.right::-webkit-scrollbar-thumb{background:#E2DBD4;border-radius:8px}
-  .left::-webkit-scrollbar-thumb:hover,.right::-webkit-scrollbar-thumb:hover{background:#CFC5BC}
 }
 /* ===== 工牌质感重做（2026-12-06）：恢复真 PVC 卡套 + 硬卡纸，角收紧 ===== */
 /* 卡套：半透明硬塑料。上沿受光、下沿背光，外圈一道暗边把实物从白底上「切」出来；
@@ -1463,7 +1451,7 @@ html[data-lang="en"] .soc a{padding:0 7px;gap:5px;font-size:11px}
 .dr-scrim,.dr-panel,.ab-scrim,.ab-panel,.ct-scrim,.ct-modal,.sh-scrim,.sh-modal,
 .win-modal,.lb,.qr-overlay,.sp-corner,#wxBtn{display:none!important}
 </style>
-<link rel="preload" as="image" href="assets/avatar.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/avatar-card.webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/ios.css">
 </head>
 <body>
@@ -1615,10 +1603,13 @@ html[data-lang="en"] .soc a{padding:0 7px;gap:5px;font-size:11px}
 
 <!-- ===== HERO ===== -->
 <!-- ===== 开屏 Splash ===== -->
-<div class="page">
-  <aside class="left">
-<div class="splash" id="splash" role="dialog" aria-label="SolYoung 开屏">
+<!-- ===== 首屏：左身份 · 中工牌 · 右名字 ===== -->
+<section class="hero" id="hero">
+  <div class="hero-side hero-left">
+    <p class="hero-role" data-i18n="hero-role"><span>全职摄影师</span><span>编导</span><span>剪辑</span><span>AI 开发者</span><span>独立自媒体</span></p>
+  </div>
 
+  <div class="splash" id="splash">
   <div class="sp-stage">
     <svg class="sp-ropes" id="spRopes" aria-hidden="true" focusable="false">
       <path class="sp-rope-shadow" id="spShL" d=""/>
@@ -1720,9 +1711,15 @@ html[data-lang="en"] .soc a{padding:0 7px;gap:5px;font-size:11px}
         <span class="badge-rim" aria-hidden="true"></span>
       </div>
   </div>
-</div>
-    <div class="intro">
+  </div>
+
+  <div class="hero-side hero-right">
       <div class="sp-name" aria-hidden="true"><span class="sp-sol"><span class="sp-ltr">S</span><span class="sp-ltr">o</span><span class="sp-ltr">l</span></span><span class="sp-young"><span class="sp-ltr">Y</span><span class="sp-ltr">o</span><span class="sp-ltr">u</span><span class="sp-ltr">n</span><span class="sp-ltr">g</span></span></div>
+  </div>
+</section>
+
+<!-- ===== 介绍 ===== -->
+<section class="about" id="about">
       <p class="desc" data-i18n="home-desc">我是SolYoung（宋杨），一位自媒体内容创作者，同时也是摄影师和剪辑师。这些年我一直在内容、摄影、视频、AI和各种新的创作方式之间来回试探——不是想成为某个领域的专家，而是享受创造的过程。</p>
       <ul class="hits">
         <li><span class="ico">📷</span><a href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a><span class="t" data-i18n="home-hit1"> — 摄影与影像，记录镜头里的世界。</span></li>
@@ -1736,9 +1733,10 @@ html[data-lang="en"] .soc a{padding:0 7px;gap:5px;font-size:11px}
         <a href="https://x.com/SolYoungA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#0B0B0B"/><path transform="translate(4.4 4.4) scale(.64)" fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a>
         <a href="https://github.com/SolYoung-Ai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B0B0B" d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.17 9.05 7.57 10.52.55.1.75-.24.75-.53v-1.86c-3.08.67-3.73-1.48-3.73-1.48-.5-1.29-1.23-1.63-1.23-1.63-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.98-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.5 10.5 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.6 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.6 5.2-5.07 5.47.4.35.76 1.03.76 2.08v3.08c0 .29.2.64.76.53a11.1 11.1 0 0 0 7.56-10.52C23.1 5.33 18.27.5 12 .5Z"/></svg><span>GitHub</span></a>
       </div>
-    </div>
-  </aside>
-  <main class="right">
+</section>
+
+<!-- ===== 产品 ===== -->
+<section class="products" id="products">
     <section class="blk">
       <div class="blk-head"><h2 data-i18n="blk-projects">我的项目</h2></div>
       <div class="pgrid">
@@ -1780,8 +1778,7 @@ html[data-lang="en"] .soc a{padding:0 7px;gap:5px;font-size:11px}
         <img src="https://ghchart.rshah.org/E87028/SolYoung-Ai" alt="SolYoung 的 GitHub 贡献图" referrerpolicy="no-referrer">
       </div>
     </section>
-  </main>
-</div>
+</section>
 
 
 <button class="backtop" id="backtop" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
@@ -2006,7 +2003,11 @@ html[data-lang="en"] .soc a{padding:0 7px;gap:5px;font-size:11px}
     'pdesc-myos': {zh:'个人创作工作台：记录、思考、创作、发布、归档', en:'A personal workspace: capture, think, create, publish, archive'},
     'pdesc-verity': {zh:'性格测试聚合站：MBTI、大五人格、九型、DISC 一站式测完', en:'Personality test hub: MBTI, Big Five, Enneagram and DISC in one place'},
     'pdesc-camsim': {zh:'摄影参数模拟器：按相机与场景给出可执行方案', en:'Camera-settings simulator: pick a camera and scene, get a setup you can shoot'},
-    'pdesc-lunasol': {zh:'更轻的 AI 工作台，用你自己的模型 Key 直接对话', en:'A lighter AI workbench — talk to your own model keys'}
+    'pdesc-lunasol': {zh:'更轻的 AI 工作台，用你自己的模型 Key 直接对话', en:'A lighter AI workbench — talk to your own model keys'},
+    'hero-role': {
+      zh:'<span>全职摄影师</span><span>编导</span><span>剪辑</span><span>AI 开发者</span><span>独立自媒体</span>',
+      en:'<span>Photographer</span><span>Director</span><span>Editor</span><span>AI Developer</span><span>Solo Creator</span>'
+    }
   };
   var currentLang = localStorage.getItem('soyoung-lang') === 'en' ? 'en' : 'zh';
   function applyLang(lang){
@@ -2822,7 +2823,7 @@ html[data-lang="en"] .soc a{padding:0 7px;gap:5px;font-size:11px}
     var cx=Math.round(vw/2);
     HOME_X=cx;
     // 卡片静态位置：略低于画面中心，让巨型姓名在底部与之交叠
-    var homeTop=Math.max(78, Math.round(vh*(vw<600?0.52:0.48)-H/2));
+    var homeTop=Math.max(78, Math.round(vh*0.5-H/2));
     var maxTop=vh-H-14;                       // 卡片底边留 14px，别压到下面的介绍
     if(homeTop>maxTop) homeTop=Math.max(34,maxTop);
     // 挂点在视口上边界之外：锚点太高，两条绳在画面里会几乎并成一条，看不出 V
