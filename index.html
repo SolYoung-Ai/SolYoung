@@ -1315,10 +1315,16 @@ body{background:var(--h-bg)}
   font-family:var(--font-display);font-size:13.5px;font-weight:500;letter-spacing:.01em;
   color:var(--ink);text-decoration:none;white-space:nowrap;
   transition:border-color .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease),color .28s var(--ease)}
-.soc a svg{display:block;width:15px;height:15px;flex:none}
+.soc a svg,.soc a img{display:block;width:16px;height:16px;flex:none}
+.soc a img{border-radius:27%}   /* 和 SVG 图标同款的圆角方块 */
 html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
+/* 纯图标按钮（邮箱）：正圆，和带文字的胶囊等高 */
+.soc a.soc-icon{width:38px;padding:0;justify-content:center}
+html[data-lang="en"] .soc a.soc-icon{padding:0}
 .soc a:hover{border-color:var(--h-line-3);transform:translateY(-1.5px);
   box-shadow:0 8px 18px -12px rgba(20,15,5,.55)}
+/* 深色模式：抖音、GitHub 的纯黑图标在深色底上几乎看不见，翻成浅色（X 的黑底方块保持不变） */
+html[data-theme="dark"] .soc a svg path[fill="#0B0B0B"]{fill:var(--ink)}
 .foot-mail{text-align:center}
 .foot-mail a{font-family:var(--font-display);font-size:12.5px;letter-spacing:.06em;
   color:var(--ink-faint);text-decoration:none;transition:color .3s var(--ease)}
@@ -1395,6 +1401,7 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
 }
 @media(max-width:620px){
   .soc a{height:36px;padding:0 11px;font-size:13px}
+  .soc a.soc-icon{width:36px;padding:0}
 }
 /* ===== 工牌质感重做（2026-12-06）：恢复真 PVC 卡套 + 硬卡纸，角收紧 ===== */
 /* 卡套：半透明硬塑料。上沿受光、下沿背光，外圈一道暗边把实物从白底上「切」出来；
@@ -1733,7 +1740,7 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
 
 <!-- ===== 介绍：整页只有这一屏，介绍文字在右侧（桌面）/ 工牌下方（移动） ===== -->
 <section class="more" id="about">
-  <p class="intro" data-i18n="home-desc">我是 SolYoung（宋杨），一名自媒体内容创作者，主要从事摄影、视频拍摄与剪辑，同时也在利用 AI 开发网站和数字产品。目前运营三个独立内容频道：<a class="il" href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a> — 分享摄影作品与个人影像记录。<a class="il" href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a> — 记录 AI 实践、开发、及创业过程。抖音 <a class="il" href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a> — 一个关注个人成长与生命探索的内容频道。此外，我也在 X 上以 <a class="il" href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a> 的身份更新创业动态、项目进度与即时想法。目前正在持续维护和开发多个独立项目，正在重点经营 <a class="il" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">SolHub</a>。</p>
+  <p class="intro" data-i18n="home-desc">我是 SolYoung（宋杨），一名新媒体内容创作者，主要从事摄影摄像与剪辑，同时也在使用AI开发数字产品。目前运营三个独立内容频道：<a class="il" href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a> 分享摄影作品与个人影像记录。<a class="il" href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a> 记录 AI 实践、开发、及创业过程。抖音 <a class="il" href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a> 是一个专注于个人成长与生命探索的内容频道。此外，我也在 X 上以 <a class="il" href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a> 的身份更新创业动态、项目进度与即时想法。目前正在持续维护和开发多个独立项目，正在重点经营 <a class="il" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">SolHub</a>。</p>
 </section>
 
 <!-- ===== 底部：社交按钮 + 邮箱，居中 ===== -->
@@ -1741,11 +1748,11 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
   <div class="soc">
     <a href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B0B0B" d="M16.7 5.9A5.2 5.2 0 0 1 15.3 3h-2.9v12.3a2.5 2.5 0 1 1-1.9-2.4V9.9a5.4 5.4 0 1 0 4.8 5.4V9.9a7.8 7.8 0 0 0 4.4 1.4V8.4a5.1 5.1 0 0 1-3-2.5Z"/></svg><span data-i18n="soc-douyin">抖音</span></a>
     <a href="https://xhslink.cn/o/6WejbY14pBV" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#FF2442"/><text x="12" y="14.6" text-anchor="middle" font-size="6" font-weight="700" letter-spacing="-.4" fill="#fff">小红书</text></svg><span data-i18n="soc-xhs">小红书</span></a>
-    <a href="javascript:void(0)" id="wxBtn2" role="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#07C160"/><path fill="#fff" d="M10.2 5.6c-3.1 0-5.7 2.1-5.7 4.7 0 1.5.8 2.8 2.1 3.7l-.5 1.8 2-1c.5.2 1.1.2 1.7.2h.4a4.4 4.4 0 0 1-.2-1.3c0-2.5 2.5-4.5 5.6-4.5h.5c-.6-2.1-3-3.6-5.9-3.6Zm-2 2.5a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Zm3.9 0a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Zm2.2 3.3c-2.7 0-4.9 1.6-4.9 3.6s2.2 3.6 4.9 3.6c.6 0 1.1-.1 1.6-.2l1.8.9-.5-1.6c1-.7 1.7-1.8 1.7-3 0-1.9-2.2-3.3-4.6-3.3Zm-1.7 2.1a.65.65 0 1 1 0 1.3.65.65 0 0 1 0-1.3Zm3.4 0a.65.65 0 1 1 0 1.3.65.65 0 0 1 0-1.3Z"/></svg><span data-i18n="soc-wechat">微信</span></a>
     <a href="https://x.com/SolYoungA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#0B0B0B"/><path transform="translate(4.4 4.4) scale(.64)" fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a>
     <a href="https://github.com/SolYoung-Ai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B0B0B" d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.17 9.05 7.57 10.52.55.1.75-.24.75-.53v-1.86c-3.08.67-3.73-1.48-3.73-1.48-.5-1.29-1.23-1.63-1.23-1.63-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.98-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.5 10.5 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.6 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.6 5.2-5.07 5.47.4.35.76 1.03.76 2.08v3.08c0 .29.2.64.76.53a11.1 11.1 0 0 0 7.56-10.52C23.1 5.33 18.27.5 12 .5Z"/></svg><span>GitHub</span></a>
+    <a class="soc-icon" href="mailto:solyoungwork@qq.com" title="solyoungwork@qq.com" aria-label="邮箱 solyoungwork@qq.com"><img src="assets/icon-mail.webp" alt="" width="16" height="16" decoding="async"></a>
+    <a href="javascript:void(0)" id="wxBtn2" role="button"><img src="assets/icon-wechat.webp" alt="" width="16" height="16" decoding="async"><span data-i18n="soc-wechat">微信</span></a>
   </div>
-  <div class="foot-mail"><a href="mailto:solyoungwork@qq.com">solyoungwork@qq.com</a></div>
 </footer>
 
 <button class="backtop" id="backtop" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
@@ -1956,8 +1963,8 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
     /* 首页 v3 */
     /* 首页介绍：整页唯一的正文。账号与 SolHub 用 <a class="il"> 包起来，加粗+下划线+可点 */
     'home-desc': {
-      zh:'我是 SolYoung（宋杨），一名自媒体内容创作者，主要从事摄影、视频拍摄与剪辑，同时也在利用 AI 开发网站和数字产品。目前运营三个独立内容频道：<a class="il" href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a> — 分享摄影作品与个人影像记录。<a class="il" href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a> — 记录 AI 实践、开发、及创业过程。抖音 <a class="il" href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a> — 一个关注个人成长与生命探索的内容频道。此外，我也在 X 上以 <a class="il" href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a> 的身份更新创业动态、项目进度与即时想法。目前正在持续维护和开发多个独立项目，正在重点经营 <a class="il" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">SolHub</a>。',
-      en:'I\'m SolYoung (Song Yang), a content creator working mainly in photography, video shooting and editing, while also building websites and digital products with AI. I currently run three independent channels: <a class="il" href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a> — photography and personal visual records. <a class="il" href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a> — AI practice, building and the startup journey. On Douyin, <a class="il" href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a> — a channel about personal growth and exploring life. I also post startup updates, project progress and quick thoughts on X as <a class="il" href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a>. I\'m currently maintaining and building several independent projects, with <a class="il" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">SolHub</a> as my main focus.'
+      zh:'我是 SolYoung（宋杨），一名新媒体内容创作者，主要从事摄影摄像与剪辑，同时也在使用AI开发数字产品。目前运营三个独立内容频道：<a class="il" href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a> 分享摄影作品与个人影像记录。<a class="il" href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a> 记录 AI 实践、开发、及创业过程。抖音 <a class="il" href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a> 是一个专注于个人成长与生命探索的内容频道。此外，我也在 X 上以 <a class="il" href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a> 的身份更新创业动态、项目进度与即时想法。目前正在持续维护和开发多个独立项目，正在重点经营 <a class="il" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">SolHub</a>。',
+      en:'I\'m SolYoung (Song Yang), a new-media content creator working mainly in photography, videography and editing, while also using AI to build digital products. I currently run three independent channels: <a class="il" href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a> shares photography and personal visual records. <a class="il" href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a> documents AI practice, building and the startup journey. On Douyin, <a class="il" href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a> is a channel focused on personal growth and exploring life. I also post startup updates, project progress and quick thoughts on X as <a class="il" href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a>. I\'m currently maintaining and building several independent projects, with <a class="il" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">SolHub</a> as my main focus.'
     },
     'soc-douyin': {zh:'抖音', en:'Douyin'},
     'soc-xhs': {zh:'小红书', en:'RED'},
