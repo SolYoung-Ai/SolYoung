@@ -1378,6 +1378,10 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
   color:#fff;font-size:12.5px;line-height:1.6;opacity:0;transform:translateY(6px);
   transition:opacity .4s var(--ease),transform .4s var(--ease)}
 .wcard:hover .wdesc,.wcard:focus-visible .wdesc{opacity:1;transform:none}
+/* 触屏上的唯一入口：最前那扇标题栏右侧的「打开 ↗」（由脚本注入）。桌面整扇可点，不需要它 */
+.wopen{display:none;flex:none;align-items:center;height:20px;padding:0 9px;
+  border-radius:999px;background:var(--accent);color:#fff;
+  font-family:var(--font-display);font-size:10.5px;font-weight:650;letter-spacing:.02em;white-space:nowrap}
 
 .ghbox{margin-top:16px;padding:16px 14px;border:1px solid var(--line);border-radius:18px;background:var(--h-card);
   overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -1411,18 +1415,21 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
   /* 工牌宽度：390 屏约 164px，900 屏封顶 300px；
      内部尺寸全部按 392px 原档等比缩放（--u = 原档的 1/392），任何宽度下卡面比例都不变 */
   .hero{--bw:min(42vw,300px,34vh);
-    /* 首屏不再撑满一屏：高度 = 工牌高（1.338 倍宽）+ 上下留白，介绍区直接顶上来，去掉大片空白 */
-    height:calc(var(--bw)*1.338 + 190px);min-height:0;
+    /* 首屏不再撑满一屏：高度 = 工牌高（1.338 倍宽）+ 上下留白，介绍区直接顶上来，去掉大片空白。
+       工牌由脚本摆在首屏正中，所以「卡底 → 名字 → 身份文字」这段留白上下各分一半。 */
+    height:calc(var(--bw)*1.338 + 220px);min-height:0;
     display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--bw)) minmax(0,1fr);
     align-items:center;gap:clamp(12px,2.6vw,24px);
     padding:0 clamp(14px,4vw,28px)}
   .hero-mid{display:block}
   /* 舞台仍铺满整屏（工牌可以拖到屏幕任意位置），只是首屏的布局高度变矮了 */
   #splash.splash{bottom:auto!important;height:100vh!important;height:100svh!important}
-  .hero-left{text-align:right}
-  /* 身份文字：从右侧窄栏挪到工牌正下方独占一行、居中，整行不折行 */
-  .hero-right{position:absolute;left:0;right:0;bottom:28px;text-align:center}
-  .hero-left .sp-name{justify-content:flex-end;font-size:clamp(19px,5.2vw,30px)}
+  /* 名字：从左栏挪到工牌正下方独占一行、居中。工牌静止位由脚本算成「首屏正中」，
+     所以名字顶边 = 首屏中线 + 半张卡高 + 16px 间距 */
+  .hero-left{position:absolute;left:0;right:0;top:calc(50% + var(--bw)*0.669 + 16px);text-align:center}
+  /* 身份文字：紧跟名字下面一行、居中，整行不折行 */
+  .hero-right{position:absolute;left:0;right:0;bottom:26px;text-align:center}
+  .hero-left .sp-name{justify-content:center;font-size:clamp(26px,7.2vw,36px)}
   .hero-left .sp-name .sp-sol,.hero-left .sp-name .sp-young{flex:none}
   .hero-role{text-align:center;font-size:clamp(11px,3.1vw,13.5px);line-height:1.6}
   .hero-role>span:not(:last-child)::after,
@@ -1461,6 +1468,20 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
   .stack{--step:46px}
   .wcard:first-child .wdesc{opacity:1;transform:none}
   .ghbox img{min-width:460px}
+}
+/* 触屏没有 hover：点过的那扇会一直停在 :hover / :focus-visible 上 —— 最前那扇被「抽」出去
+   （左移放大、压住别人、左边出界），其余四扇被压成半透明，后面窗口里的截图文字幽灵一样透出来。
+   触屏一律关掉抽出与变淡，只留干净的叠放；整扇窗口也不再是链接，只剩「打开 ↗」一个入口。 */
+@media (hover:none){
+  .wcard{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+  .wcard:hover,.wcard:focus-visible{transform:none;z-index:calc(10 - var(--i));
+    border-color:var(--line);
+    box-shadow:0 1px 2px rgba(20,15,5,.05),0 18px 36px -24px rgba(20,15,5,.42)}
+  .stack:hover .wcard:not(:hover){opacity:1}
+  .wcard:hover .wshot img,.wcard:focus-visible .wshot img{--ps:1}
+  .wcard:hover .wdesc,.wcard:focus-visible .wdesc{opacity:0;transform:translateY(6px)}
+  .wcard:first-child .wdesc{opacity:1;transform:none}
+  .wcard:first-child .wopen{display:inline-flex}
 }
 /* ===== 工牌质感重做（2026-12-06）：恢复真 PVC 卡套 + 硬卡纸，角收紧 ===== */
 /* 卡套：半透明硬塑料。上沿受光、下沿背光，外圈一道暗边把实物从白底上「切」出来；
@@ -2084,6 +2105,7 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
     'pdesc-verity': {zh:'性格测试聚合站：MBTI、大五人格、九型、DISC 一站式测完', en:'Personality test hub: MBTI, Big Five, Enneagram and DISC in one place'},
     'pdesc-camsim': {zh:'摄影参数模拟器：按相机与场景给出可执行方案', en:'Camera-settings simulator: pick a camera and scene, get a setup you can shoot'},
     'pdesc-lunasol': {zh:'更轻的 AI 工作台，用你自己的模型 Key 直接对话', en:'A lighter AI workbench — talk to your own model keys'},
+    'wopen': {zh:'打开 ↗', en:'Open ↗'},
     'hero-role': {
       zh:'<span>全职摄影师</span><span>编导</span><span>剪辑</span><span>AI 开发者</span><span>独立自媒体</span>',
       en:'<span>Photographer</span><span>Director</span><span>Editor</span><span>AI Developer</span><span>Solo Creator</span>'
@@ -2095,6 +2117,10 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
       var key = el.getAttribute('data-i18n');
       if(I18N[key]) el.innerHTML = I18N[key][lang];
     });
+    /* 身份文字的逐字拆分只在加载时做一次；切语言会把 innerHTML 重写回整词，
+       这时必须摘掉 .is-split —— 否则分隔点（改挂在 .rl 上）跟着消失，五个词会挤成一串 */
+    var hr=document.querySelector('.hero-role');
+    if(hr) hr.classList.remove('is-split');
     var lt = document.getElementById('langTxt');
     if(lt) lt.textContent = (lang==='zh') ? 'EN' : '中';
     var ablt = document.getElementById('abLangTxt');
@@ -4002,23 +4028,34 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
   /* 窄屏身份文字在工牌正下方：起点压到工牌底边附近，别让字从工牌背后钻出来。
      工牌自己也在下落途中，所以用它的「静止位」算：homeTop=max(78, 舞台高/2-卡高/2)，底边=homeTop+卡高 */
   var bd=document.getElementById('spBadge'), hero=document.querySelector('.hero');
+  var baseDelay=0, hideFirst=false;
   if(bd&&hero){
     var bh=bd.offsetHeight, hh=hero.clientHeight;
     var restBottom=Math.max(78,Math.round(hh*0.5-bh/2))+bh;
     var gap=rr.top-restBottom;
     if(gap>0) MAXUP=Math.max(60,Math.min(MAXUP,gap-6));
+    /* 窄屏名字也排在工牌下面时：起点压到名字静止位的底边（别从名字身上穿过去），
+       并整体晚 1.45s 起跳，等名字先落地 —— 落地顺序和版面一致：工牌 → 名字 → 身份。
+       名字的字母此刻已被它自己的脚本推到高空，量静止位要用不受 transform 影响的 offsetTop/offsetHeight。 */
+    var nm=document.querySelector('.hero-left .sp-name');
+    if(nm&&nm.offsetParent){
+      var nmBottom=nm.offsetParent.getBoundingClientRect().top+nm.offsetTop+nm.offsetHeight;
+      var gap2=rr.top-nmBottom;
+      if(gap2>0&&gap2<gap){ MAXUP=Math.max(24,Math.min(MAXUP,gap2-6)); baseDelay=1.45; hideFirst=true; }
+    }
   }
   var EXP=3.2, DD=0.045, SNAP0=0.20, SNAP1=0.38;
   var n=ltrs.length, mid=(n-1)/2;
 
   var items=ltrs.map(function(el,i){
     el.classList.add('is-falling');
+    if(hideFirst) el.style.opacity='0';   /* 等待期间停在起点也不露出来 */
     return {el:el,
       y:-(MAXUP-Math.random()*6), vy:Math.random()*140,
       x:(i-mid)*EXP+(Math.random()*2-1)*6, vx:(Math.random()*2-1)*12,
       th:(Math.random()<0.5?-1:1)*(0.10+Math.random()*0.14),
       om:(Math.random()<0.5?-1:1)*(0.5+Math.random()*0.65),
-      sq:0,sqv:0,bounces:0,delay:i*DD,st:0,x0:0,th0:0,dur:0.3,settled:false,done:false};
+      sq:0,sqv:0,bounces:0,delay:baseDelay+i*DD,hidden:hideFirst,st:0,x0:0,th0:0,dur:0.3,settled:false,done:false};
   });
   function apply(it){
     it.el.style.transform='translate3d('+it.x.toFixed(2)+'px,'+it.y.toFixed(2)+'px,0) rotate('+(it.th*57.29578).toFixed(2)+'deg) scale('+(1+it.sq*0.45).toFixed(4)+','+(1-it.sq).toFixed(4)+')';
@@ -4045,6 +4082,7 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
       if(it.done) continue;
       active=true;
       if(it.delay>0){ it.delay-=dt; continue; }
+      if(it.hidden){ it.hidden=false; it.el.style.opacity=''; }
       if(!it.settled){
         it.vy+=G*dt; it.y+=it.vy*dt; it.x+=it.vx*dt; it.th+=it.om*dt;
         it.om*=1-1.2*dt;
@@ -4101,6 +4139,61 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
       img.style.setProperty('--py','0px');
     });
   });
+})();
+</script>
+<script>
+/* 触屏上的项目窗口：整扇窗口不再是一个巨大的链接 —— 手指落在标题栏或截图上就跳走，
+   是「误触跳转」的来源。触屏只留最前那扇标题栏右侧的「打开 ↗」一个入口；
+   点后面四扇的标题栏 = 把那一扇换到最前（FLIP 过渡，位置连续，不闪跳）。 */
+(function(){
+  var stack=document.querySelector('.stack');
+  if(!stack) return;
+  var cards=[].slice.call(stack.querySelectorAll('.wcard'));
+  if(!cards.length) return;
+  var mq=window.matchMedia('(hover:none)');   /* 与 CSS 那段 @media (hover:none) 保持同一把尺 */
+
+  /* 注入「打开 ↗」：文案走 i18n（data-i18n=wopen），首屏语言已由 applyLang 定好，这里补一次 */
+  var lang=document.documentElement.getAttribute('data-lang')==='en'?'en':'zh';
+  cards.forEach(function(card){
+    var bar=card.querySelector('.wbar');
+    if(!bar||bar.querySelector('.wopen')) return;
+    var b=document.createElement('span');
+    b.className='wopen';
+    b.setAttribute('data-i18n','wopen');
+    b.textContent=(lang==='en')?'Open ↗':'打开 ↗';
+    bar.appendChild(b);
+  });
+
+  function front(){ return stack.firstElementChild; }
+
+  function bringToFront(card){
+    var before={};
+    cards.forEach(function(c){ before[c]=c.getBoundingClientRect(); });
+    /* 新顺序：目标卡片排第一（正常流里撑开高度的那扇），其余保持「此刻」的上下次序，
+       所以被抽走那一扇留下的空位由它上面的几扇顺势补上，不会整摞重新洗牌 */
+    var rest=[].slice.call(stack.querySelectorAll('.wcard')).filter(function(c){ return c!==card; });
+    var order=[card].concat(rest);
+    order.forEach(function(c,i){ stack.appendChild(c); c.style.setProperty('--i',i); });
+    /* FLIP：先按旧位置瞬移回去，再放开 transition 滑到新位置 */
+    order.forEach(function(c){
+      var b=before[c], a=c.getBoundingClientRect();
+      var dx=b.left-a.left, dy=b.top-a.top;
+      if(!dx&&!dy) return;
+      c.style.transition='none';
+      c.style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)';
+    });
+    void stack.offsetWidth;
+    order.forEach(function(c){ c.style.transition=''; c.style.transform=''; });
+  }
+
+  stack.addEventListener('click',function(e){
+    if(!mq.matches) return;                 /* 桌面：整扇照旧可点，hover 抽出 */
+    var card=e.target.closest?e.target.closest('.wcard'):null;
+    if(!card||!stack.contains(card)) return;
+    if(e.target.closest&&e.target.closest('.wopen')) return;   /* 只有「打开 ↗」放行 */
+    e.preventDefault();
+    if(card!==front()) bringToFront(card);
+  },true);
 })();
 </script>
 <div class="wxq" id="wxq" aria-hidden="true">
