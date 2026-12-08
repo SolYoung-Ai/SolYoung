@@ -1408,22 +1408,25 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
    介绍与项目在 620px 以上仍是左右双栏；620px 以下介绍在上、项目在下，
    项目窗口回到桌面那套「叠成一摞」的排法（触屏没有 hover，最前面那扇的说明常显）。 */
 @media(max-width:900px){
-  /* 工牌宽度：390 屏约 152px（两侧刚好放得下名字），到 900 屏封顶 300px；
+  /* 工牌宽度：390 屏约 164px，900 屏封顶 300px；
      内部尺寸全部按 392px 原档等比缩放（--u = 原档的 1/392），任何宽度下卡面比例都不变 */
-  .hero{--bw:min(31vw + 16px,300px,34vh);
-    height:100vh;height:100svh;min-height:520px;
+  .hero{--bw:min(42vw,300px,34vh);
+    /* 首屏不再撑满一屏：高度 = 工牌高（1.338 倍宽）+ 上下留白，介绍区直接顶上来，去掉大片空白 */
+    height:calc(var(--bw)*1.338 + 190px);min-height:0;
     display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--bw)) minmax(0,1fr);
     align-items:center;gap:clamp(12px,2.6vw,24px);
     padding:0 clamp(14px,4vw,28px)}
   .hero-mid{display:block}
+  /* 舞台仍铺满整屏（工牌可以拖到屏幕任意位置），只是首屏的布局高度变矮了 */
+  #splash.splash{bottom:auto!important;height:100vh!important;height:100svh!important}
   .hero-left{text-align:right}
-  .hero-right{text-align:left}
+  /* 身份文字：从右侧窄栏挪到工牌正下方独占一行、居中，整行不折行 */
+  .hero-right{position:absolute;left:0;right:0;bottom:28px;text-align:center}
   .hero-left .sp-name{justify-content:flex-end;font-size:clamp(19px,5.2vw,30px)}
   .hero-left .sp-name .sp-sol,.hero-left .sp-name .sp-young{flex:none}
-  .hero-role{font-size:clamp(10px,2.6vw,13.5px);line-height:1.75}
-  /* 窄栏里分隔点收紧一点，让身份文字尽量排成三行 */
+  .hero-role{text-align:center;font-size:clamp(11px,3.1vw,13.5px);line-height:1.6}
   .hero-role>span:not(:last-child)::after,
-  .hero-role.is-split>span:not(:last-child)>.rl:last-child::after{margin:0 .3em}
+  .hero-role.is-split>span:not(:last-child)>.rl:last-child::after{margin:0 .36em}
 
   #splash{--u:calc(var(--bw)/392)}
   #splash .badge-card{width:var(--bw);
@@ -2897,10 +2900,12 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
     OX=Math.round(cr.left); OY=Math.round(cr.top);
     var vw=Math.round(cr.width)||window.innerWidth, vh=Math.round(cr.height)||window.innerHeight;
     var wvw=window.innerWidth;
+    /* 窄屏首屏比舞台矮（舞台仍是整屏，方便全屏拖拽）：静止位按首屏高度算，才和两侧文字对齐 */
+    var hh=(splash.parentNode&&splash.parentNode.clientHeight)||vh;
     var cx=Math.round(vw/2);
     HOME_X=cx;
     // 卡片静态位置：略低于画面中心，让巨型姓名在底部与之交叠
-    var homeTop=Math.max(78, Math.round(vh*0.5-H/2));
+    var homeTop=Math.max(78, Math.round(hh*0.5-H/2));
     var maxTop=vh-H-14;                       // 卡片底边留 14px，别压到下面的介绍
     if(homeTop>maxTop) homeTop=Math.max(34,maxTop);
     // 挂点在视口上边界之外：锚点太高，两条绳在画面里会几乎并成一条，看不出 V
@@ -2910,7 +2915,7 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
     // 绳子必须在画面里露出可见的一段。扣子坐标是 py=homeTop+HANG，而 HANG 现在是负数
     // （去卡套后钩子探到卡片上方约 27px），卡片一贴顶，绳子就被算成 0 长度 ——
     // 画面上只剩一个悬空的钩子。这里按「希望露出多长的绳」反推卡片顶，并保证底边不出画布。
-    var ropeVis=Math.max(52, Math.min(72, Math.round(vh*0.17)));
+    var ropeVis=Math.max(52, Math.min(72, Math.round(hh*0.17)));
     var minTop=ropeVis-HANG;
     if(homeTop<minTop) homeTop=Math.min(minTop, vh-H-14);
     // 旋转原点 = 扣环中心。perspective/rotateY/rotateX 都绕这一点转，
@@ -3994,6 +3999,15 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
   var G=3200, REST=0.26, VSTOP=280;
   var rr=role.getBoundingClientRect();
   var MAXUP=Math.max(60,Math.min(260,rr.top-8));   /* 从首屏上沿内侧落下，别飞出画面 */
+  /* 窄屏身份文字在工牌正下方：起点压到工牌底边附近，别让字从工牌背后钻出来。
+     工牌自己也在下落途中，所以用它的「静止位」算：homeTop=max(78, 舞台高/2-卡高/2)，底边=homeTop+卡高 */
+  var bd=document.getElementById('spBadge'), hero=document.querySelector('.hero');
+  if(bd&&hero){
+    var bh=bd.offsetHeight, hh=hero.clientHeight;
+    var restBottom=Math.max(78,Math.round(hh*0.5-bh/2))+bh;
+    var gap=rr.top-restBottom;
+    if(gap>0) MAXUP=Math.max(60,Math.min(MAXUP,gap-6));
+  }
   var EXP=3.2, DD=0.045, SNAP0=0.20, SNAP1=0.38;
   var n=ltrs.length, mid=(n-1)/2;
 
