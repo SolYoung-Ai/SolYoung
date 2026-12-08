@@ -1309,22 +1309,109 @@ body{background:var(--h-bg)}
 .foot{position:absolute;left:0;right:0;bottom:clamp(26px,4.6vh,52px);
   display:flex;flex-direction:column;align-items:center;gap:clamp(12px,1.6vh,18px);
   padding:0;border-top:0}   /* 覆盖全局 footer{border-top;padding} */
-.soc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0}
-.soc a{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;
-  border:1px solid var(--h-line);border-radius:999px;background:var(--h-card);
-  font-family:var(--font-display);font-size:13.5px;font-weight:500;letter-spacing:.01em;
-  color:var(--ink);text-decoration:none;white-space:nowrap;
-  transition:border-color .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease),color .28s var(--ease)}
-.soc a svg,.soc a img{display:block;width:16px;height:16px;flex:none}
-.soc a img{border-radius:27%}   /* 和 SVG 图标同款的圆角方块 */
-html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
-/* 纯图标按钮（邮箱）：正圆，和带文字的胶囊等高 */
-.soc a.soc-icon{width:38px;padding:0;justify-content:center}
-html[data-lang="en"] .soc a.soc-icon{padding:0}
-.soc a:hover{border-color:var(--h-line-3);transform:translateY(-1.5px);
-  box-shadow:0 8px 18px -12px rgba(20,15,5,.55)}
+/* 纯图标圆形按钮：38px 圆 + 20px 图标，不带文字；
+   title / aria-label 走 data-i18n-title（见 applyLang），点开是平台风格弹窗（.pf） */
+.soc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0}
+.soc a,.soc button{display:inline-flex;align-items:center;justify-content:center;
+  width:38px;height:38px;padding:0;box-sizing:border-box;
+  border:1px solid var(--h-line);border-radius:50%;background:var(--h-card);
+  color:var(--ink);text-decoration:none;cursor:pointer;
+  transition:border-color .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease)}
+.soc a svg,.soc a img,.soc button svg,.soc button img{display:block;width:20px;height:20px;flex:none}
+.soc a img,.soc button img{border-radius:27%}   /* 和 SVG 图标同款的圆角方块 */
+.soc a:hover,.soc button:hover{border-color:var(--h-line-3);transform:translateY(-2px);
+  box-shadow:0 10px 20px -12px rgba(20,15,5,.55)}
+.soc a:focus-visible,.soc button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* 深色模式：抖音、GitHub 的纯黑图标在深色底上几乎看不见，翻成浅色（X 的黑底方块保持不变） */
-html[data-theme="dark"] .soc a svg path[fill="#0B0B0B"]{fill:var(--ink)}
+html[data-theme="dark"] .soc a svg path[fill="#0B0B0B"],
+html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
+
+/* ---------- 社交弹窗（.pf）：每个图标先弹一张平台风格卡片，用户再决定是否跳转 ----------
+   结构与交互各平台一致，配色 / 圆角 / 按钮形状按 data-pf 换肤 */
+.pf{--pf-bg:#fff;--pf-ink:#1B1B19;--pf-sub:#6D6D67;--pf-line:rgba(27,27,25,.12);
+  --pf-accent:#1B1B19;--pf-accent-ink:#fff;--pf-btn2-bg:#F2F2EF;--pf-btn2-ink:#1B1B19;
+  --pf-radius:20px;--pf-btn-radius:999px;--pf-badge-bg:#fff;--pf-top:transparent;
+  position:fixed;inset:0;z-index:10003;display:grid;place-items:center;
+  background:rgba(8,7,5,.62);backdrop-filter:blur(6px);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .28s var(--ease),visibility 0s .28s}
+.pf.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .28s var(--ease),visibility 0s}
+.pf-card{position:relative;width:min(336px,calc(100vw - 40px));box-sizing:border-box;
+  padding:26px 24px 22px;border-radius:var(--pf-radius);overflow:hidden;
+  background:var(--pf-bg);color:var(--pf-ink);border:1px solid var(--pf-line);
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.55);
+  transform:translateY(12px) scale(.97);transition:transform .32s var(--ease)}
+.pf.on .pf-card{transform:none}
+.pf-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--pf-top)}
+.pf-x{position:absolute;top:11px;right:11px;width:30px;height:30px;padding:0;border-radius:50%;
+  border:1px solid transparent;background:transparent;color:var(--pf-sub);
+  font-size:17px;line-height:1;display:grid;place-items:center;cursor:pointer;
+  transition:color .25s var(--ease),border-color .25s var(--ease)}
+.pf-x:hover{color:var(--pf-ink);border-color:var(--pf-line)}
+.pf-id{display:flex;align-items:center;gap:14px}
+.pf-av{position:relative;width:56px;height:56px;flex:none}
+.pf-avatar{display:block;width:56px;height:56px;border-radius:50%;object-fit:cover}
+.pf-avatar--logo{display:grid;place-items:center;background:#fff}
+.pf-avatar--logo svg{width:28px;height:28px}
+.pf-avatar--tg{background:transparent}
+.pf-avatar--tg svg{width:56px;height:56px}
+.pf-badge{position:absolute;right:-5px;bottom:-5px;width:22px;height:22px;border-radius:50%;
+  background:var(--pf-badge-bg);box-shadow:0 0 0 2px var(--pf-bg);
+  display:grid;place-items:center}
+.pf-badge svg,.pf-badge img{display:block;width:13px;height:13px;border-radius:27%}
+.pf-meta{min-width:0}
+.pf-name{font-family:var(--font-display);font-size:19px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.pf-sub{margin-top:3px;font-size:12.5px;color:var(--pf-sub);letter-spacing:.02em;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-desc{margin:16px 0 0;font-size:14px;line-height:1.75;color:var(--pf-ink);opacity:.88}
+.pf-mail{display:flex;align-items:center;gap:14px}
+.pf-mail-ico{display:block;width:44px;height:44px;flex:none;border-radius:27%}
+.pf-mail-ico--svg{box-sizing:border-box;border-radius:12px;background:#fff;
+  border:1px solid var(--pf-line);display:grid;place-items:center}
+.pf-mail-ico--svg svg{display:block;width:30px;height:30px}
+.pf-mail-meta{min-width:0}
+.pf-mail .pf-sub{margin:0 0 4px}
+.pf-addr{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:14px;line-height:1.45;word-break:break-all;color:var(--pf-ink)}
+.pf-actions{display:flex;gap:10px;margin-top:20px}
+.pf-go,.pf-copy{flex:1;height:42px;box-sizing:border-box;padding:0 12px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:var(--pf-btn-radius);border:1px solid transparent;
+  font-family:var(--font-display);font-size:14px;font-weight:600;letter-spacing:.02em;
+  text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:transform .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
+.pf-go{background:var(--pf-accent);color:var(--pf-accent-ink)}
+.pf-copy{background:var(--pf-btn2-bg);color:var(--pf-btn2-ink);border-color:var(--pf-line)}
+.pf-go:hover,.pf-copy:hover{transform:translateY(-1.5px)}
+.pf-copy.is-done{color:var(--pf-accent)}
+/* 抖音：黑底 + 霓虹粉主按钮 */
+.pf[data-pf="douyin"]{--pf-bg:#111;--pf-ink:#fff;--pf-sub:#8A8B8F;--pf-line:rgba(255,255,255,.16);
+  --pf-accent:#FE2C55;--pf-accent-ink:#fff;--pf-btn2-bg:rgba(255,255,255,.1);--pf-btn2-ink:#fff;
+  --pf-radius:16px;--pf-btn-radius:8px;--pf-top:linear-gradient(90deg,#25F4EE,#FE2C55)}
+/* 小红书：白底 + 红色胶囊 */
+.pf[data-pf="xhs"]{--pf-bg:#fff;--pf-ink:#333;--pf-sub:#999;--pf-line:#ECECEC;
+  --pf-accent:#FF2442;--pf-accent-ink:#fff;--pf-btn2-bg:#F5F5F5;--pf-btn2-ink:#333;
+  --pf-radius:22px;--pf-btn-radius:999px;--pf-top:#FF2442}
+/* X：纯黑 + 白底黑字胶囊 */
+.pf[data-pf="x"]{--pf-bg:#000;--pf-ink:#E7E9EA;--pf-sub:#71767B;--pf-line:#2F3336;
+  --pf-accent:#E7E9EA;--pf-accent-ink:#0F1419;--pf-btn2-bg:transparent;--pf-btn2-ink:#E7E9EA;
+  --pf-radius:18px;--pf-btn-radius:999px;--pf-top:#E7E9EA}
+/* Telegram：白底 + 天蓝 */
+.pf[data-pf="tg"]{--pf-bg:#fff;--pf-ink:#111;--pf-sub:#707579;--pf-line:#E4E8EC;
+  --pf-accent:#2AABEE;--pf-accent-ink:#fff;--pf-btn2-bg:#F1F3F5;--pf-btn2-ink:#111;
+  --pf-radius:22px;--pf-btn-radius:999px;--pf-top:#2AABEE}
+/* GitHub：深色 + 绿色主按钮 */
+.pf[data-pf="gh"]{--pf-bg:#0D1117;--pf-ink:#E6EDF3;--pf-sub:#8B949E;--pf-line:#30363D;
+  --pf-accent:#238636;--pf-accent-ink:#fff;--pf-btn2-bg:#21262D;--pf-btn2-ink:#E6EDF3;
+  --pf-radius:14px;--pf-btn-radius:6px;--pf-top:#238636}
+/* QQ 邮箱：白底 + 暖橙（橙底配深字，对比度够） */
+.pf[data-pf="qq"]{--pf-bg:#fff;--pf-ink:#1B1B19;--pf-sub:#6D6D67;--pf-line:#E8E8E4;
+  --pf-accent:#E8820C;--pf-accent-ink:#1B1B19;--pf-btn2-bg:#F5F5F3;--pf-btn2-ink:#1B1B19;
+  --pf-radius:20px;--pf-btn-radius:999px;--pf-top:#F59A23}
+/* Gmail：白底 + 谷歌红 */
+.pf[data-pf="gmail"]{--pf-bg:#fff;--pf-ink:#202124;--pf-sub:#5F6368;--pf-line:#E8EAED;
+  --pf-accent:#EA4335;--pf-accent-ink:#fff;--pf-btn2-bg:#F1F3F4;--pf-btn2-ink:#202124;
+  --pf-radius:20px;--pf-btn-radius:999px;--pf-top:#EA4335}
 /* 微信二维码弹层 */
 .wxq{position:fixed;inset:0;z-index:90;display:grid;place-items:center;
   background:rgba(18,14,10,.42);backdrop-filter:blur(6px);opacity:0;pointer-events:none;
@@ -1395,8 +1482,9 @@ html[data-theme="dark"] .soc a svg path[fill="#0B0B0B"]{fill:var(--ink)}
   .hero-right{display:none}
 }
 @media(max-width:620px){
-  .soc a{height:36px;padding:0 11px;font-size:13px}
-  .soc a.soc-icon{width:36px;padding:0}
+  .soc{gap:8px}
+  .soc a,.soc button{width:34px;height:34px}
+  .soc a svg,.soc a img,.soc button svg,.soc button img{width:18px;height:18px}
 }
 /* ===== 工牌质感重做（2026-12-06）：恢复真 PVC 卡套 + 硬卡纸，角收紧 ===== */
 /* 卡套：半透明硬塑料。上沿受光、下沿背光，外圈一道暗边把实物从白底上「切」出来；
@@ -1741,14 +1829,144 @@ html[data-theme="dark"] .soc a svg path[fill="#0B0B0B"]{fill:var(--ink)}
 <!-- ===== 底部：社交按钮 + 邮箱，居中 ===== -->
 <footer class="foot">
   <div class="soc">
-    <a href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B0B0B" d="M16.7 5.9A5.2 5.2 0 0 1 15.3 3h-2.9v12.3a2.5 2.5 0 1 1-1.9-2.4V9.9a5.4 5.4 0 1 0 4.8 5.4V9.9a7.8 7.8 0 0 0 4.4 1.4V8.4a5.1 5.1 0 0 1-3-2.5Z"/></svg><span data-i18n="soc-douyin">抖音</span></a>
-    <a href="https://xhslink.cn/o/6WejbY14pBV" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#FF2442"/><text x="12" y="14.6" text-anchor="middle" font-size="6" font-weight="700" letter-spacing="-.4" fill="#fff">小红书</text></svg><span data-i18n="soc-xhs">小红书</span></a>
-    <a href="https://x.com/SolYoungA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#0B0B0B"/><path transform="translate(4.4 4.4) scale(.64)" fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a>
-    <a href="https://github.com/SolYoung-Ai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B0B0B" d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.17 9.05 7.57 10.52.55.1.75-.24.75-.53v-1.86c-3.08.67-3.73-1.48-3.73-1.48-.5-1.29-1.23-1.63-1.23-1.63-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.98-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.5 10.5 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.6 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.6 5.2-5.07 5.47.4.35.76 1.03.76 2.08v3.08c0 .29.2.64.76.53a11.1 11.1 0 0 0 7.56-10.52C23.1 5.33 18.27.5 12 .5Z"/></svg><span>GitHub</span></a>
-    <a class="soc-icon" href="mailto:solyoungwork@qq.com" title="solyoungwork@qq.com" aria-label="邮箱 solyoungwork@qq.com"><img src="assets/icon-mail.webp" alt="" width="16" height="16" decoding="async"></a>
-    <a href="javascript:void(0)" id="wxBtn2" role="button"><img src="assets/icon-wechat.webp" alt="" width="16" height="16" decoding="async"><span data-i18n="soc-wechat">微信</span></a>
+    <button type="button" data-pf="douyin" data-i18n-title="soc-douyin" aria-label="抖音" title="抖音"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B0B0B" d="M16.7 5.9A5.2 5.2 0 0 1 15.3 3h-2.9v12.3a2.5 2.5 0 1 1-1.9-2.4V9.9a5.4 5.4 0 1 0 4.8 5.4V9.9a7.8 7.8 0 0 0 4.4 1.4V8.4a5.1 5.1 0 0 1-3-2.5Z"/></svg></button>
+    <button type="button" data-pf="xhs" data-i18n-title="soc-xhs" aria-label="小红书" title="小红书"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#FF2442"/><text x="12" y="14.6" text-anchor="middle" font-size="6" font-weight="700" letter-spacing="-.4" fill="#fff">小红书</text></svg></button>
+    <button type="button" data-pf="x" data-i18n-title="soc-x" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#0B0B0B"/><path transform="translate(4.4 4.4) scale(.64)" fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></button>
+    <button type="button" data-pf="tg" data-i18n-title="soc-tg" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2AABEE" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></button>
+    <button type="button" data-pf="gh" data-i18n-title="soc-gh" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B0B0B" d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.17 9.05 7.57 10.52.55.1.75-.24.75-.53v-1.86c-3.08.67-3.73-1.48-3.73-1.48-.5-1.29-1.23-1.63-1.23-1.63-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.98-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.5 10.5 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.6 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.6 5.2-5.07 5.47.4.35.76 1.03.76 2.08v3.08c0 .29.2.64.76.53a11.1 11.1 0 0 0 7.56-10.52C23.1 5.33 18.27.5 12 .5Z"/></svg></button>
+    <button type="button" data-pf="qq" data-i18n-title="soc-qq" aria-label="QQ 邮箱" title="QQ 邮箱"><img src="assets/icon-mail.webp" alt="" width="20" height="20" decoding="async"></button>
+    <button type="button" data-pf="gmail" data-i18n-title="soc-gmail" aria-label="Gmail" title="Gmail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.6" fill="#fff" stroke="#E3E3DF" stroke-width=".7"/><path fill="#EA4335" d="M2 7.6A2.6 2.6 0 0 1 4.6 5h1L12 9.57V14L2 6.85z"/><path fill="#4285F4" d="M2 6.85 5.6 9.42V19H4.6A2.6 2.6 0 0 1 2 16.4z"/><path fill="#FBBC04" d="M22 7.6A2.6 2.6 0 0 0 19.4 5h-1L12 9.57V14l10-7.15z"/><path fill="#34A853" d="M22 6.85 18.4 9.42V19h1a2.6 2.6 0 0 0 2.6-2.6z"/></svg></button>
+    <button type="button" id="wxBtn2" data-i18n-title="soc-wechat" aria-label="微信" title="微信"><img src="assets/icon-wechat.webp" alt="" width="20" height="20" decoding="async"></button>
   </div>
 </footer>
+
+<!-- ===== 社交弹窗：每个图标先弹平台风格卡片，卡片里再决定是否跳转 ===== -->
+<div class="pf" id="pf-douyin" data-pf="douyin" aria-hidden="true">
+  <div class="pf-card" role="dialog" aria-modal="true" aria-label="抖音 SolYoung">
+    <button type="button" class="pf-x" data-i18n-title="pf-close" aria-label="关闭" title="关闭">×</button>
+    <div class="pf-id">
+      <div class="pf-av"><img class="pf-avatar" src="assets/avatar-ill.webp" alt="" width="56" height="56" decoding="async"><span class="pf-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B0B0B" d="M16.7 5.9A5.2 5.2 0 0 1 15.3 3h-2.9v12.3a2.5 2.5 0 1 1-1.9-2.4V9.9a5.4 5.4 0 1 0 4.8 5.4V9.9a7.8 7.8 0 0 0 4.4 1.4V8.4a5.1 5.1 0 0 1-3-2.5Z"/></svg></span></div>
+      <div class="pf-meta">
+        <div class="pf-name">SolYoung</div>
+        <div class="pf-sub" data-i18n="pf-douyin-sub">抖音</div>
+      </div>
+    </div>
+    <p class="pf-desc" data-i18n="pf-douyin-desc">记录 AI 实践、开发与创业过程。</p>
+    <div class="pf-actions">
+      <a class="pf-go" href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener" data-i18n="pf-douyin-go">打开抖音</a>
+      <button type="button" class="pf-copy" data-copy="https://v.douyin.com/NT7pNjGp9XM/" data-i18n="pf-copy">复制链接</button>
+    </div>
+
+  </div>
+</div>
+<div class="pf" id="pf-xhs" data-pf="xhs" aria-hidden="true">
+  <div class="pf-card" role="dialog" aria-modal="true" aria-label="小红书 SolYoung">
+    <button type="button" class="pf-x" data-i18n-title="pf-close" aria-label="关闭" title="关闭">×</button>
+    <div class="pf-id">
+      <div class="pf-av"><img class="pf-avatar" src="assets/avatar-ill.webp" alt="" width="56" height="56" decoding="async"><span class="pf-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#FF2442"/><text x="12" y="14.6" text-anchor="middle" font-size="6" font-weight="700" letter-spacing="-.4" fill="#fff">小红书</text></svg></span></div>
+      <div class="pf-meta">
+        <div class="pf-name">SolYoung</div>
+        <div class="pf-sub" data-i18n="pf-xhs-sub">小红书</div>
+      </div>
+    </div>
+    <p class="pf-desc" data-i18n="pf-xhs-desc">在小红书查看 SolYoung 的主页。</p>
+    <div class="pf-actions">
+      <a class="pf-go" href="https://xhslink.cn/o/6WejbY14pBV" target="_blank" rel="noopener" data-i18n="pf-xhs-go">打开小红书</a>
+      <button type="button" class="pf-copy" data-copy="https://xhslink.cn/o/6WejbY14pBV" data-i18n="pf-copy">复制链接</button>
+    </div>
+
+  </div>
+</div>
+<div class="pf" id="pf-x" data-pf="x" aria-hidden="true">
+  <div class="pf-card" role="dialog" aria-modal="true" aria-label="X SolYoung">
+    <button type="button" class="pf-x" data-i18n-title="pf-close" aria-label="关闭" title="关闭">×</button>
+    <div class="pf-id">
+      <div class="pf-av"><img class="pf-avatar" src="assets/avatar-ill.webp" alt="" width="56" height="56" decoding="async"><span class="pf-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#0B0B0B"/><path transform="translate(4.4 4.4) scale(.64)" fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span></div>
+      <div class="pf-meta">
+        <div class="pf-name">SolYoung</div>
+        <div class="pf-sub">@SolYoungA</div>
+      </div>
+    </div>
+    <p class="pf-desc" data-i18n="pf-x-desc">创业动态、项目进度与即时想法。</p>
+    <div class="pf-actions">
+      <a class="pf-go" href="https://x.com/SolYoungA" target="_blank" rel="noopener" data-i18n="pf-x-go">打开 X</a>
+      <button type="button" class="pf-copy" data-copy="https://x.com/SolYoungA" data-i18n="pf-copy">复制链接</button>
+    </div>
+
+  </div>
+</div>
+<div class="pf" id="pf-tg" data-pf="tg" aria-hidden="true">
+  <div class="pf-card" role="dialog" aria-modal="true" aria-label="Telegram">
+    <button type="button" class="pf-x" data-i18n-title="pf-close" aria-label="关闭" title="关闭">×</button>
+    <div class="pf-id">
+      <div class="pf-av"><span class="pf-avatar pf-avatar--logo pf-avatar--tg"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2AABEE" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span></div>
+      <div class="pf-meta">
+        <div class="pf-name" data-i18n="pf-tg-name">Telegram 群组</div>
+        <div class="pf-sub">t.me/+m2EhQZPUMwBlYjk1</div>
+      </div>
+    </div>
+    <p class="pf-desc" data-i18n="pf-tg-desc">点击下方按钮加入 Telegram 群组。</p>
+    <div class="pf-actions">
+      <a class="pf-go" href="https://t.me/+m2EhQZPUMwBlYjk1" target="_blank" rel="noopener" data-i18n="pf-tg-go">加入 Telegram</a>
+      <button type="button" class="pf-copy" data-copy="https://t.me/+m2EhQZPUMwBlYjk1" data-i18n="pf-copy">复制链接</button>
+    </div>
+
+  </div>
+</div>
+<div class="pf" id="pf-gh" data-pf="gh" aria-hidden="true">
+  <div class="pf-card" role="dialog" aria-modal="true" aria-label="GitHub SolYoung-Ai">
+    <button type="button" class="pf-x" data-i18n-title="pf-close" aria-label="关闭" title="关闭">×</button>
+    <div class="pf-id">
+      <div class="pf-av"><span class="pf-avatar pf-avatar--logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B0B0B" d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.17 9.05 7.57 10.52.55.1.75-.24.75-.53v-1.86c-3.08.67-3.73-1.48-3.73-1.48-.5-1.29-1.23-1.63-1.23-1.63-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.98-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.5 10.5 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.6 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.6 5.2-5.07 5.47.4.35.76 1.03.76 2.08v3.08c0 .29.2.64.76.53a11.1 11.1 0 0 0 7.56-10.52C23.1 5.33 18.27.5 12 .5Z"/></svg></span></div>
+      <div class="pf-meta">
+        <div class="pf-name">SolYoung-Ai</div>
+        <div class="pf-sub">github.com/SolYoung-Ai</div>
+      </div>
+    </div>
+    <p class="pf-desc" data-i18n="pf-gh-desc">在 GitHub 查看 SolYoung-Ai 的主页与仓库。</p>
+    <div class="pf-actions">
+      <a class="pf-go" href="https://github.com/SolYoung-Ai" target="_blank" rel="noopener" data-i18n="pf-gh-go">打开 GitHub</a>
+      <button type="button" class="pf-copy" data-copy="https://github.com/SolYoung-Ai" data-i18n="pf-copy">复制链接</button>
+    </div>
+
+  </div>
+</div>
+<div class="pf" id="pf-qq" data-pf="qq" aria-hidden="true">
+  <div class="pf-card" role="dialog" aria-modal="true" aria-label="QQ 邮箱 solyoungwork@qq.com">
+    <button type="button" class="pf-x" data-i18n-title="pf-close" aria-label="关闭" title="关闭">×</button>
+    <div class="pf-mail">
+      <img class="pf-mail-ico" src="assets/icon-mail.webp" alt="" width="44" height="44" decoding="async">
+      <div class="pf-mail-meta">
+        <div class="pf-sub" data-i18n="pf-qq-sub">QQ 邮箱</div>
+        <div class="pf-addr">solyoungwork@qq.com</div>
+      </div>
+    </div>
+    <p class="pf-desc" data-i18n="pf-qq-desc">点击写邮件，或复制地址后自行发送。</p>
+    <div class="pf-actions">
+      <a class="pf-go" href="mailto:solyoungwork@qq.com" data-i18n="pf-mail-go">写邮件</a>
+      <button type="button" class="pf-copy" data-copy="solyoungwork@qq.com" data-i18n="pf-copy-addr">复制地址</button>
+    </div>
+
+  </div>
+</div>
+<div class="pf" id="pf-gmail" data-pf="gmail" aria-hidden="true">
+  <div class="pf-card" role="dialog" aria-modal="true" aria-label="Gmail solyoungwork@gmail.com">
+    <button type="button" class="pf-x" data-i18n-title="pf-close" aria-label="关闭" title="关闭">×</button>
+    <div class="pf-mail">
+      <span class="pf-mail-ico pf-mail-ico--svg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.6" fill="#fff" stroke="#E3E3DF" stroke-width=".7"/><path fill="#EA4335" d="M2 7.6A2.6 2.6 0 0 1 4.6 5h1L12 9.57V14L2 6.85z"/><path fill="#4285F4" d="M2 6.85 5.6 9.42V19H4.6A2.6 2.6 0 0 1 2 16.4z"/><path fill="#FBBC04" d="M22 7.6A2.6 2.6 0 0 0 19.4 5h-1L12 9.57V14l10-7.15z"/><path fill="#34A853" d="M22 6.85 18.4 9.42V19h1a2.6 2.6 0 0 0 2.6-2.6z"/></svg></span>
+      <div class="pf-mail-meta">
+        <div class="pf-sub" data-i18n="pf-gmail-sub">Gmail</div>
+        <div class="pf-addr">solyoungwork@gmail.com</div>
+      </div>
+    </div>
+    <p class="pf-desc" data-i18n="pf-gmail-desc">点击写邮件，或复制地址后自行发送。</p>
+    <div class="pf-actions">
+      <a class="pf-go" href="mailto:solyoungwork@gmail.com" data-i18n="pf-mail-go">写邮件</a>
+      <button type="button" class="pf-copy" data-copy="solyoungwork@gmail.com" data-i18n="pf-copy-addr">复制地址</button>
+    </div>
+
+  </div>
+</div>
 
 <button class="backtop" id="backtop" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
@@ -1961,9 +2179,38 @@ html[data-theme="dark"] .soc a svg path[fill="#0B0B0B"]{fill:var(--ink)}
       zh:'我是 SolYoung（宋杨），一名新媒体内容创作者，主要从事摄影摄像与剪辑，同时也在使用AI开发数字产品。目前运营三个独立内容频道：<a class="il" href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a> 分享摄影作品与个人影像记录。<a class="il" href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a> 记录 AI 实践、开发、及创业过程。抖音 <a class="il" href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a> 是一个专注于个人成长与生命探索的内容频道。此外，我也在 X 上以 <a class="il" href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a> 的身份更新创业动态、项目进度与即时想法。目前正在持续维护和开发多个独立项目，正在重点经营 <a class="il" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">SolHub</a>。',
       en:'I\'m SolYoung (Song Yang), a new-media content creator working mainly in photography, videography and editing, while also using AI to build digital products. I currently run three independent channels: <a class="il" href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a> shares photography and personal visual records. <a class="il" href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a> documents AI practice, building and the startup journey. On Douyin, <a class="il" href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a> is a channel focused on personal growth and exploring life. I also post startup updates, project progress and quick thoughts on X as <a class="il" href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a>. I\'m currently maintaining and building several independent projects, with <a class="il" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">SolHub</a> as my main focus.'
     },
+    /* 纯图标按钮的 title / aria-label（走 data-i18n-title） */
     'soc-douyin': {zh:'抖音', en:'Douyin'},
     'soc-xhs': {zh:'小红书', en:'RED'},
+    'soc-x': {zh:'X', en:'X'},
+    'soc-tg': {zh:'Telegram', en:'Telegram'},
+    'soc-gh': {zh:'GitHub', en:'GitHub'},
+    'soc-qq': {zh:'QQ 邮箱', en:'QQ Mail'},
+    'soc-gmail': {zh:'Gmail', en:'Gmail'},
     'soc-wechat': {zh:'微信', en:'WeChat'},
+    /* 社交弹窗（.pf） */
+    'pf-close': {zh:'关闭', en:'Close'},
+    'pf-copy': {zh:'复制链接', en:'Copy link'},
+    'pf-copy-addr': {zh:'复制地址', en:'Copy address'},
+    'pf-mail-go': {zh:'写邮件', en:'Write an email'},
+    'pf-douyin-sub': {zh:'抖音', en:'Douyin'},
+    'pf-douyin-desc': {zh:'记录 AI 实践、开发与创业过程。', en:'AI practice, building and the startup journey.'},
+    'pf-douyin-go': {zh:'打开抖音', en:'Open Douyin'},
+    'pf-xhs-sub': {zh:'小红书', en:'RED'},
+    'pf-xhs-desc': {zh:'在小红书查看 SolYoung 的主页。', en:'View SolYoung\'s profile on RED.'},
+    'pf-xhs-go': {zh:'打开小红书', en:'Open RED'},
+    'pf-x-sub': {zh:'@SolYoungA', en:'@SolYoungA'},
+    'pf-x-desc': {zh:'创业动态、项目进度与即时想法。', en:'Startup updates, project progress and quick thoughts.'},
+    'pf-x-go': {zh:'打开 X', en:'Open X'},
+    'pf-tg-name': {zh:'Telegram 群组', en:'Telegram group'},
+    'pf-tg-desc': {zh:'点击下方按钮加入 Telegram 群组。', en:'Join the Telegram group with the button below.'},
+    'pf-tg-go': {zh:'加入 Telegram', en:'Join Telegram'},
+    'pf-gh-desc': {zh:'在 GitHub 查看 SolYoung-Ai 的主页与仓库。', en:'View SolYoung-Ai\'s profile and repositories on GitHub.'},
+    'pf-gh-go': {zh:'打开 GitHub', en:'Open GitHub'},
+    'pf-qq-sub': {zh:'QQ 邮箱', en:'QQ Mail'},
+    'pf-qq-desc': {zh:'点击写邮件，或复制地址后自行发送。', en:'Write an email, or copy the address and send it yourself.'},
+    'pf-gmail-sub': {zh:'Gmail', en:'Gmail'},
+    'pf-gmail-desc': {zh:'点击写邮件，或复制地址后自行发送。', en:'Write an email, or copy the address and send it yourself.'},
     'blk-projects': {zh:'我的项目', en:'Projects'},
     'hero-role': {
       zh:'<span>全职摄影师</span><span>编导</span><span>剪辑</span><span>AI 开发者</span><span>独立自媒体</span>',
@@ -1975,6 +2222,11 @@ html[data-theme="dark"] .soc a svg path[fill="#0B0B0B"]{fill:var(--ink)}
     document.querySelectorAll('[data-i18n]').forEach(function(el){
       var key = el.getAttribute('data-i18n');
       if(I18N[key]) el.innerHTML = I18N[key][lang];
+    });
+    /* 纯图标按钮没有可见文字，title / aria-label 单独走 data-i18n-title */
+    document.querySelectorAll('[data-i18n-title]').forEach(function(el){
+      var key = el.getAttribute('data-i18n-title');
+      if(I18N[key]){ el.setAttribute('title', I18N[key][lang]); el.setAttribute('aria-label', I18N[key][lang]); }
     });
     /* 身份文字的逐字拆分只在加载时做一次；切语言会把 innerHTML 重写回整词，
        这时必须摘掉 .is-split —— 否则分隔点（改挂在 .rl 上）跟着消失，五个词会挤成一串 */
@@ -3990,6 +4242,67 @@ html[data-theme="dark"] .soc a svg path[fill="#0B0B0B"]{fill:var(--ink)}
   if(btn) btn.addEventListener('click',function(e){ e.preventDefault(); open(); });
   box.addEventListener('click',function(e){ if(e.target===box||e.target.closest('.wxq-panel')===null) close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
+
+<script>
+/* 社交弹窗：点图标先弹平台卡片，卡片里再决定是否跳转；点遮罩 / × / Esc 关闭 */
+(function(){
+  var list = [].slice.call(document.querySelectorAll('.pf'));
+  if(!list.length) return;
+  function closeAll(){
+    list.forEach(function(o){ o.classList.remove('on'); o.setAttribute('aria-hidden','true'); });
+    document.body.style.overflow = '';
+  }
+  function open(id){
+    var el = document.getElementById('pf-' + id); if(!el) return;
+    closeAll();
+    el.classList.add('on'); el.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+  document.querySelectorAll('.soc [data-pf]').forEach(function(b){
+    b.addEventListener('click', function(e){ e.preventDefault(); open(b.getAttribute('data-pf')); });
+  });
+  list.forEach(function(o){
+    o.addEventListener('click', function(e){
+      if(e.target === o || (e.target.closest && e.target.closest('.pf-x'))) closeAll();
+    });
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeAll(); });
+  /* 点了「打开」就走，弹窗顺手关掉 */
+  document.querySelectorAll('.pf-go').forEach(function(a){
+    a.addEventListener('click', function(){ setTimeout(closeAll, 150); });
+  });
+
+  /* 复制链接 / 地址：优先剪贴板 API，失败退回 execCommand */
+  function legacy(v, cb){
+    var ta = document.createElement('textarea');
+    ta.value = v; ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(err){}
+    document.body.removeChild(ta); cb();
+  }
+  function copy(v, cb){
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(v).then(cb, function(){ legacy(v, cb); });
+    } else legacy(v, cb);
+  }
+  document.querySelectorAll('.pf-copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var v = btn.getAttribute('data-copy') || '';
+      copy(v, function(){
+        if(!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
+        btn.textContent = (document.documentElement.getAttribute('data-lang') === 'en') ? 'Copied' : '已复制';
+        btn.classList.add('is-done');
+        clearTimeout(btn.__t);
+        btn.__t = setTimeout(function(){
+          btn.textContent = btn.getAttribute('data-label');
+          btn.classList.remove('is-done');
+        }, 1600);
+      });
+    });
+  });
 })();
 </script>
 </body>
