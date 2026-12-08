@@ -1295,8 +1295,8 @@ body{background:var(--h-bg)}
   transform:none;box-shadow:none;transition:none}
 .work:hover{border-color:transparent;transform:none;box-shadow:none}
 .work-left,.work-right{min-width:0}
-/* 左侧正文首行有 line-height:2 的上半行留白，右侧窗口整体下移同样高度，两边视觉顶线齐平 */
-.work-right .stack{margin-top:calc(clamp(15.5px,1.3vw,18px)*.42)}
+/* 左侧正文首行有 line-height:2 的上半行留白，右侧 SolHub 块整体下移同样高度，两边视觉顶线齐平 */
+.work-right .shx{margin-top:calc(clamp(15.5px,1.3vw,18px)*.42)}
 .work .desc{font-size:clamp(15.5px,1.3vw,18px);line-height:2;color:var(--ink-soft);
   margin:0 0 clamp(26px,4vh,40px)}
 
@@ -1337,51 +1337,34 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
   letter-spacing:.04em;color:var(--ink-soft);text-decoration:none;transition:color .3s var(--ease)}
 .blk-head .cnt-link:hover{color:var(--accent)}
 
-/* 项目：真首页截图 + 浏览器窗口边框，叠成一摞；鼠标移上去把那一扇「抽」出来。
-   第一张在正常流里撑开容器高度，其余四张绝对定位往上错位叠放，
-   所以每张露出来的是自己的标题栏，SolHub 那一扇完整可见。 */
-.stack{position:relative;margin-top:0;--step:54px;padding-top:calc(4*var(--step))}
-.wcard{position:absolute;left:0;right:0;top:calc((4 - var(--i))*var(--step));
-  display:block;border:1px solid var(--line);border-radius:13px;background:var(--h-card);
-  overflow:hidden;text-decoration:none;color:inherit;z-index:calc(10 - var(--i));
-  box-shadow:0 1px 2px rgba(20,15,5,.05),0 18px 36px -24px rgba(20,15,5,.42);
-  transition:transform .55s var(--ease),box-shadow .55s var(--ease),opacity .4s var(--ease),border-color .35s var(--ease)}
-.wcard:first-child{position:relative;top:auto;margin-top:0}
-.wcard:hover,.wcard:focus-visible{transform:translate(-18px,-12px) scale(1.03);z-index:30;
-  border-color:color-mix(in srgb,var(--accent) 45%,var(--line));
-  box-shadow:0 2px 4px rgba(20,15,5,.06),0 34px 64px -30px rgba(20,15,5,.55)}
-.stack:hover .wcard:not(:hover){opacity:.72}
-/* 窗口标题栏：三个圆点 + 项目名 + 地址栏 */
-.wbar{display:flex;align-items:center;gap:9px;height:32px;padding:0 12px;
-  background:var(--bg-soft);border-bottom:1px solid var(--line)}
-.wdots{display:flex;gap:6px;flex:none}
-.wdots i{display:block;width:9px;height:9px;border-radius:50%;background:#D6D4CE}
-.wdots i:nth-child(1){background:#EC6A5E}
-.wdots i:nth-child(2){background:#F4BF4F}
-.wdots i:nth-child(3){background:#61C554}
-.wname{font-family:var(--font-display);font-size:11.5px;font-weight:650;letter-spacing:-.01em;
-  color:var(--ink);white-space:nowrap;flex:none}
-.wurl{flex:1;min-width:0;height:20px;display:flex;align-items:center;padding:0 9px;
-  border:1px solid var(--h-line);border-radius:999px;background:var(--h-card);
-  font-family:var(--font-display);font-size:10.5px;letter-spacing:.02em;color:var(--ink-faint);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wshot{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-soft)}
-.wshot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;
-  /* 鼠标在窗口里移动时，截图跟着反向微移（--px/--py 由脚本按指针位置写入）并轻微放大：
-     内容像浮在窗口后面一层，不再是贴死在框里的一张图。放大留出的余量盖住位移，边缘不会露白。 */
-  transform:translate3d(var(--px,0px),var(--py,0px),0) scale(var(--ps,1));
-  transition:transform .38s var(--ease)}
-.wcard:hover .wshot img,.wcard:focus-visible .wshot img{--ps:1.08}
-/* 抽出来时底部浮一行说明 */
-.wdesc{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;
-  background:linear-gradient(to top,rgba(12,10,8,.80),rgba(12,10,8,0));
-  color:#fff;font-size:12.5px;line-height:1.6;opacity:0;transform:translateY(6px);
-  transition:opacity .4s var(--ease),transform .4s var(--ease)}
-.wcard:hover .wdesc,.wcard:focus-visible .wdesc{opacity:1;transform:none}
-/* 触屏上的唯一入口：最前那扇标题栏右侧的「打开 ↗」（由脚本注入）。桌面整扇可点，不需要它 */
-.wopen{display:none;flex:none;align-items:center;height:20px;padding:0 9px;
-  border-radius:999px;background:var(--accent);color:#fff;
-  font-family:var(--font-display);font-size:10.5px;font-weight:650;letter-spacing:.02em;white-space:nowrap}
+/* 项目窗口已移除（2026-12-08）：右栏改为 SolHub 介绍块，样式见下方 .shx */
+
+/* SolHub 介绍块：纯文字，不放截图 —— 这里要说的是「我现在在做的事」，不是又一扇窗口 */
+.shx{border:1px solid var(--line);border-radius:18px;background:var(--h-card);
+  padding:clamp(20px,2.4vw,30px);
+  box-shadow:0 1px 2px rgba(20,15,5,.05),0 20px 40px -28px rgba(20,15,5,.34)}
+.shx-head{display:flex;align-items:center;gap:14px}
+.shx-logo{width:46px;height:46px;flex:none;box-sizing:border-box;padding:7px;border-radius:12px;
+  background:var(--h-card);border:1px solid var(--line);display:grid;place-items:center}
+.shx-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.shx-tt{min-width:0}
+.shx-eyebrow{font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:.24em;color:var(--accent)}
+.shx-title{margin:7px 0 0;font-family:var(--font-display);font-size:clamp(19px,1.9vw,23px);
+  font-weight:700;letter-spacing:-.01em;line-height:1.25;color:var(--ink)}
+.shx-lead{margin:16px 0 0;font-size:clamp(14px,1.05vw,15px);line-height:1.9;color:var(--ink-soft);text-wrap:pretty}
+.shx-feats{list-style:none;margin:20px 0 0;padding:0;display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.shx-feats li{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg-soft)}
+.shx-feats b{display:block;font-family:var(--font-display);font-size:13px;font-weight:650;color:var(--ink)}
+.shx-feats span{display:block;margin-top:5px;font-size:12px;line-height:1.65;color:var(--ink-faint);text-wrap:pretty}
+.shx-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin-top:22px}
+.shx-cta{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;
+  background:var(--accent);color:#fff;text-decoration:none;white-space:nowrap;
+  font-family:var(--font-display);font-size:13.5px;font-weight:650;letter-spacing:.02em;
+  transition:transform .28s var(--ease),box-shadow .28s var(--ease)}
+.shx-cta:hover{transform:translateY(-1.5px);box-shadow:0 10px 22px -12px rgba(232,112,40,.7)}
+.shx-cta:active{transform:translateY(0) scale(.98)}
+.shx-note{font-family:var(--font-display);font-size:11.5px;letter-spacing:.04em;color:var(--ink-faint)}
 
 .ghbox{margin-top:16px;padding:16px 14px;border:1px solid var(--line);border-radius:18px;background:var(--h-card);
   overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -1464,24 +1447,9 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
 }
 @media(max-width:620px){
   .work{grid-template-columns:minmax(0,1fr);gap:clamp(30px,5vh,46px)}
-  .work-right .stack{margin-top:0}
-  .stack{--step:46px}
-  .wcard:first-child .wdesc{opacity:1;transform:none}
+  .work-right .shx{margin-top:0}
+  .shx-feats{grid-template-columns:minmax(0,1fr)}
   .ghbox img{min-width:460px}
-}
-/* 触屏没有 hover：点过的那扇会一直停在 :hover / :focus-visible 上 —— 最前那扇被「抽」出去
-   （左移放大、压住别人、左边出界），其余四扇被压成半透明，后面窗口里的截图文字幽灵一样透出来。
-   触屏一律关掉抽出与变淡，只留干净的叠放；整扇窗口也不再是链接，只剩「打开 ↗」一个入口。 */
-@media (hover:none){
-  .wcard{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
-  .wcard:hover,.wcard:focus-visible{transform:none;z-index:calc(10 - var(--i));
-    border-color:var(--line);
-    box-shadow:0 1px 2px rgba(20,15,5,.05),0 18px 36px -24px rgba(20,15,5,.42)}
-  .stack:hover .wcard:not(:hover){opacity:1}
-  .wcard:hover .wshot img,.wcard:focus-visible .wshot img{--ps:1}
-  .wcard:hover .wdesc,.wcard:focus-visible .wdesc{opacity:0;transform:translateY(6px)}
-  .wcard:first-child .wdesc{opacity:1;transform:none}
-  .wcard:first-child .wopen{display:inline-flex}
 }
 /* ===== 工牌质感重做（2026-12-06）：恢复真 PVC 卡套 + 硬卡纸，角收紧 ===== */
 /* 卡套：半透明硬塑料。上沿受光、下沿背光，外圈一道暗边把实物从白底上「切」出来；
@@ -1507,9 +1475,8 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
 /* 塑料厚度：内沿再压一道亮边，和外圈暗边一起读出「两层」 */
 .badge-card::after{content:""!important;display:block!important;position:absolute;inset:1px!important;
   border-radius:9px!important;border:1px solid rgba(255,255,255,.78)!important;pointer-events:none}
-/* 斜向一道弱反光：卡套是光面塑料，整张卡（连照片）都罩在它下面 */
-.badge-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;
-  background:linear-gradient(116deg,rgba(255,255,255,0) 0 36%,rgba(255,255,255,.34) 46%,rgba(255,255,255,0) 57%)}
+/* 反光层撤掉（2026-12-08）：原来那道斜向白色光带罩在整张卡上，连照片一起被洗白，
+   看起来像卡套在反光。塑料的质感改由外圈暗边 + 内沿亮边 + 顶部高光承担，照片保持干净。 */
 :root[data-theme="dark"] .badge-card{
   background:linear-gradient(158deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.055) 40%,rgba(255,255,255,.03) 100%)!important;
   border-color:rgba(255,255,255,.15)!important;
@@ -1526,9 +1493,6 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
     inset 0 1px 0 rgba(255,255,255,.09),
     inset 0 -1px 0 rgba(0,0,0,.30)!important}
 :root[data-theme="dark"] .badge-card::after{border-color:rgba(255,255,255,.10)!important}
-/* 深色底上那道反光会显得刺眼，压到三分之一 */
-:root[data-theme="dark"] .badge-card::before{
-  background:linear-gradient(116deg,rgba(255,255,255,0) 0 36%,rgba(255,255,255,.11) 46%,rgba(255,255,255,0) 57%)}
 /* 插在卡套里的硬卡纸：角更尖（5px），只有贴边的一圈浅阴影 —— 它是被塑料包住的，不该自己再投一层远影 */
 .badge-insert{background:var(--paper)!important;border:1px solid rgba(20,15,5,.10)!important;
   border-radius:5px!important;padding:12px 12px 13px!important;
@@ -1843,28 +1807,25 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
   </div>
 
   <div class="work-right">
-    <section class="blk">
-      <div class="stack">
-        <a class="wcard" style="--i:0" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">
-          <span class="wbar"><span class="wdots"><i></i><i></i><i></i></span><span class="wname">SolHub</span><span class="wurl">solhub.solyoung.top</span></span>
-          <span class="wshot"><img src="assets/shots/solhub.webp" alt="SolHub 首页" width="1200" height="750"><span class="wdesc" data-i18n="pdesc-solhub">独立产品发现平台与在线工具箱</span></span>
-        </a>
-        <a class="wcard" style="--i:1" href="https://myos.solyoung.top/" target="_blank" rel="noopener">
-          <span class="wbar"><span class="wdots"><i></i><i></i><i></i></span><span class="wname">My.OS</span><span class="wurl">myos.solyoung.top</span></span>
-          <span class="wshot"><img src="assets/shots/myos.webp" alt="My.OS 首页" width="1200" height="750"><span class="wdesc" data-i18n="pdesc-myos">个人创作工作台：记录、思考、创作、发布、归档</span></span>
-        </a>
-        <a class="wcard" style="--i:2" href="https://verity.solyoung.top/" target="_blank" rel="noopener">
-          <span class="wbar"><span class="wdots"><i></i><i></i><i></i></span><span class="wname">Verity</span><span class="wurl">verity.solyoung.top</span></span>
-          <span class="wshot"><img src="assets/shots/verity.webp" alt="Verity 首页" width="1200" height="750"><span class="wdesc" data-i18n="pdesc-verity">性格测试聚合站：MBTI、大五人格、九型、DISC 一站式测完</span></span>
-        </a>
-        <a class="wcard" style="--i:3" href="https://camera.solyoung.top/" target="_blank" rel="noopener">
-          <span class="wbar"><span class="wdots"><i></i><i></i><i></i></span><span class="wname">CamSim</span><span class="wurl">camera.solyoung.top</span></span>
-          <span class="wshot"><img src="assets/shots/camsim.webp" alt="CamSim 首页" width="1200" height="750"><span class="wdesc" data-i18n="pdesc-camsim">摄影参数模拟器：按相机与场景给出可执行方案</span></span>
-        </a>
-        <a class="wcard" style="--i:4" href="https://luna.solyoung.top/" target="_blank" rel="noopener">
-          <span class="wbar"><span class="wdots"><i></i><i></i><i></i></span><span class="wname">LunaSol</span><span class="wurl">luna.solyoung.top</span></span>
-          <span class="wshot"><img src="assets/shots/lunasol.webp" alt="LunaSol 首页" width="1200" height="750"><span class="wdesc" data-i18n="pdesc-lunasol">更轻的 AI 工作台，用你自己的模型 Key 直接对话</span></span>
-        </a>
+    <!-- SolHub 介绍（2026-12-08 取代原来的项目窗口）：文字块，不放截图 -->
+    <section class="shx" aria-labelledby="shxTitle">
+      <div class="shx-head">
+        <span class="shx-logo"><img src="assets/solhub-mark.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></span>
+        <div class="shx-tt">
+          <div class="shx-eyebrow" data-i18n="sh-eyebrow">SOLHUB · 数字工具社区</div>
+          <h2 class="shx-title" id="shxTitle" data-i18n="sh-title">SolHub — 独立创作者社区</h2>
+        </div>
+      </div>
+      <p class="shx-lead" data-i18n="sh-lead">一个收产品、也收工具的小站。我自己做的东西都在这儿，其他独立开发者也可以提交作品；不注册就能逛，工具打开即用。</p>
+      <ul class="shx-feats">
+        <li><b data-i18n="sh-f1t">发现产品</b><span data-i18n="sh-f1d">人工精选 + 核验优先，不看谁出价高</span></li>
+        <li><b data-i18n="sh-f2t">免费工具</b><span data-i18n="sh-f2d">在线即用，输入不上传</span></li>
+        <li><b data-i18n="sh-f3t">实时热点</b><span data-i18n="sh-f3d">39 家媒体，15 分钟一轮，标题统一中文</span></li>
+        <li><b data-i18n="sh-f4t">上传你的作品</b><span data-i18n="sh-f4d">网站、工具都能传，审核后上架</span></li>
+      </ul>
+      <div class="shx-actions">
+        <a class="shx-cta" href="https://solhub.solyoung.top/" target="_blank" rel="noopener" data-i18n="sh-cta">进入 SolHub ↗</a>
+        <span class="shx-note" data-i18n="sh-note">solhub.solyoung.top · 新标签页打开</span>
       </div>
     </section>
   </div>
@@ -2100,12 +2061,6 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
     'soc-wechat': {zh:'微信', en:'WeChat'},
     'blk-projects': {zh:'我的项目', en:'Projects'},
     'blk-gh': {zh:'GitHub', en:'GitHub'},
-    'pdesc-solhub': {zh:'独立产品发现平台与在线工具箱', en:'A discovery platform for indie products, plus everyday web tools'},
-    'pdesc-myos': {zh:'个人创作工作台：记录、思考、创作、发布、归档', en:'A personal workspace: capture, think, create, publish, archive'},
-    'pdesc-verity': {zh:'性格测试聚合站：MBTI、大五人格、九型、DISC 一站式测完', en:'Personality test hub: MBTI, Big Five, Enneagram and DISC in one place'},
-    'pdesc-camsim': {zh:'摄影参数模拟器：按相机与场景给出可执行方案', en:'Camera-settings simulator: pick a camera and scene, get a setup you can shoot'},
-    'pdesc-lunasol': {zh:'更轻的 AI 工作台，用你自己的模型 Key 直接对话', en:'A lighter AI workbench — talk to your own model keys'},
-    'wopen': {zh:'打开 ↗', en:'Open ↗'},
     'hero-role': {
       zh:'<span>全职摄影师</span><span>编导</span><span>剪辑</span><span>AI 开发者</span><span>独立自媒体</span>',
       en:'<span>Photographer</span><span>Director</span><span>Editor</span><span>AI Developer</span><span>Solo Creator</span>'
@@ -4115,85 +4070,6 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
     if(active) window.requestAnimationFrame(tick);
   }
   window.requestAnimationFrame(tick);
-})();
-</script>
-<script>
-/* 窗口里的截图跟着指针微移：指针在窗口内的相对位置 → --px/--py（反向位移），
-   移出窗口归零。配合 :hover 的 scale(1.08) 留出的余量，边缘不会露白。 */
-(function(){
-  var cards=[].slice.call(document.querySelectorAll('.wcard'));
-  if(!cards.length) return;
-  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  cards.forEach(function(card){
-    var img=card.querySelector('.wshot img');
-    if(!img) return;
-    card.addEventListener('pointermove',function(e){
-      var r=card.getBoundingClientRect();
-      if(!r.width||!r.height) return;
-      var nx=(e.clientX-r.left)/r.width-0.5, ny=(e.clientY-r.top)/r.height-0.5;
-      img.style.setProperty('--px',(-nx*26).toFixed(1)+'px');
-      img.style.setProperty('--py',(-ny*16).toFixed(1)+'px');
-    });
-    card.addEventListener('pointerleave',function(){
-      img.style.setProperty('--px','0px');
-      img.style.setProperty('--py','0px');
-    });
-  });
-})();
-</script>
-<script>
-/* 触屏上的项目窗口：整扇窗口不再是一个巨大的链接 —— 手指落在标题栏或截图上就跳走，
-   是「误触跳转」的来源。触屏只留最前那扇标题栏右侧的「打开 ↗」一个入口；
-   点后面四扇的标题栏 = 把那一扇换到最前（FLIP 过渡，位置连续，不闪跳）。 */
-(function(){
-  var stack=document.querySelector('.stack');
-  if(!stack) return;
-  var cards=[].slice.call(stack.querySelectorAll('.wcard'));
-  if(!cards.length) return;
-  var mq=window.matchMedia('(hover:none)');   /* 与 CSS 那段 @media (hover:none) 保持同一把尺 */
-
-  /* 注入「打开 ↗」：文案走 i18n（data-i18n=wopen），首屏语言已由 applyLang 定好，这里补一次 */
-  var lang=document.documentElement.getAttribute('data-lang')==='en'?'en':'zh';
-  cards.forEach(function(card){
-    var bar=card.querySelector('.wbar');
-    if(!bar||bar.querySelector('.wopen')) return;
-    var b=document.createElement('span');
-    b.className='wopen';
-    b.setAttribute('data-i18n','wopen');
-    b.textContent=(lang==='en')?'Open ↗':'打开 ↗';
-    bar.appendChild(b);
-  });
-
-  function front(){ return stack.firstElementChild; }
-
-  function bringToFront(card){
-    var before={};
-    cards.forEach(function(c){ before[c]=c.getBoundingClientRect(); });
-    /* 新顺序：目标卡片排第一（正常流里撑开高度的那扇），其余保持「此刻」的上下次序，
-       所以被抽走那一扇留下的空位由它上面的几扇顺势补上，不会整摞重新洗牌 */
-    var rest=[].slice.call(stack.querySelectorAll('.wcard')).filter(function(c){ return c!==card; });
-    var order=[card].concat(rest);
-    order.forEach(function(c,i){ stack.appendChild(c); c.style.setProperty('--i',i); });
-    /* FLIP：先按旧位置瞬移回去，再放开 transition 滑到新位置 */
-    order.forEach(function(c){
-      var b=before[c], a=c.getBoundingClientRect();
-      var dx=b.left-a.left, dy=b.top-a.top;
-      if(!dx&&!dy) return;
-      c.style.transition='none';
-      c.style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)';
-    });
-    void stack.offsetWidth;
-    order.forEach(function(c){ c.style.transition=''; c.style.transform=''; });
-  }
-
-  stack.addEventListener('click',function(e){
-    if(!mq.matches) return;                 /* 桌面：整扇照旧可点，hover 抽出 */
-    var card=e.target.closest?e.target.closest('.wcard'):null;
-    if(!card||!stack.contains(card)) return;
-    if(e.target.closest&&e.target.closest('.wopen')) return;   /* 只有「打开 ↗」放行 */
-    e.preventDefault();
-    if(card!==front()) bringToFront(card);
-  },true);
 })();
 </script>
 <div class="wxq" id="wxq" aria-hidden="true">
