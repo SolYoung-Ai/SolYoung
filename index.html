@@ -1427,12 +1427,13 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
    首屏保持固定高度（工牌静止位由脚本按首屏高度算），名字+身份排在工牌正下方；
    介绍、社交按钮、邮箱依次往下排，整页可以滚动。 */
 @media(max-width:900px){
-  /* 工牌宽度：390 屏约 164px，900 屏封顶 300px；
+  /* 工牌宽度：390 屏约 203px（占屏 52%，之前 164px 偏小），900 屏封顶 300px；
      内部尺寸全部按 392px 原档等比缩放（--u = 原档的 1/392），任何宽度下卡面比例都不变 */
-  .hero{--bw:min(42vw,300px,34vh);
+  .hero{--bw:min(52vw,300px,34vh);
     /* 首屏不再撑满一屏：高度 = 工牌高（1.338 倍宽）+ 上下留白，介绍区直接顶上来，去掉大片空白。
-       工牌由脚本摆在首屏正中，所以「卡底 → 名字 → 身份文字」这段留白上下各分一半。 */
-    height:calc(var(--bw)*1.338 + 240px);min-height:0;
+       工牌由脚本摆在首屏正中，所以「卡底 → 名字 → 身份文字」这段留白上下各分一半。
+       常量从 240 收到 200：工牌放大后首屏总高不变，390×844 依旧整屏不滚动。 */
+    height:calc(var(--bw)*1.338 + 200px);min-height:0;
     display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--bw)) minmax(0,1fr);
     align-items:center;gap:clamp(12px,2.6vw,24px);
     padding:0 clamp(14px,4vw,28px)}
@@ -1478,7 +1479,7 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
   /* 介绍与底部回到正常流，整页顺序：工牌 → 名字/身份 → 介绍 → 社交按钮 */
   .more{position:static;display:block;padding:0 clamp(20px,5vw,28px)}
   .intro{width:auto;max-width:560px;margin:0 auto;font-size:clamp(14px,3.6vw,15.5px)}
-  .foot{position:static;padding:clamp(28px,5vh,44px) clamp(20px,5vw,28px) clamp(40px,7vh,64px)}
+  .foot{position:static;padding:clamp(24px,4.4vh,40px) clamp(20px,5vw,28px) clamp(26px,4.6vh,44px)}
   .hero-right{display:none}
 }
 @media(max-width:620px){
