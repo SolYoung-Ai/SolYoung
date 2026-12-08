@@ -1245,20 +1245,27 @@ body{background:var(--h-bg)}
 .tt-lang .lg-div{width:1px;height:9px;background:var(--h-line)}
 .tt-lang .lg.on{opacity:1;color:var(--ink);font-weight:700}
 
-/* ---------- 1) 首屏：左名字 · 中工牌 · 右身份 ---------- */
+/* ---------- 页面骨架：整页只有一屏（桌面不滚动；移动端介绍排在工牌下方，可滚动） ----------
+   三栏几何：左右留白 / 中间工牌栏 / 栏间距 —— 首屏、介绍、底部三处共用同一套数，
+   右侧介绍才能和首屏右栏严格对齐。挂在 :root 上，任何元素都能取到。 */
+:root{
+  --hp:max(clamp(20px,3vw,48px),calc((100% - 1400px)/2 + clamp(20px,3vw,48px)));
+  --hc:min(380px,36vh);
+  --hg:clamp(18px,3vw,48px)}
+
+/* ---------- 1) 首屏：左名字+身份 · 中工牌 · 右介绍 ---------- */
 .hero{position:relative;margin:0 auto;
   height:100vh;height:100svh;min-height:520px;
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px) minmax(0,1fr);
-  align-items:center;
-  gap:clamp(18px,3vw,48px);
-  /* 两侧留白：常规 3vw；屏幕超过 1400px 时把内容夹在中间 1400px 里，工牌舞台仍然铺满整屏 */
-  padding:0 max(clamp(20px,3vw,48px),calc((100% - 1400px)/2 + clamp(20px,3vw,48px)))}
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--hc)) minmax(0,1fr);
+  align-items:center;gap:var(--hg);padding:0 var(--hp)}
 .hero-side{min-width:0}
 .hero-mid{min-width:0}
-.hero-left{text-align:right}
+/* 左栏：名字 + 身份小字，两行都在左栏里居中 */
+.hero-left{text-align:center;display:flex;flex-direction:column;align-items:center;
+  gap:clamp(10px,1.5vh,16px)}
 .hero-right{text-align:left}
 .hero-role{margin:0;font-family:var(--font-display);font-weight:500;
-  font-size:clamp(13px,1.05vw,15.5px);line-height:1.95;color:var(--ink-soft)}
+  font-size:clamp(11.5px,.92vw,13.5px);line-height:1.7;color:var(--ink-soft)}
 .hero-role span{white-space:nowrap}
 /* 分隔点：默认挂在词之间；脚本拆字后改挂到每个词的最后一个字上，跟着那个字一起下落 */
 .hero-role>span:not(:last-child)::after{content:"·";margin:0 .42em;color:var(--ink-faint)}
@@ -1267,9 +1274,9 @@ body{background:var(--h-bg)}
 /* 逐字下落：脚本把每个词拆成 .rl，落地后清掉内联样式 */
 .hero-role .rl{display:inline-block;white-space:pre;transform-origin:50% 100%}
 .hero-role .rl.is-falling{transition:none;will-change:transform}
-/* 名字：Sol 黑 + Young 橙，沿用开屏那套逐字母下落动效；左栏右对齐贴向工牌 */
+/* 名字：Sol 黑 + Young 橙，沿用开屏那套逐字母下落动效；在左栏里居中 */
 .hero-left .sp-name{position:static!important;left:auto!important;bottom:auto!important;
-  transform:none!important;display:flex!important;justify-content:flex-end;margin:0;
+  transform:none!important;display:flex!important;justify-content:center;margin:0;
   font-size:clamp(30px,3.7vw,56px);line-height:1;letter-spacing:-.035em;font-weight:700}
 
 /* 工牌舞台：整屏浮层（盖在两侧文字之上）。可活动范围＝整屏，没有空气墙。
@@ -1281,42 +1288,28 @@ body{background:var(--h-bg)}
   display:block!important;background:transparent!important;
   overflow:visible!important;z-index:6;opacity:1!important;filter:none!important;
   transform:none!important;visibility:visible!important;transition:none;pointer-events:none}
-/* 工牌尺寸回到开屏原档（392px 宽），内部排版同步用回原档尺寸 */
-#splash .badge-card{width:min(84vw,392px,39vh)}
+/* 工牌收小一档：原来 392px 宽，现在 340px 封顶（且不超过 34vh），给两侧文字留位置 */
+#splash .badge-card{width:min(84vw,340px,34vh)}
 
-/* ---------- 2) 关于：自述 · 三个账号 · 社交 ---------- */
-/* 旧版 .work 是卡片组件（边框 + 底色 + 圆角 + hover 上浮），现在这个类名被整屏布局复用了，
-   这里把继承下来的卡片外观整段清掉：不要圆角边框底座，内容直接落在页面底色上。 */
-.work{max-width:1240px;margin:0 auto;
-  padding:clamp(56px,9vh,104px) clamp(20px,4vw,56px) 0;
-  display:block;border:0;border-radius:0;background:none;overflow:visible;
-  transform:none;box-shadow:none;transition:none}
-.work:hover{border-color:transparent;transform:none;box-shadow:none}
+/* ---------- 2) 介绍：桌面叠在首屏右栏，移动端回到正常流 ---------- */
+.more{position:absolute;inset:0;pointer-events:none;
+  display:flex;align-items:center;justify-content:flex-end;padding:0 var(--hp)}
+.intro{pointer-events:auto;margin:0;
+  width:calc((100% - var(--hc) - 2*var(--hg))/2);
+  font-size:clamp(14px,1.05vw,15.5px);line-height:1.95;color:var(--ink-soft);text-wrap:pretty}
+/* 账号与 SolHub：加粗 + 下划线，可点 */
+.intro .il{font-weight:650;color:var(--ink);text-decoration:underline;
+  text-decoration-thickness:1px;text-underline-offset:3px;
+  /* 下划线跟文字同色（亮/暗色都看得见），压到一半透明度，不抢正文 */
+  text-decoration-color:color-mix(in srgb,currentColor 55%,transparent);
+  transition:color .25s var(--ease),text-decoration-color .25s var(--ease)}
+.intro .il:hover{color:var(--accent);text-decoration-color:var(--accent)}
 
-/* 区块小标：和 SolHub 那条的 eyebrow 同一套字形，上下两块呼应 */
-.sec-eyebrow{font-family:var(--font-display);font-size:10px;font-weight:700;
-  letter-spacing:.24em;color:var(--accent);text-transform:uppercase}
-
-/* 自述：通栏的大字陈述（原来挤在半栏里，现在独占一行） */
-.work .desc{font-size:clamp(17px,1.55vw,22px);line-height:1.95;color:var(--ink-soft);
-  margin:clamp(16px,2.2vh,24px) 0 0;max-width:1000px;text-wrap:balance}
-
-/* 三个账号：三张并排的小卡（原来是三行带 emoji 的文字） */
-.hits{list-style:none;margin:clamp(28px,4vh,40px) 0 0;padding:0;
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,18px)}
-.hits li{display:flex;flex-direction:column;gap:9px;padding:18px 20px 19px;
-  border:1px solid var(--line);border-radius:16px;background:var(--h-card);
-  transition:border-color .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease)}
-.hits li:hover{border-color:var(--h-line-3);transform:translateY(-2px);
-  box-shadow:0 14px 28px -20px rgba(20,15,5,.5)}
-.hits .ico{font-size:19px;line-height:1}
-.hits a{font-family:var(--font-display);font-size:clamp(14.5px,1.15vw,16px);font-weight:650;
-  color:var(--ink);text-decoration:none;transition:color .25s var(--ease)}
-.hits a:hover{color:var(--accent)}
-.hits span.t{font-size:clamp(12.5px,.95vw,13.5px);line-height:1.7;color:var(--ink-faint);text-wrap:pretty}
-
-/* 社交按钮 */
-.soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(24px,3.4vh,32px)}
+/* ---------- 3) 底部：社交按钮 + 邮箱，居中 ---------- */
+.foot{position:absolute;left:0;right:0;bottom:clamp(26px,4.6vh,52px);
+  display:flex;flex-direction:column;align-items:center;gap:clamp(12px,1.6vh,18px);
+  padding:0;border-top:0}   /* 覆盖全局 footer{border-top;padding} */
+.soc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0}
 .soc a{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;
   border:1px solid var(--h-line);border-radius:999px;background:var(--h-card);
   font-family:var(--font-display);font-size:13.5px;font-weight:500;letter-spacing:.01em;
@@ -1326,47 +1319,9 @@ body{background:var(--h-bg)}
 html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
 .soc a:hover{border-color:var(--h-line-3);transform:translateY(-1.5px);
   box-shadow:0 8px 18px -12px rgba(20,15,5,.55)}
-
-/* ---------- 3) SolHub：现在在做的事，整条横幅 ---------- */
-/* 原来它是介绍区右栏的一张卡片，和自述文字平级；现在独占一条通栏，是这一屏里最宽的一块 */
-.hub{max-width:1240px;margin:0 auto;
-  padding:clamp(56px,8vh,96px) clamp(20px,4vw,56px) 0}
-.shx{border:1px solid var(--line);border-radius:20px;background:var(--h-card);
-  padding:clamp(24px,3vw,40px);
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
-  gap:clamp(24px,3.4vw,52px);align-items:center;
-  box-shadow:0 1px 2px rgba(20,15,5,.05),0 20px 40px -28px rgba(20,15,5,.34)}
-.shx-main{min-width:0}
-.shx-head{display:flex;align-items:center;gap:14px}
-.shx-logo{width:46px;height:46px;flex:none;box-sizing:border-box;padding:7px;border-radius:12px;
-  background:var(--h-card);border:1px solid var(--line);display:grid;place-items:center}
-.shx-logo img{display:block;width:100%;height:100%;object-fit:contain}
-.shx-tt{min-width:0}
-.shx-eyebrow{font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:.24em;color:var(--accent)}
-.shx-title{margin:7px 0 0;font-family:var(--font-display);font-size:clamp(19px,1.9vw,23px);
-  font-weight:700;letter-spacing:-.01em;line-height:1.25;color:var(--ink)}
-.shx-lead{margin:16px 0 0;font-size:clamp(14px,1.05vw,15.5px);line-height:1.9;color:var(--ink-soft);text-wrap:pretty}
-.shx-feats{list-style:none;margin:0;padding:0;display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.shx-feats li{padding:14px 15px;border:1px solid var(--line);border-radius:12px;background:var(--bg-soft)}
-.shx-feats b{display:block;font-family:var(--font-display);font-size:13px;font-weight:650;color:var(--ink)}
-.shx-feats span{display:block;margin-top:5px;font-size:12px;line-height:1.65;color:var(--ink-faint);text-wrap:pretty}
-.shx-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin-top:22px}
-.shx-cta{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;
-  background:var(--accent);color:#fff;text-decoration:none;white-space:nowrap;
-  font-family:var(--font-display);font-size:13.5px;font-weight:650;letter-spacing:.02em;
-  transition:transform .28s var(--ease),box-shadow .28s var(--ease)}
-.shx-cta:hover{transform:translateY(-1.5px);box-shadow:0 10px 22px -12px rgba(232,112,40,.7)}
-.shx-cta:active{transform:translateY(0) scale(.98)}
-.shx-note{font-family:var(--font-display);font-size:11.5px;letter-spacing:.04em;color:var(--ink-faint)}
-
-/* ---------- 4) 页脚 ---------- */
-.products{max-width:1240px;margin:0 auto;
-  padding:0 clamp(20px,4vw,56px) clamp(56px,9vh,104px)}
-/* 页脚邮箱：整页最后一行，居中、弱化，hover 转主色 */
-.foot-mail{margin-top:clamp(48px,7vh,84px);text-align:center}
-.foot-mail a{font-family:var(--font-display);font-size:13px;letter-spacing:.06em;
-  color:var(--ink-soft);text-decoration:none;transition:color .3s var(--ease)}
+.foot-mail{text-align:center}
+.foot-mail a{font-family:var(--font-display);font-size:12.5px;letter-spacing:.06em;
+  color:var(--ink-faint);text-decoration:none;transition:color .3s var(--ease)}
 .foot-mail a:hover{color:var(--accent)}
 
 /* 微信二维码弹层 */
@@ -1380,17 +1335,16 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
 .wxq-panel img{display:block;width:min(62vw,224px);height:auto;border-radius:12px}
 .wxq-panel p{margin:10px 0 0;font-size:12px;color:var(--ink-soft);letter-spacing:.02em}
 
-/* ---------- 响应式：窄屏沿用桌面同构布局，只把尺寸收小 ----------
-   首屏仍是「左名字 · 中工牌 · 右身份」三栏（工牌收窄、两侧文字跟着收小）；
-   介绍与项目在 620px 以上仍是左右双栏；620px 以下介绍在上、项目在下，
-   项目窗口回到桌面那套「叠成一摞」的排法（触屏没有 hover，最前面那扇的说明常显）。 */
+/* ---------- 响应式：窄屏改成单栏流式 ----------
+   首屏保持固定高度（工牌静止位由脚本按首屏高度算），名字+身份排在工牌正下方；
+   介绍、社交按钮、邮箱依次往下排，整页可以滚动。 */
 @media(max-width:900px){
   /* 工牌宽度：390 屏约 164px，900 屏封顶 300px；
      内部尺寸全部按 392px 原档等比缩放（--u = 原档的 1/392），任何宽度下卡面比例都不变 */
   .hero{--bw:min(42vw,300px,34vh);
     /* 首屏不再撑满一屏：高度 = 工牌高（1.338 倍宽）+ 上下留白，介绍区直接顶上来，去掉大片空白。
        工牌由脚本摆在首屏正中，所以「卡底 → 名字 → 身份文字」这段留白上下各分一半。 */
-    height:calc(var(--bw)*1.338 + 220px);min-height:0;
+    height:calc(var(--bw)*1.338 + 240px);min-height:0;
     display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--bw)) minmax(0,1fr);
     align-items:center;gap:clamp(12px,2.6vw,24px);
     padding:0 clamp(14px,4vw,28px)}
@@ -1399,9 +1353,9 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
   #splash.splash{bottom:auto!important;height:100vh!important;height:100svh!important}
   /* 名字：从左栏挪到工牌正下方独占一行、居中。工牌静止位由脚本算成「首屏正中」，
      所以名字顶边 = 首屏中线 + 半张卡高 + 16px 间距 */
-  .hero-left{position:absolute;left:0;right:0;top:calc(50% + var(--bw)*0.669 + 16px);text-align:center}
-  /* 身份文字：紧跟名字下面一行、居中，整行不折行 */
-  .hero-right{position:absolute;left:0;right:0;bottom:26px;text-align:center}
+  /* 名字 + 身份：一起排在工牌正下方，两行都居中 */
+  .hero-left{position:absolute;left:0;right:0;top:calc(50% + var(--bw)*0.669 + 16px);text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:10px}
   .hero-left .sp-name{justify-content:center;font-size:clamp(26px,7.2vw,36px)}
   .hero-left .sp-name .sp-sol,.hero-left .sp-name .sp-young{flex:none}
   .hero-role{text-align:center;font-size:clamp(11px,3.1vw,13.5px);line-height:1.6}
@@ -1433,11 +1387,14 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
   #splash .sp-rope-lo{stroke-width:calc(2*var(--u))}
   #splash .sp-rope-core{stroke-width:calc(3.4*var(--u))}
 
-  .shx{grid-template-columns:minmax(0,1fr);gap:clamp(22px,3vh,30px)}
+  /* 介绍与底部回到正常流，整页顺序：工牌 → 名字/身份 → 介绍 → 社交按钮 */
+  .more{position:static;display:block;padding:0 clamp(20px,5vw,28px)}
+  .intro{width:auto;max-width:560px;margin:0 auto;font-size:clamp(14px,3.6vw,15.5px)}
+  .foot{position:static;padding:clamp(28px,5vh,44px) clamp(20px,5vw,28px) clamp(40px,7vh,64px)}
+  .hero-right{display:none}
 }
 @media(max-width:620px){
-  .hits{grid-template-columns:minmax(0,1fr)}
-  .shx-feats{grid-template-columns:minmax(0,1fr)}
+  .soc a{height:36px;padding:0 11px;font-size:13px}
 }
 /* ===== 工牌质感重做（2026-12-06）：恢复真 PVC 卡套 + 硬卡纸，角收紧 ===== */
 /* 卡套：半透明硬塑料。上沿受光、下沿背光，外圈一道暗边把实物从白底上「切」出来；
@@ -1663,13 +1620,11 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
 <section class="hero" id="hero">
     <div class="hero-side hero-left">
     <div class="sp-name" aria-hidden="true"><span class="sp-sol"><span class="sp-ltr">S</span><span class="sp-ltr">o</span><span class="sp-ltr">l</span></span><span class="sp-young"><span class="sp-ltr">Y</span><span class="sp-ltr">o</span><span class="sp-ltr">u</span><span class="sp-ltr">n</span><span class="sp-ltr">g</span></span></div>
+    <p class="hero-role" data-i18n="hero-role"><span>全职摄影师</span><span>编导</span><span>剪辑</span><span>AI 开发者</span><span>独立自媒体</span></p>
   </div>
 
   <div class="hero-mid" aria-hidden="true"></div>
-
-  <div class="hero-side hero-right">
-    <p class="hero-role" data-i18n="hero-role"><span>全职摄影师</span><span>编导</span><span>剪辑</span><span>AI 开发者</span><span>独立自媒体</span></p>
-  </div>
+  <div class="hero-side hero-right" aria-hidden="true"></div>
 
 <div class="splash" id="splash">
   <div class="sp-stage">
@@ -1776,17 +1731,13 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
   </div>
 </section>
 
-<!-- ===== 关于：自述 · 三个账号 · 社交 ===== -->
-<section class="work" id="about">
-  <div class="sec-eyebrow" data-i18n="ab-eyebrow">About / 关于我</div>
-  <p class="desc" data-i18n="home-desc">我是SolYoung（宋杨），一位自媒体内容创作者，同时也是摄影师和剪辑师。这些年我一直在内容、摄影、视频、AI和各种新的创作方式之间来回试探——不是想成为某个领域的专家，而是享受创造的过程。</p>
+<!-- ===== 介绍：整页只有这一屏，介绍文字在右侧（桌面）/ 工牌下方（移动） ===== -->
+<section class="more" id="about">
+  <p class="intro" data-i18n="home-desc">我是 SolYoung（宋杨），一名自媒体内容创作者，主要从事摄影、视频拍摄与剪辑，同时也在利用 AI 开发网站和数字产品。目前运营三个独立内容频道：<a class="il" href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a> — 分享摄影作品与个人影像记录。<a class="il" href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a> — 记录 AI 实践、开发、及创业过程。抖音 <a class="il" href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a> — 一个关注个人成长与生命探索的内容频道。此外，我也在 X 上以 <a class="il" href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a> 的身份更新创业动态、项目进度与即时想法。目前正在持续维护和开发多个独立项目，正在重点经营 <a class="il" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">SolHub</a>。</p>
+</section>
 
-  <ul class="hits">
-    <li><span class="ico">📷</span><a href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a><span class="t" data-i18n="home-hit1">摄影与影像，记录镜头里的世界。</span></li>
-    <li><span class="ico">🚀</span><a href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a><span class="t" data-i18n="home-hit2">创业与创造，记录从0到1的过程。</span></li>
-    <li><span class="ico">👨‍💻</span><a href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a><span class="t" data-i18n="home-hit3">属于每个人的生命成长频道。</span></li>
-  </ul>
-
+<!-- ===== 底部：社交按钮 + 邮箱，居中 ===== -->
+<footer class="foot">
   <div class="soc">
     <a href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B0B0B" d="M16.7 5.9A5.2 5.2 0 0 1 15.3 3h-2.9v12.3a2.5 2.5 0 1 1-1.9-2.4V9.9a5.4 5.4 0 1 0 4.8 5.4V9.9a7.8 7.8 0 0 0 4.4 1.4V8.4a5.1 5.1 0 0 1-3-2.5Z"/></svg><span data-i18n="soc-douyin">抖音</span></a>
     <a href="https://xhslink.cn/o/6WejbY14pBV" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#FF2442"/><text x="12" y="14.6" text-anchor="middle" font-size="6" font-weight="700" letter-spacing="-.4" fill="#fff">小红书</text></svg><span data-i18n="soc-xhs">小红书</span></a>
@@ -1794,38 +1745,8 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
     <a href="https://x.com/SolYoungA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#0B0B0B"/><path transform="translate(4.4 4.4) scale(.64)" fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a>
     <a href="https://github.com/SolYoung-Ai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B0B0B" d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.17 9.05 7.57 10.52.55.1.75-.24.75-.53v-1.86c-3.08.67-3.73-1.48-3.73-1.48-.5-1.29-1.23-1.63-1.23-1.63-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.98-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.5 10.5 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.6 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.6 5.2-5.07 5.47.4.35.76 1.03.76 2.08v3.08c0 .29.2.64.76.53a11.1 11.1 0 0 0 7.56-10.52C23.1 5.33 18.27.5 12 .5Z"/></svg><span>GitHub</span></a>
   </div>
-</section>
-
-<!-- ===== SolHub：现在在做的事，整条横幅（2026-12-08 取代原来的项目窗口） ===== -->
-<section class="hub" id="solhub">
-  <div class="shx">
-    <div class="shx-main">
-      <div class="shx-head">
-        <span class="shx-logo"><img src="assets/solhub-mark.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></span>
-        <div class="shx-tt">
-          <div class="shx-eyebrow" data-i18n="sh-eyebrow">SOLHUB · 数字工具社区</div>
-          <h2 class="shx-title" id="shxTitle" data-i18n="sh-title">SolHub — 独立创作者社区</h2>
-        </div>
-      </div>
-      <p class="shx-lead" data-i18n="sh-lead">一个收产品、也收工具的小站。我自己做的东西都在这儿，其他独立开发者也可以提交作品；不注册就能逛，工具打开即用。</p>
-      <div class="shx-actions">
-        <a class="shx-cta" href="https://solhub.solyoung.top/" target="_blank" rel="noopener" data-i18n="sh-cta">进入 SolHub ↗</a>
-        <span class="shx-note" data-i18n="sh-note">solhub.solyoung.top · 新标签页打开</span>
-      </div>
-    </div>
-    <ul class="shx-feats">
-      <li><b data-i18n="sh-f1t">发现产品</b><span data-i18n="sh-f1d">人工精选 + 核验优先，不看谁出价高</span></li>
-      <li><b data-i18n="sh-f2t">免费工具</b><span data-i18n="sh-f2d">在线即用，输入不上传</span></li>
-      <li><b data-i18n="sh-f3t">实时热点</b><span data-i18n="sh-f3d">39 家媒体，15 分钟一轮，标题统一中文</span></li>
-      <li><b data-i18n="sh-f4t">上传你的作品</b><span data-i18n="sh-f4d">网站、工具都能传，审核后上架</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ===== 页脚 ===== -->
-<section class="products" id="products">
-    <div class="foot-mail"><a href="mailto:solyoungwork@qq.com">solyoungwork@qq.com</a></div>
-
+  <div class="foot-mail"><a href="mailto:solyoungwork@qq.com">solyoungwork@qq.com</a></div>
+</footer>
 
 <button class="backtop" id="backtop" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
@@ -2033,13 +1954,11 @@ html[data-lang="en"] .soc a{padding:0 10px;gap:6px;font-size:12.5px}
     'cview-more': {zh:'查看更多视频 ↗', en:'View all videos ↗'},
 
     /* 首页 v3 */
+    /* 首页介绍：整页唯一的正文。账号与 SolHub 用 <a class="il"> 包起来，加粗+下划线+可点 */
     'home-desc': {
-      zh:'我是SolYoung（宋杨），一位自媒体内容创作者，同时也是摄影师和剪辑师。这些年我一直在内容、摄影、视频、AI和各种新的创作方式之间来回试探——不是想成为某个领域的专家，而是享受创造的过程。',
-      en:'I am SolYoung (Song Yang), a content creator, photographer and video editor. Over the years I have been moving between content, photography, video, AI and new ways of making things — not to become an expert in any one field, but because I enjoy the process of creating.'
+      zh:'我是 SolYoung（宋杨），一名自媒体内容创作者，主要从事摄影、视频拍摄与剪辑，同时也在利用 AI 开发网站和数字产品。目前运营三个独立内容频道：<a class="il" href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a> — 分享摄影作品与个人影像记录。<a class="il" href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a> — 记录 AI 实践、开发、及创业过程。抖音 <a class="il" href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a> — 一个关注个人成长与生命探索的内容频道。此外，我也在 X 上以 <a class="il" href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a> 的身份更新创业动态、项目进度与即时想法。目前正在持续维护和开发多个独立项目，正在重点经营 <a class="il" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">SolHub</a>。',
+      en:'I\'m SolYoung (Song Yang), a content creator working mainly in photography, video shooting and editing, while also building websites and digital products with AI. I currently run three independent channels: <a class="il" href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a> — photography and personal visual records. <a class="il" href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a> — AI practice, building and the startup journey. On Douyin, <a class="il" href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a> — a channel about personal growth and exploring life. I also post startup updates, project progress and quick thoughts on X as <a class="il" href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a>. I\'m currently maintaining and building several independent projects, with <a class="il" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">SolHub</a> as my main focus.'
     },
-    'home-hit1': {zh:'摄影与影像，记录镜头里的世界。', en:'Photography and image-making, capturing the world through my lens.'},
-    'home-hit2': {zh:'创业与创造，记录从0到1的过程。', en:'Startups and building, documenting the journey from 0 to 1.'},
-    'home-hit3': {zh:'属于每个人的生命成长频道。', en:'A channel about life and growth, for everyone.'},
     'soc-douyin': {zh:'抖音', en:'Douyin'},
     'soc-xhs': {zh:'小红书', en:'RED'},
     'soc-wechat': {zh:'微信', en:'WeChat'},
