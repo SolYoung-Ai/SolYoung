@@ -1306,7 +1306,11 @@ body{background:var(--h-bg)}
   display:flex;align-items:center;justify-content:flex-end;padding:0 var(--hp)}
 .intro{pointer-events:auto;margin:0;
   width:calc((100% - var(--hc) - 2*var(--hg))/2);
-  font-size:clamp(14px,1.05vw,15.5px);line-height:1.95;color:var(--ink-soft);text-wrap:pretty}
+  font-size:clamp(14px,1.05vw,15.5px);line-height:1.95;color:var(--ink-soft);text-wrap:pretty;
+  /* 两端对齐（2026-12-09）：账号名（@SolYoungA 这类拉丁串）不能拆行，放不下时整串掉到下一行，
+     上一行末尾就留出一大块空白（你截图里「以」后面那段）。中文正文两端对齐是常规排版，
+     多出来的宽度摊到字与字之间，任何屏宽下都不会再出现这种缺口；末行仍左对齐。 */
+  text-align:justify;text-justify:auto}
 /* 账号与 SolHub：加粗 + 下划线，可点 */
 .intro .il{font-weight:650;color:var(--ink);text-decoration:underline;
   text-decoration-thickness:1px;text-underline-offset:3px;
