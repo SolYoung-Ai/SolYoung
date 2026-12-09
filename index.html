@@ -1245,6 +1245,16 @@ body{background:var(--h-bg)}
 .tt-lang .lg-div{width:1px;height:9px;background:var(--h-line)}
 .tt-lang .lg.on{opacity:1;color:var(--ink);font-weight:700}
 
+/* ---------- 深浅色切换：从按钮位置圆形展开（View Transitions，2026-12-09） ----------
+   默认行为是整屏瞬切；这里让旧画面留在底下、新画面被一个从按钮中心放大的圆「揭」出来。
+   mix-blend-mode:normal 必须显式写回 —— UA 默认给新旧快照 plus-lighter，叠在一起会发白。 */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:999}
+/* 太阳 / 月亮图标换的时候带一点旋转淡入 */
+@keyframes tt-spin{from{transform:rotate(-90deg) scale(.55);opacity:0}to{transform:none;opacity:1}}
+#themeBtn svg.is-in{animation:tt-spin .5s var(--ease)}
+
 /* ---------- 页面骨架：整页只有一屏（桌面不滚动；移动端介绍排在工牌下方，可滚动） ----------
    三栏几何：左右留白 / 中间工牌栏 / 栏间距 —— 首屏、介绍、底部三处共用同一套数，
    右侧介绍才能和首屏右栏严格对齐。挂在 :root 上，任何元素都能取到。 */
@@ -1332,14 +1342,19 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
   --pf-accent:#1B1B19;--pf-accent-ink:#fff;--pf-btn2-bg:#F2F2EF;--pf-btn2-ink:#1B1B19;
   --pf-radius:20px;--pf-btn-radius:999px;--pf-badge-bg:#fff;--pf-top:transparent;
   position:fixed;inset:0;z-index:10003;display:grid;place-items:center;
-  background:rgba(8,7,5,.62);backdrop-filter:blur(6px);
+  /* 遮罩统一压浅（2026-12-09）：原来 .62 的黑纱太重，深色卡片（抖音 / GitHub）叠上去整屏发黑，
+     和白底卡片（小红书 / 邮箱）看起来像两种暗度。改成 .40 + 更强的模糊：
+     背景被磨成一层毛玻璃但仍然看得见轮廓，深浅卡片读起来是同一个亮度。 */
+  background:rgba(8,7,5,.40);backdrop-filter:blur(10px) saturate(1.06);
+  -webkit-backdrop-filter:blur(10px) saturate(1.06);
   opacity:0;visibility:hidden;pointer-events:none;
   transition:opacity .28s var(--ease),visibility 0s .28s}
 .pf.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .28s var(--ease),visibility 0s}
 .pf-card{position:relative;width:min(336px,calc(100vw - 40px));box-sizing:border-box;
   padding:26px 24px 22px;border-radius:var(--pf-radius);overflow:hidden;
   background:var(--pf-bg);color:var(--pf-ink);border:1px solid var(--pf-line);
-  box-shadow:0 30px 80px -30px rgba(0,0,0,.55);
+  /* 投影同步收一档：深色卡片的大范围黑影会把周围背景再压黑一圈，是「黑色弹窗更黑」的主要来源 */
+  box-shadow:0 22px 56px -32px rgba(0,0,0,.42);
   transform:translateY(12px) scale(.97);transition:transform .32s var(--ease)}
 .pf.on .pf-card{transform:none}
 .pf-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--pf-top)}
@@ -1392,10 +1407,10 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
 .pf[data-pf="xhs"]{--pf-bg:#fff;--pf-ink:#333;--pf-sub:#999;--pf-line:#ECECEC;
   --pf-accent:#FF2442;--pf-accent-ink:#fff;--pf-btn2-bg:#F5F5F5;--pf-btn2-ink:#333;
   --pf-radius:22px;--pf-btn-radius:999px;--pf-top:#FF2442}
-/* X：纯黑 + 白底黑字胶囊 */
-.pf[data-pf="x"]{--pf-bg:#000;--pf-ink:#E7E9EA;--pf-sub:#71767B;--pf-line:#2F3336;
-  --pf-accent:#E7E9EA;--pf-accent-ink:#0F1419;--pf-btn2-bg:transparent;--pf-btn2-ink:#E7E9EA;
-  --pf-radius:18px;--pf-btn-radius:999px;--pf-top:#E7E9EA}
+/* X：白底 + 纯黑胶囊（X 的浅色外观：白底、近黑字、黑色主按钮） */
+.pf[data-pf="x"]{--pf-bg:#fff;--pf-ink:#0F1419;--pf-sub:#536471;--pf-line:#CFD9DE;
+  --pf-accent:#0F1419;--pf-accent-ink:#fff;--pf-btn2-bg:#EFF3F4;--pf-btn2-ink:#0F1419;
+  --pf-radius:18px;--pf-btn-radius:999px;--pf-top:#0F1419}
 /* Telegram：白底 + 天蓝 */
 .pf[data-pf="tg"]{--pf-bg:#fff;--pf-ink:#111;--pf-sub:#707579;--pf-line:#E4E8EC;
   --pf-accent:#2AABEE;--pf-accent-ink:#fff;--pf-btn2-bg:#F1F3F5;--pf-btn2-ink:#111;
@@ -1414,7 +1429,8 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
   --pf-radius:20px;--pf-btn-radius:999px;--pf-top:#EA4335}
 /* 微信二维码弹层 */
 .wxq{position:fixed;inset:0;z-index:90;display:grid;place-items:center;
-  background:rgba(18,14,10,.42);backdrop-filter:blur(6px);opacity:0;pointer-events:none;
+  background:rgba(18,14,10,.40);backdrop-filter:blur(10px) saturate(1.06);
+  -webkit-backdrop-filter:blur(10px) saturate(1.06);opacity:0;pointer-events:none;
   transition:opacity .28s var(--ease)}
 .wxq.on{opacity:1;pointer-events:auto}
 .wxq-panel{background:var(--h-card);border-radius:22px;padding:14px;text-align:center;
@@ -1478,14 +1494,31 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
 
   /* 介绍与底部回到正常流，整页顺序：工牌 → 名字/身份 → 介绍 → 社交按钮 */
   .more{position:static;display:block;padding:0 clamp(20px,5vw,28px)}
-  .intro{width:auto;max-width:560px;margin:0 auto;font-size:clamp(14px,3.6vw,15.5px)}
-  .foot{position:static;padding:clamp(24px,4.4vh,40px) clamp(20px,5vw,28px) clamp(26px,4.6vh,44px)}
+  .intro{width:auto;max-width:560px;margin:0 auto;font-size:clamp(14px,3.6vw,15.5px);
+    /* 移动端行距收一档：1.95 在窄屏上太散，一段话被拉成 8 行 */
+    line-height:1.86}
+  /* 底部留白按 vh 走；再加一层安全区，iPhone 全面屏的home 条不会压到图标行 */
+  .foot{position:static;padding:clamp(24px,4.4vh,40px) clamp(20px,5vw,28px)
+    calc(clamp(26px,4.6vh,44px) + env(safe-area-inset-bottom,0px))}
   .hero-right{display:none}
 }
 @media(max-width:620px){
   .soc{gap:8px}
   .soc a,.soc button{width:34px;height:34px}
   .soc a svg,.soc a img,.soc button svg,.soc button img{width:18px;height:18px}
+}
+/* 窄屏（≤360px）：8 个 34px 图标一行放不下，会折成两行 —— 收小一档 + 两侧留白收窄，保证仍是一行 */
+@media(max-width:360px){
+  .foot{padding-left:12px;padding-right:12px}
+  .soc{gap:6px}
+  .soc a,.soc button{width:30px;height:30px}
+  .soc a svg,.soc a img,.soc button svg,.soc button img{width:16px;height:16px}
+}
+/* 横屏手机：视口很矮，工牌按 34vh 会被压得极小，名字却按 vw 放大 —— 两头都按 vh 封顶 */
+@media(max-width:900px) and (orientation:landscape){
+  .hero{--bw:min(52vw,300px,38vh)}
+  .hero-left .sp-name{font-size:clamp(22px,min(7.2vw,7.5vh),32px)}
+  .hero-role{font-size:clamp(11px,min(3.1vw,3.4vh),13px)}
 }
 /* ===== 工牌质感重做（2026-12-06）：恢复真 PVC 卡套 + 硬卡纸，角收紧 ===== */
 /* 卡套：半透明硬塑料。上沿受光、下沿背光，外圈一道暗边把实物从白底上「切」出来；
@@ -1824,7 +1857,7 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
 
 <!-- ===== 介绍：整页只有这一屏，介绍文字在右侧（桌面）/ 工牌下方（移动） ===== -->
 <section class="more" id="about">
-  <p class="intro" data-i18n="home-desc">我是 SolYoung（宋杨），一名新媒体内容创作者，主要从事摄影摄像与剪辑，同时也在使用AI开发数字产品。目前运营三个独立内容频道：<a class="il" href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a> 分享摄影作品与个人影像记录。<a class="il" href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a> 记录 AI 实践、开发、及创业过程。抖音 <a class="il" href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a> 是一个专注于个人成长与生命探索的内容频道。此外，我也在 X 上以 <a class="il" href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a> 的身份更新创业动态、项目进度与即时想法。目前正在持续维护和开发多个独立项目，正在重点经营 <a class="il" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">SolHub</a>。</p>
+  <p class="intro" data-i18n="home-desc">我是 SolYoung（宋杨），一名新媒体内容创作者，主要从事摄影摄像与剪辑，同时也在使用AI开发数字产品。目前运营三个独立内容频道：<a class="il" href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a> 分享摄影作品与个人影像记录。<a class="il" href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a> 记录 AI 实践、开发、及创业过程。<a class="il" href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a> 是一个专注于个人成长与生命探索的内容频道。此外，我也在 X 上以 <a class="il" href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a> 的身份更新创业动态、项目进度与即时想法。目前正在持续维护和开发多个独立项目，正在重点经营 <a class="il" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">SolHub</a>。</p>
 </section>
 
 <!-- ===== 底部：社交按钮 + 邮箱，居中 ===== -->
@@ -2027,17 +2060,37 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
   var themeBtn = document.getElementById('themeBtn');
   var iconSun = document.getElementById('iconSun');
   var iconMoon = document.getElementById('iconMoon');
-  function syncIcons(){
+  function syncIcons(spin){
     var dark = root.getAttribute('data-theme') !== 'light';
     iconSun.style.display = dark ? 'block' : 'none';
     iconMoon.style.display = dark ? 'none' : 'block';
+    if(spin){
+      var el = dark ? iconSun : iconMoon;
+      el.classList.remove('is-in'); void el.offsetWidth; el.classList.add('is-in');
+    }
   }
   syncIcons();
   themeBtn.addEventListener('click', function(){
     var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    root.setAttribute('data-theme', next);
-    localStorage.setItem('soyoung-theme', next);
-    syncIcons();
+    var apply = function(){
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('soyoung-theme', next);
+      syncIcons(true);
+    };
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // 不支持 View Transitions 或用户关了动效：直接切（老浏览器不受影响）
+    if(!document.startViewTransition || reduce){ apply(); return; }
+    // 圆心 = 按钮中心；半径取「按钮到屏幕最远角」的对角距离，保证最后能盖满整屏
+    var r = themeBtn.getBoundingClientRect();
+    var x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var endR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    var vt = document.startViewTransition(apply);
+    vt.ready.then(function(){
+      document.documentElement.animate(
+        {clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+endR+'px at '+x+'px '+y+'px)']},
+        {duration:560, easing:'cubic-bezier(.4,0,.2,1)', pseudoElement:'::view-transition-new(root)'}
+      );
+    }).catch(function(){ /* 过渡被跳过时主题已经切好了，不用处理 */ });
   });
 
   // X promo bar — always show on every visit; close only hides for the current view
@@ -2177,8 +2230,8 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
     /* 首页 v3 */
     /* 首页介绍：整页唯一的正文。账号与 SolHub 用 <a class="il"> 包起来，加粗+下划线+可点 */
     'home-desc': {
-      zh:'我是 SolYoung（宋杨），一名新媒体内容创作者，主要从事摄影摄像与剪辑，同时也在使用AI开发数字产品。目前运营三个独立内容频道：<a class="il" href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a> 分享摄影作品与个人影像记录。<a class="il" href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a> 记录 AI 实践、开发、及创业过程。抖音 <a class="il" href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a> 是一个专注于个人成长与生命探索的内容频道。此外，我也在 X 上以 <a class="il" href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a> 的身份更新创业动态、项目进度与即时想法。目前正在持续维护和开发多个独立项目，正在重点经营 <a class="il" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">SolHub</a>。',
-      en:'I\'m SolYoung (Song Yang), a new-media content creator working mainly in photography, videography and editing, while also using AI to build digital products. I currently run three independent channels: <a class="il" href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a> shares photography and personal visual records. <a class="il" href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a> documents AI practice, building and the startup journey. On Douyin, <a class="il" href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a> is a channel focused on personal growth and exploring life. I also post startup updates, project progress and quick thoughts on X as <a class="il" href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a>. I\'m currently maintaining and building several independent projects, with <a class="il" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">SolHub</a> as my main focus.'
+      zh:'我是 SolYoung（宋杨），一名新媒体内容创作者，主要从事摄影摄像与剪辑，同时也在使用AI开发数字产品。目前运营三个独立内容频道：<a class="il" href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a> 分享摄影作品与个人影像记录。<a class="il" href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a> 记录 AI 实践、开发、及创业过程。<a class="il" href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a> 是一个专注于个人成长与生命探索的内容频道。此外，我也在 X 上以 <a class="il" href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a> 的身份更新创业动态、项目进度与即时想法。目前正在持续维护和开发多个独立项目，正在重点经营 <a class="il" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">SolHub</a>。',
+      en:'I\'m SolYoung (Song Yang), a new-media content creator working mainly in photography, videography and editing, while also using AI to build digital products. I currently run three independent channels: <a class="il" href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a> shares photography and personal visual records. <a class="il" href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a> documents AI practice, building and the startup journey. <a class="il" href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a> is a channel focused on personal growth and exploring life. I also post startup updates, project progress and quick thoughts on X as <a class="il" href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a>. I\'m currently maintaining and building several independent projects, with <a class="il" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">SolHub</a> as my main focus.'
     },
     /* 纯图标按钮的 title / aria-label（走 data-i18n-title） */
     'soc-douyin': {zh:'抖音', en:'Douyin'},
