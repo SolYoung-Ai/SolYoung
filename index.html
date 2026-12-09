@@ -228,7 +228,7 @@ html.xbar-closed .nav{top:0}
 #splash .badge-tagline{margin-left:auto;font-size:7px;letter-spacing:.06em;text-transform:none;
   white-space:nowrap;font-weight:500;color:var(--ink-faint);line-height:1}
 .badge-photo{position:relative}
-.badge-photo img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line);background:var(--bg-soft);filter:saturate(.96) contrast(1.02);transition:transform 1.3s var(--ease),filter .5s;
+.badge-photo img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line);background:var(--bg-soft);filter:none;transition:transform 1.3s var(--ease),filter .5s;
   /* 头像默认是可原生拖拽的元素：按住拖动时浏览器会按图片原始 342px 弹出一个拖影，
      看起来就像照片从卡套里飞出来了，同时 dragstart 会打断卡片的 pointer 事件。
      这里把原生拖拽、长按菜单、文字选中全部关掉，拖拽只归卡片自己处理。 */
@@ -1838,7 +1838,7 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
         </div>
         <div class="badge-insert">
           <div class="badge-photo">
-            <img src="assets/avatar-card.webp" alt="SolYoung" width="800" height="800" fetchpriority="high" draggable="false">
+            <img src="assets/avatar-card.webp" alt="SolYoung" width="900" height="900" fetchpriority="high" draggable="false">
           </div>
           <div class="badge-foot">
             <div class="badge-name">Sol<em>.</em>Young</div>
