@@ -4211,8 +4211,21 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
 
   var G=3200, REST=0.26, VSTOP=280;
   var rr=role.getBoundingClientRect();
-  var MAXUP=Math.max(60,Math.min(260,rr.top-8));   /* 从首屏上沿内侧落下，别飞出画面 */
-  /* 窄屏身份文字在工牌正下方：起点压到工牌底边附近，别让字从工牌背后钻出来。
+  /* 起点和名字一样：贴着可见区域的上沿往里 8px —— 桌面取左栏裁剪盒的上沿，窄屏取视口顶部。
+     原来这里封顶 260px，字是从半空里掉下来的；现在和 SolYoung 一样从最上面落下来。 */
+  var MAXUP=Math.max(60,rr.top-8);
+  if(window.matchMedia('(min-width:901px)').matches){
+    /* 左栏是独立滚动容器，overflow 会把跑出去的字裁掉，起点必须压在框内（和名字同一套算法） */
+    var anc=role.parentElement, clipBox=null;
+    while(anc&&anc!==document.body){
+      var acs=window.getComputedStyle(anc);
+      if(acs.overflowY!=='visible'||acs.overflowX!=='visible'){clipBox=anc.getBoundingClientRect();break;}
+      anc=anc.parentElement;
+    }
+    if(clipBox) MAXUP=Math.max(60,rr.top-clipBox.top-8);
+  }
+  /* 窄屏版面顺序是 工牌 → 名字 → 身份：身份整体晚 1.45s 起跳，等名字先落地；
+     等待期间停在起点（视口顶部）也不露出来。
      工牌自己也在下落途中，所以用它的「静止位」算：homeTop=max(78, 舞台高/2-卡高/2)，底边=homeTop+卡高 */
   var bd=document.getElementById('spBadge'), hero=document.querySelector('.hero');
   var baseDelay=0, hideFirst=false;
@@ -4220,15 +4233,11 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
     var bh=bd.offsetHeight, hh=hero.clientHeight;
     var restBottom=Math.max(78,Math.round(hh*0.5-bh/2))+bh;
     var gap=rr.top-restBottom;
-    if(gap>0) MAXUP=Math.max(60,Math.min(MAXUP,gap-6));
-    /* 窄屏名字也排在工牌下面时：起点压到名字静止位的底边（别从名字身上穿过去），
-       并整体晚 1.45s 起跳，等名字先落地 —— 落地顺序和版面一致：工牌 → 名字 → 身份。
-       名字的字母此刻已被它自己的脚本推到高空，量静止位要用不受 transform 影响的 offsetTop/offsetHeight。 */
     var nm=document.querySelector('.hero-left .sp-name');
     if(nm&&nm.offsetParent){
       var nmBottom=nm.offsetParent.getBoundingClientRect().top+nm.offsetTop+nm.offsetHeight;
       var gap2=rr.top-nmBottom;
-      if(gap2>0&&gap2<gap){ MAXUP=Math.max(24,Math.min(MAXUP,gap2-6)); baseDelay=1.45; hideFirst=true; }
+      if(gap2>0&&gap2<gap){ baseDelay=1.45; hideFirst=true; }
     }
   }
   var EXP=3.2, DD=0.045, SNAP0=0.20, SNAP1=0.38;
