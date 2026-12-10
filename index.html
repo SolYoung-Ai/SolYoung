@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light" class="splashing">
+<html lang="en" data-theme="light" class="splashing">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SolYoung — 把人生，当成一场游戏来经营</title>
-<meta name="description" content="SolYoung，一个持续更新的个人世界。影像、AI、数字产品与内容创作，记录正在建造的东西，也记录尚未完成的想法。">
+<title>SolYoung — Playing life as a management game.</title>
+<meta name="description" content="SolYoung — a personal world in constant update. Visuals, AI, digital products and content creation: recording what's being built, and the ideas that aren't finished yet.">
 <link rel="icon" type="image/png" href="assets/avatar-favicon.png">
 <link rel="apple-touch-icon" href="assets/avatar-favicon.png">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap">
@@ -1514,6 +1514,9 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
   .intro{width:auto;max-width:560px;margin:0 auto;font-size:clamp(14px,3.6vw,15.5px);
     /* 移动端行距收一档：1.95 在窄屏上太散，一段话被拉成 8 行 */
     line-height:1.86}
+  /* 英文介绍比中文长一倍多（574 字符 vs 222）：不收紧的话整页会比视口高 50px，
+     社交按钮被挤到首屏外。字号与行距各收一档，英文照样整屏不滚动 */
+  html[data-lang="en"] .intro{font-size:clamp(12.5px,3.3vw,14.5px);line-height:1.72}
   /* 底部留白按 vh 走；再加一层安全区，iPhone 全面屏的home 条不会压到图标行 */
   .foot{position:static;padding:clamp(24px,4.4vh,40px) clamp(20px,5vw,28px)
     calc(clamp(26px,4.6vh,44px) + env(safe-area-inset-bottom,0px))}
@@ -1761,7 +1764,7 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
 <section class="hero" id="hero">
     <div class="hero-side hero-left">
     <div class="sp-name" aria-hidden="true"><span class="sp-sol"><span class="sp-ltr">S</span><span class="sp-ltr">o</span><span class="sp-ltr">l</span></span><span class="sp-young"><span class="sp-ltr">Y</span><span class="sp-ltr">o</span><span class="sp-ltr">u</span><span class="sp-ltr">n</span><span class="sp-ltr">g</span></span></div>
-    <p class="hero-role" data-i18n="hero-role"><span>全职摄影师</span><span>编导</span><span>剪辑</span><span>AI 开发者</span><span>独立自媒体</span></p>
+    <p class="hero-role" data-i18n="hero-role"><span>Photographer</span><span>Director</span><span>Editor</span><span>AI Developer</span><span>Solo Creator</span></p>
   </div>
 
   <div class="hero-mid" aria-hidden="true"></div>
@@ -1788,7 +1791,7 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
       <path class="sp-rope-hi" id="spHiR" d=""/>
     </svg>
 
-    <div class="badge-card" id="spBadge" role="img" aria-label="SolYoung 玩家档案工牌，可拖拽">
+    <div class="badge-card" id="spBadge" role="img" aria-label="SolYoung player file badge, draggable">
         <svg class="badge-clip" viewBox="0 0 26 80" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="spMetal" x1="0" y1="0" x2="1" y2="0">
@@ -1874,20 +1877,20 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
 
 <!-- ===== 介绍：整页只有这一屏，介绍文字在右侧（桌面）/ 工牌下方（移动） ===== -->
 <section class="more" id="about">
-  <p class="intro" data-i18n="home-desc">我是 SolYoung（宋杨），一名新媒体内容创作者，主要从事摄影摄像与剪辑，同时也在使用AI开发数字产品。目前运营三个独立内容频道：<a class="il" href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a> 分享摄影作品与个人影像记录。<a class="il" href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a> 记录 AI 实践、开发、及创业过程。<a class="il" href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a> 是一个专注于个人成长与生命探索的内容频道。此外，我也在 X 上以 <a class="il" href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a> 的身份更新创业动态、项目进度与即时想法。目前正在持续维护和开发多个独立项目，目前正在重点经营 <a class="il" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">SolHub</a>。</p>
+  <p class="intro" data-i18n="home-desc">I'm SolYoung (Song Yang), a new-media content creator working mainly in photography, videography and editing, while also using AI to build digital products. I currently run three independent channels: <a class="il" href="https://v.douyin.com/GPm5KA33Ars/" target="_blank" rel="noopener">@楊十八呀</a> shares photography and personal visual records. <a class="il" href="https://v.douyin.com/NT7pNjGp9XM/" target="_blank" rel="noopener">@SolYoung</a> documents AI practice, building and the startup journey. <a class="il" href="https://v.douyin.com/s1AobWDkfpQ/" target="_blank" rel="noopener">@野心互联工作室</a> is a channel focused on personal growth and exploring life. I also post startup updates, project progress and quick thoughts on X as <a class="il" href="https://x.com/SolYoungA" target="_blank" rel="noopener">@SolYoungA</a>. I'm currently maintaining and building several independent projects, with <a class="il" href="https://solhub.solyoung.top/" target="_blank" rel="noopener">SolHub</a> as my main focus.</p>
 </section>
 
 <!-- ===== 底部：社交按钮 + 邮箱，居中 ===== -->
 <footer class="foot">
   <div class="soc">
-    <button type="button" data-pf="douyin" data-i18n-title="soc-douyin" aria-label="抖音" title="抖音"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B0B0B" d="M16.7 5.9A5.2 5.2 0 0 1 15.3 3h-2.9v12.3a2.5 2.5 0 1 1-1.9-2.4V9.9a5.4 5.4 0 1 0 4.8 5.4V9.9a7.8 7.8 0 0 0 4.4 1.4V8.4a5.1 5.1 0 0 1-3-2.5Z"/></svg></button>
-    <button type="button" data-pf="xhs" data-i18n-title="soc-xhs" aria-label="小红书" title="小红书"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#FF2442"/><text x="12" y="14.6" text-anchor="middle" font-size="6" font-weight="700" letter-spacing="-.4" fill="#fff">小红书</text></svg></button>
+    <button type="button" data-pf="douyin" data-i18n-title="soc-douyin" aria-label="Douyin" title="Douyin"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B0B0B" d="M16.7 5.9A5.2 5.2 0 0 1 15.3 3h-2.9v12.3a2.5 2.5 0 1 1-1.9-2.4V9.9a5.4 5.4 0 1 0 4.8 5.4V9.9a7.8 7.8 0 0 0 4.4 1.4V8.4a5.1 5.1 0 0 1-3-2.5Z"/></svg></button>
+    <button type="button" data-pf="xhs" data-i18n-title="soc-xhs" aria-label="RED" title="RED"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#FF2442"/><text x="12" y="14.6" text-anchor="middle" font-size="6" font-weight="700" letter-spacing="-.4" fill="#fff">小红书</text></svg></button>
     <button type="button" data-pf="x" data-i18n-title="soc-x" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#0B0B0B"/><path transform="translate(4.4 4.4) scale(.64)" fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></button>
     <button type="button" data-pf="tg" data-i18n-title="soc-tg" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2AABEE" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></button>
     <button type="button" data-pf="gh" data-i18n-title="soc-gh" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B0B0B" d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.17 9.05 7.57 10.52.55.1.75-.24.75-.53v-1.86c-3.08.67-3.73-1.48-3.73-1.48-.5-1.29-1.23-1.63-1.23-1.63-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.98-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.5 10.5 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.6 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.6 5.2-5.07 5.47.4.35.76 1.03.76 2.08v3.08c0 .29.2.64.76.53a11.1 11.1 0 0 0 7.56-10.52C23.1 5.33 18.27.5 12 .5Z"/></svg></button>
-    <button type="button" data-pf="qq" data-i18n-title="soc-qq" aria-label="QQ 邮箱" title="QQ 邮箱"><img src="assets/icon-mail.webp" alt="" width="20" height="20" decoding="async"></button>
+    <button type="button" data-pf="qq" data-i18n-title="soc-qq" aria-label="QQ Mail" title="QQ Mail"><img src="assets/icon-mail.webp" alt="" width="20" height="20" decoding="async"></button>
     <button type="button" data-pf="gmail" data-i18n-title="soc-gmail" aria-label="Gmail" title="Gmail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.6" fill="#fff" stroke="#E3E3DF" stroke-width=".7"/><path fill="#EA4335" d="M2 7.6A2.6 2.6 0 0 1 4.6 5h1L12 9.57V14L2 6.85z"/><path fill="#4285F4" d="M2 6.85 5.6 9.42V19H4.6A2.6 2.6 0 0 1 2 16.4z"/><path fill="#FBBC04" d="M22 7.6A2.6 2.6 0 0 0 19.4 5h-1L12 9.57V14l10-7.15z"/><path fill="#34A853" d="M22 6.85 18.4 9.42V19h1a2.6 2.6 0 0 0 2.6-2.6z"/></svg></button>
-    <button type="button" id="wxBtn2" data-i18n-title="soc-wechat" aria-label="微信" title="微信"><img src="assets/icon-wechat.webp" alt="" width="20" height="20" decoding="async"></button>
+    <button type="button" id="wxBtn2" data-i18n-title="soc-wechat" aria-label="WeChat" title="WeChat"><img src="assets/icon-wechat.webp" alt="" width="20" height="20" decoding="async"></button>
   </div>
 </footer>
 
@@ -2071,7 +2074,7 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
   var stored = localStorage.getItem('soyoung-theme');
   if(stored) root.setAttribute('data-theme', stored);
   // 语言状态先落到 <html>，左上角按钮的高亮不用等脚本跑完才亮
-  root.setAttribute('data-lang', localStorage.getItem('soyoung-lang') === 'en' ? 'en' : 'zh');
+  root.setAttribute('data-lang', localStorage.getItem('soyoung-lang') === 'zh' ? 'zh' : 'en');
 
   // theme toggle
   var themeBtn = document.getElementById('themeBtn');
@@ -2228,6 +2231,7 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
     'foot-slogan': {zh:'记录，是为了<span class="q">忘记。</span>', en:'To record is to <span class="q">forget.</span>'},
     'foot-meta': {zh:'© 2026 SolYoung · 以探索的方式搭建 · v1.0', en:'© 2026 SolYoung · Built by exploring · v1.0'},
     'foot-countdown-note': {zh:'每过100小时，这个网站以及我所创造的一切都在发生变化。新增或删减，但始终朝着更好的方向发展。', en:'Every 100 hours, this site and everything I create change — added or trimmed, always moving toward something better.'},
+    'doc-title': {zh:'SolYoung — 把人生，当成一场游戏来经营', en:'SolYoung — Playing life as a management game.'},
     'nav-theme': {zh:'切换主题', en:'Toggle theme'},
     'nav-lang': {zh:'切换语言', en:'Toggle language'},
     'nav-comfort': {zh:'切换移动排版', en:'Toggle mobile layout'},
@@ -2288,7 +2292,7 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
       en:'<span>Photographer</span><span>Director</span><span>Editor</span><span>AI Developer</span><span>Solo Creator</span>'
     }
   };
-  var currentLang = localStorage.getItem('soyoung-lang') === 'en' ? 'en' : 'zh';
+  var currentLang = localStorage.getItem('soyoung-lang') === 'zh' ? 'zh' : 'en';   /* 默认英文：没手动选过就是 EN */
   function applyLang(lang){
     document.querySelectorAll('[data-i18n]').forEach(function(el){
       var key = el.getAttribute('data-i18n');
@@ -2317,6 +2321,7 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
     if(themeBtnEl) themeBtnEl.setAttribute('aria-label', I18N['nav-theme'][lang]);
     var comfortBtnEl = document.getElementById('comfortBtn');
     if(comfortBtnEl) comfortBtnEl.setAttribute('aria-label', I18N['nav-comfort'][lang]);
+    document.title = I18N['doc-title'][lang];
     document.documentElement.setAttribute('lang', lang==='zh' ? 'zh-CN' : 'en');
     document.documentElement.setAttribute('data-lang', lang);
     var lzh=document.querySelector('.tt-lang .lg-zh'), len=document.querySelector('.tt-lang .lg-en');
@@ -2505,11 +2510,11 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
       el.innerHTML =
         '<div class="now-head"><img class="now-av" src="assets/avatar.webp" alt="SolYoung"><span class="now-name">SolYoung</span><span class="now-handle">@solyoung</span></div>' +
         '<div class="now-meta"><span class="now-type">' + post.type + '</span><span class="now-date">' + fmtNowDate(post.date) + '</span></div>' +
-        '<div class="now-body">' + ((localStorage.getItem('soyoung-lang')==='en' && post.content_en) ? post.content_en : post.content).replace(/\n/g,'<br>') + '</div>' +
+        '<div class="now-body">' + ((localStorage.getItem('soyoung-lang')!=='zh' && post.content_en) ? post.content_en : post.content).replace(/\n/g,'<br>') + '</div>' +
         media;
       el.addEventListener('click', function(e){
         if(e.target.closest('.now-media')) return;
-        var body = (localStorage.getItem('soyoung-lang')==='en' && post.content_en) ? post.content_en : post.content;
+        var body = (localStorage.getItem('soyoung-lang')!=='zh' && post.content_en) ? post.content_en : post.content;
         var imgs = (post.images||[]).map(function(src){return '<img src="'+src+'" alt="" style="width:100%;border-radius:4px;margin-bottom:12px">';}).join('');
         window.__openWin({
           title: post.type + ' · ' + fmtNowDate(post.date),
@@ -4416,6 +4421,34 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
   el.appendChild(caret);
   el.classList.add('is-typing');
 
+  /* 节奏：整段打完的总时长固定 —— 中文 222 字约 5 秒；英文 574 字比中文长一倍多，
+     放到 5.5 秒左右才像打字而不是流水。句末 / 逗号处多停一下，停顿跟着字速等比缩放 */
+  var PAUSE_END = 120, PAUSE_MID = 55, BASE = 14;
+  var TOTAL = chars.length > 400 ? 4900 : 4800;
+  function pauseOf(t){
+    if(t === '。' || t === '.' || t === '！' || t === '!' || t === '？' || t === '?') return PAUSE_END;
+    if(t === '，' || t === '、' || t === '；' || t === '：' || t === ',' || t === ';' || t === ':') return PAUSE_MID;
+    return 0;
+  }
+  var units = 0;
+  chars.forEach(function(c){ units += 1 + pauseOf(c.textContent) / BASE; });
+  var per = Math.max(5, Math.min(16, TOTAL / units));   /* 每个字多少毫秒 */
+  var k = per / BASE;                                  /* 停顿的缩放系数 */
+
+  /* 每个字的位置一次性量好（只触发一次布局）。逐字量会强制重排，574 个字能多拖 1.5 秒 */
+  var pos = [];
+  function measure(){
+    if(!chars[0] || !chars[0].isConnected) return;
+    var p = el.getBoundingClientRect();
+    pos = chars.map(function(c){
+      var r = c.getBoundingClientRect();
+      return {x: r.right - p.left, y: r.top - p.top, h: Math.max(r.height, 14)};
+    });
+  }
+  measure();
+  window.addEventListener('resize', measure);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(measure);   /* 字体晚到就重量一次 */
+
   var i = 0, timer = null, done = false;
   function stop(){
     if(done) return;
@@ -4424,22 +4457,21 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
     el.classList.remove('is-typing');
     caret.classList.remove('on', 'blink');
   }
-  function place(c){
-    var r = c.getBoundingClientRect(), p = el.getBoundingClientRect();
-    caret.style.height = Math.max(r.height, 14) + 'px';
-    caret.style.transform = 'translate(' + (r.right - p.left) + 'px,' + (r.top - p.top) + 'px)';
+  function place(n){
+    var q = pos[n];
+    if(!q) return;
+    caret.style.height = q.h + 'px';
+    caret.style.transform = 'translate(' + q.x + 'px,' + q.y + 'px)';
   }
   function step(){
     if(done) return;
     if(!chars[0] || !chars[0].isConnected){ stop(); return; }   /* 切语言重写了 innerHTML */
     if(i >= chars.length){ finish(); return; }
-    var c = chars[i++];
+    var c = chars[i];
     c.classList.add('on');
-    place(c);
-    var t = c.textContent, wait = 14;
-    if(t === '。' || t === '.') wait += 120;
-    else if(t === '，' || t === '、' || t === '；' || t === ',') wait += 55;
-    timer = setTimeout(step, wait);
+    place(i);
+    i++;
+    timer = setTimeout(step, per + pauseOf(c.textContent) * k);
   }
   function finish(){
     done = true;
