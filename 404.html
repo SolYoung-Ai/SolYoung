@@ -31,6 +31,13 @@
         document.open(); document.write(html); document.close();
       })
       .catch(function () { location.replace('/studio/'); });
+  } else if (p.indexOf('/solhub') === 0) {
+    // 旧地址 solyoung.top/solhub/... 已停用：SolHub 唯一域名是 solhub.work。
+    // 整套旧站已删除，只剩 /solhub/ 一个跳转页；旧子页则从这里按路径一一对映过去
+    // （/solhub/products/x/ → solhub.work/products/x/），不让旧外链撞 404。
+    var rest = p.slice('/solhub'.length);
+    if (rest === '' || rest === '/') rest = '/';
+    location.replace('https://solhub.work' + rest + location.search + location.hash);
   } else {
     location.replace('/');
   }

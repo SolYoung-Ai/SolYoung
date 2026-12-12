@@ -5,7 +5,7 @@
    为什么有这份文件：
    首页 index.html 的侧栏「项目」是内联写死的弹窗，但 blog / now /
    about 等子页面用的是 assets/ios-nav.js 注入的抽屉，那里的「项目」
-   还是直接跳到 solhub.solyoung.top —— 于是出现了「只有首页点才有
+   还是直接跳到 solhub.work —— 于是出现了「只有首页点才有
    弹窗，别的页面一点就跳走」。
 
    现在把弹窗抽成共享模块：
@@ -51,10 +51,10 @@
     'sh-f4d': { zh: '网站、工具都能传，审核后上架', en: 'Sites and tools — upload yours, live after review' },
     'sh-cta': { zh: '进入 SolHub ↗', en: 'Open SolHub ↗' },
     'sh-later': { zh: '先随便逛逛', en: 'Keep browsing' },
-    'sh-note': { zh: 'solhub.solyoung.top · 新标签页打开', en: 'solhub.solyoung.top · opens in a new tab' }
+    'sh-note': { zh: 'solhub.work · 新标签页打开', en: 'solhub.work · opens in a new tab' }
   };
 
-  var URL_SOLHUB = 'https://solhub.solyoung.top/';
+  var URL_SOLHUB = 'https://solhub.work/';
 
   function lang() {
     return (document.documentElement.getAttribute('lang') || 'zh').toLowerCase().indexOf('en') === 0 ? 'en' : 'zh';
@@ -95,7 +95,7 @@
         '<a class="sh-cta" href="' + URL_SOLHUB + '" target="_blank" rel="noopener" data-sh-i18n="sh-cta">进入 SolHub ↗</a>' +
         '<button class="sh-later" type="button" id="shLater" data-sh-i18n="sh-later">先随便逛逛</button>' +
       '</div>' +
-      '<p class="sh-note" data-sh-i18n="sh-note">solhub.solyoung.top · 新标签页打开</p>';
+      '<p class="sh-note" data-sh-i18n="sh-note">solhub.work · 新标签页打开</p>';
   }
 
   var scrim, modal, closeBtn, laterBtn, lastFocus = null, isOpen = false;
