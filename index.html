@@ -4424,6 +4424,11 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
         node.replaceChild(frag, n);
       } else if(n.nodeType === 1 && n.tagName === 'A'){
         split(n);
+      } else if(n.nodeType === 1 && n.tagName === 'IMG' && n.classList.contains('brandmark')){
+        /* 图标也当作一个字符：跟打字节奏一起出现/隐藏，避免文字还没打到、
+           图标却已经整块浮在排版位置上 */
+        n.classList.add('tw');
+        chars.push(n);
       }
     });
   })(el);
@@ -4493,8 +4498,9 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
     caret.classList.add('blink');
     setTimeout(function(){
       caret.remove();
-      /* 拆过的字合并回纯文本节点，DOM 恢复原样 */
+      /* 拆过的字合并回纯文本节点，DOM 恢复原样；img 只摘掉 .tw 类、保留元素 */
       [].slice.call(el.querySelectorAll('.tw')).forEach(function(sp){
+        if(sp.tagName === 'IMG'){ sp.classList.remove('tw'); return; }
         sp.parentNode.replaceChild(document.createTextNode(sp.textContent), sp);
       });
       el.normalize();
