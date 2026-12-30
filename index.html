@@ -4077,20 +4077,17 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
   var DD=W<440?0.11:0.075;                    /* 窄栏靠时间错峰，避免相邻字母叠成一团 */
   var SNAP0=0.20, SNAP1=0.38;                 /* 磁吸归位时长区间：位移越大给的时间略多，小位移干脆利落 */
 
-  /* 左栏是独立滚动容器，overflow 会把跑出去的字直接裁掉（原先按视口高度起跳，
-     名字离容器顶只有四百来像素，字母一出发就在容器外，只剩漏进来的一角）。
-     这里量出裁剪盒的上沿与左右边界，让整段下坠都发生在可见区域内。 */
-  var PADX=14, MAXUP=H*0.58, clipBox=null;
+  /* 起点在视口上方（看不见的地方）：字母从屏幕外落进来，不会先在顶部排成一横排再掉 */
+  var nb=name.getBoundingClientRect();
+  var TOPUP=nb.top+nb.height+28;
+  /* 左栏若有横向裁剪容器，仍需量左右边界，避免下落时字被切掉轮廓 */
+  var PADX=14, clipBox=null;
   if(window.matchMedia('(min-width:901px)').matches){
     var anc=name.parentElement;
     while(anc&&anc!==document.body){
       var acs=window.getComputedStyle(anc);
       if(acs.overflowY!=='visible'||acs.overflowX!=='visible'){clipBox=anc.getBoundingClientRect();break;}
       anc=anc.parentElement;
-    }
-    if(clipBox){
-      var nb=name.getBoundingClientRect();
-      MAXUP=Math.max(56,nb.top-clipBox.top-8);   /* 最多只能往上跑这么高，再高就出框了 */
     }
   }
 
@@ -4105,8 +4102,7 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
       if(xmax<xmin){ xmin=xmax=(xmin+xmax)/2; }
     }
     return {el:el,xmin:xmin,xmax:xmax,
-      /* 起点压着裁剪线内侧：再高一点点，第一帧就会有半个字被切 */
-      y:-(MAXUP-Math.random()*6),
+      y:-(TOPUP+Math.random()*100),
       vy:Math.random()*140,
       x:Math.max(xmin,Math.min(xmax,(i-3.5)*EXP+(Math.random()*2-1)*12)),
       vx:(Math.random()*2-1)*16,
@@ -4217,19 +4213,8 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
 
   var G=3200, REST=0.26, VSTOP=280;
   var rr=role.getBoundingClientRect();
-  /* 起点和名字一样：贴着可见区域的上沿往里 8px —— 桌面取左栏裁剪盒的上沿，窄屏取视口顶部。
-     原来这里封顶 260px，字是从半空里掉下来的；现在和 SolYoung 一样从最上面落下来。 */
-  var MAXUP=Math.max(60,rr.top-8);
-  if(window.matchMedia('(min-width:901px)').matches){
-    /* 左栏是独立滚动容器，overflow 会把跑出去的字裁掉，起点必须压在框内（和名字同一套算法） */
-    var anc=role.parentElement, clipBox=null;
-    while(anc&&anc!==document.body){
-      var acs=window.getComputedStyle(anc);
-      if(acs.overflowY!=='visible'||acs.overflowX!=='visible'){clipBox=anc.getBoundingClientRect();break;}
-      anc=anc.parentElement;
-    }
-    if(clipBox) MAXUP=Math.max(60,rr.top-clipBox.top-8);
-  }
+  /* 起点放在视口上方（看不见的地方）：从屏幕外落进来，避免先在顶部横排一行再下落 */
+  var TOPUP=rr.top+rr.height+28;
   /* 窄屏版面顺序是 工牌 → 名字 → 身份：身份整体晚 1.45s 起跳，等名字先落地；
      等待期间停在起点（视口顶部）也不露出来。
      工牌自己也在下落途中，所以用它的「静止位」算：homeTop=max(78, 舞台高/2-卡高/2)，底边=homeTop+卡高 */
@@ -4253,7 +4238,7 @@ html[data-theme="dark"] .soc button svg path[fill="#0B0B0B"]{fill:var(--ink)}
     el.classList.add('is-falling');
     if(hideFirst) el.style.opacity='0';   /* 等待期间停在起点也不露出来 */
     return {el:el,
-      y:-(MAXUP-Math.random()*6), vy:Math.random()*140,
+      y:-(TOPUP+Math.random()*90), vy:Math.random()*140,
       x:(i-mid)*EXP+(Math.random()*2-1)*6, vx:(Math.random()*2-1)*12,
       th:(Math.random()<0.5?-1:1)*(0.10+Math.random()*0.14),
       om:(Math.random()<0.5?-1:1)*(0.5+Math.random()*0.65),
